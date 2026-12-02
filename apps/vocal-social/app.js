@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var API = (window.CB_VS_API || '').replace(/\/+$/, '');
+  var walls = window.CBWalls ? window.CBWalls.create({ api: API, channel: 'vocal', storageKey: 'cb-walls-vocal-v1' }) : null;
   var LOCAL = 'cb-vocal-social-v2';
   var OLD = 'cb-vocal-social-v1';
   var AVATARS = 12;
@@ -87,7 +88,8 @@
     share: '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M14 4l7 7-7 7v-4c-5 0-8.5 1.5-11 5 1-5 4-10 11-11z"/></svg>',
     flag: '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 3h2v18H5zM8 4h10l-2 4 2 4H8z"/></svg>',
     play: '<svg viewBox="0 0 24 24" width="38" height="38"><path d="M8 5v14l11-7z"/></svg>',
-    pause: '<svg viewBox="0 0 24 24" width="38" height="38"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'
+    pause: '<svg viewBox="0 0 24 24" width="38" height="38"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+    download: '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 3v10l4-4 2 2-7 7-7-7 2-2 4 4V3zM4 19h16v2H4z"/></svg>'
   };
 
   /* ---------- waveform ---------- */
@@ -196,6 +198,7 @@
     var hash = (location.hash || '#feed').replace(/^#/, '');
     var i = hash.indexOf('='); var name = i < 0 ? hash : hash.slice(0, i); var arg = i < 0 ? '' : decodeURIComponent(hash.slice(i + 1));
     if (name === 'post' && arg) { showView('feed'); openFeed(state.mode, arg); return; }
+    if (name === 'wall') { showView('wall'); renderWall(arg || (local.profile && local.profile.handle) || 'you'); return; }
     if (name === 'u' && arg) { showView('profile'); renderProfile(arg); return; }
     if (name === 'make' && arg === 'challenge') { showView('make'); setupChallengeToggle(true); return; }
     if (name === 'make' && arg) { applyShareMake(arg); showView('make'); return; }
@@ -210,7 +213,7 @@
     if (name === 'vocals') renderVocals();
   }
   function showView(name) {
-    ['make', 'feed', 'people', 'me', 'profile', 'play', 'vocals'].forEach(function (id) { var v = $('view-' + id); if (v) v.hidden = id !== name; });
+    ['make', 'feed', 'people', 'me', 'profile', 'play', 'vocals', 'wall'].forEach(function (id) { var v = $('view-' + id); if (v) v.hidden = id !== name; });
     document.querySelectorAll('nav.tabs a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-r') === name); });
     if (name !== 'feed' && player && !player.paused) player.pause();
   }
@@ -226,6 +229,7 @@
   }
   function openFeed(mode, focusId) {
     setMode(mode || 'trending');
+    if ((mode || state.mode) === 'news') { renderNews(); return; }
     var reel = $('reel'); reel.replaceChildren(); reel.scrollTop = 0;
     state.posts = []; state.done = false;
     var loading = el('div', 'reel-empty', 'Loading songs.'); reel.appendChild(loading);
@@ -320,6 +324,7 @@
     var com = railBtn(ICON.chat, 'Comments', post.comments);
     var rmx = railBtn(ICON.remix, 'Remix, sing your own take', post.remixes);
     var shr = railBtn(ICON.share, 'Share', null); shr.querySelector('.n').textContent = 'Share';
+    var dl = railBtn(ICON.download, 'Download song', null); dl.querySelector('.n').textContent = 'Save';
     var rep = railBtn(ICON.flag, 'Report', null); rep.classList.add('small');
     card.appendChild(rail);
 
@@ -349,6 +354,7 @@
     com.addEventListener('click', function () { openComments(post, com); });
     rmx.addEventListener('click', function () { location.hash = '#remix=' + encodeURIComponent(post.id); });
     shr.addEventListener('click', function () { sharePost(post); });
+    dl.addEventListener('click', function () { downloadAudio(post.audio, post.title || 'song'); });
     rep.addEventListener('click', function () { report('post', post.id, post.title); });
     return card;
   }
@@ -765,6 +771,9 @@
           }).catch(function (err) { vote.disabled = false; if (err) status(err.message); });
         });
         s.appendChild(vote);
+        var dlb = el('button', 'btn quiet', 'Download'); dlb.type = 'button';
+        dlb.addEventListener('click', function () { downloadAudio(p.audio, p.title || 'song'); });
+        s.appendChild(dlb);
         sides[side] = { el: s, fill: mf, pct: pc, vote: vote };
         ring.appendChild(s);
         if (!i) ring.appendChild(el('div', 'vs', 'VS'));
@@ -875,6 +884,35 @@
     var btn = $('btn-generate'); btn.disabled = true; btn.textContent = 'Singing.';
     status('Getting the singer ready.');
     try {
+      if ($('studio-on') && $('studio-on').checked && window.CBStudioQuality) {
+        try {
+          var made = await window.CBStudioQuality.sing(lyrics, [$('genre').value, $('mood').value, 'sung vocal'].filter(Boolean).join(', '), status);
+          var audioRes = await fetch(made.url);
+          if (!audioRes.ok) throw new Error('The studio file could not be downloaded.');
+          var audioBytes = await audioRes.arrayBuffer();
+          var studioCtx = window.AC ? window.AC() : new (window.AudioContext || window.webkitAudioContext)();
+          var studioBuf = await studioCtx.decodeAudioData(audioBytes.slice(0));
+          var studioBlob = new Blob([audioBytes], { type: audioRes.headers.get('content-type') || 'audio/mpeg' });
+          if (state.draft && state.draft.url) URL.revokeObjectURL(state.draft.url);
+          state.draft = {
+            songId: 'studio', title: ($('title').value || '').trim() || 'Studio song', lyrics: lyrics,
+            summary: 'Studio quality · ' + (made.backend || 'ACE-Step'), genre: $('genre').value, mood: $('mood').value,
+            bpm: $('bpm').value || '', duration: studioBuf.duration, peaks: peaksOf(studioBuf, 64),
+            buffer: studioBuf, wav: studioBlob, url: URL.createObjectURL(studioBlob), vocal: { model: made.backend || 'ACE-Step' }
+          };
+          var studioDraft = $('draft'); studioDraft.hidden = false;
+          $('draft-art').style.background = artBackground('studio');
+          $('draft-meta').textContent = state.draft.title + ' · ' + state.draft.summary;
+          var studioItem = { card: $('draft-art'), canvas: $('draft-wave'), peaks: state.draft.peaks, button: $('draft-play'), src: state.draft.url };
+          state.draftItem = studioItem; $('draft-play').innerHTML = ICON.play;
+          drawWave(studioItem.canvas, studioItem.peaks, 0);
+          status('Studio quality is ready from ' + (made.backend || 'Coffeebreak Studio') + '.');
+          btn.disabled = false; btn.textContent = 'Create song';
+          return;
+        } catch (studioErr) {
+          status('Studio quality did not answer (' + (studioErr.message || 'busy') + '). Singing with the in-browser voice.');
+        }
+      }
       if (window.AC) try { window.AC(); } catch (e) {}
       var picked = window.CBVocals && window.CBVocals.getSelected && window.CBVocals.getSelected();
       if (picked) {
@@ -914,10 +952,47 @@
       status(err.message || 'The song could not be made.');
     } finally { btn.disabled = false; btn.textContent = 'Create song'; }
   }
+
+  function extOfAudio(src, fallback) {
+    if (src instanceof Blob) {
+      var typ = src.type || '';
+      if (typ.indexOf('wav') >= 0) return '.wav';
+      if (typ.indexOf('mpeg') >= 0 || typ.indexOf('mp3') >= 0) return '.mp3';
+      if (typ.indexOf('webm') >= 0) return '.webm';
+    }
+    var s = String(src || '');
+    var m = /\.(wav|mp3|m4a|ogg|webm)(?:\?|$)/i.exec(s);
+    return m ? '.' + m[1].toLowerCase() : (fallback || '.mp3');
+  }
+  function fileName(title, src, fallbackExt) {
+    return String(title || 'song').replace(/[^\w]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 40) + extOfAudio(src, fallbackExt);
+  }
+  function clickDownload(url, name, revoke) {
+    var a = el('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (revoke) setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }
+  function downloadAudio(src, title, fallbackExt) {
+    if (!src) return;
+    var name = fileName(title, src, fallbackExt);
+    if (src instanceof Blob) { clickDownload(URL.createObjectURL(src), name, true); return; }
+    var href = String(src);
+    if (href.indexOf('blob:') === 0) { clickDownload(href, name, false); return; }
+    fetch(href, { mode: 'cors' }).then(function (r) {
+      if (!r.ok) throw new Error('download');
+      return r.blob();
+    }).then(function (b) { clickDownload(URL.createObjectURL(b), fileName(title, b, fallbackExt), true); }).catch(function () {
+      clickDownload(href, name, false);
+    });
+  }
   function downloadDraft() {
-    if (!state.draft) return;
-    var a = el('a'); a.href = state.draft.url; a.download = String(state.draft.title || 'song').replace(/[^\w]+/g, '-').slice(0, 40) + '.wav';
-    document.body.appendChild(a); a.click(); a.remove();
+    if (!state.draft || !state.draft.wav) return;
+    downloadAudio(state.draft.wav, state.draft.title || 'song', '.wav');
   }
   async function toMp3(buffer) {
     var sr = 44100;
@@ -1072,7 +1147,90 @@
     });
     if ($('voc-prev')) $('voc-prev').addEventListener('click', function () { if (vocState.page > 0) { vocState.page--; renderVocals(); } });
     if ($('voc-next')) $('voc-next').addEventListener('click', function () { vocState.page++; renderVocals(); });
+    if ($('wall-open')) $('wall-open').addEventListener('click', function () {
+      var who = ($('wall-who').value || '').trim();
+      location.hash = '#wall=' + encodeURIComponent(who || (local.profile && local.profile.handle) || 'you');
+    });
     window.addEventListener('hashchange', route);
+  }
+
+  function wallName() { return (local.profile && (local.profile.name || local.profile.handle)) || 'You'; }
+  function newsCard(p) {
+    var card = el('article', 'news-card');
+    var who = (p.author && (p.author.name || p.author.handle)) || 'Someone';
+    var wall = p.wall && p.wall.handle ? p.wall.handle : '';
+    card.appendChild(el('p', 'meta', who + (wall ? ' · wall @' + wall : '') + ' · ' + ago(p.created || Date.now())));
+    if (p.device) card.appendChild(el('p', 'device-tag', 'On this device for now'));
+    card.appendChild(el('p', null, p.text || ''));
+    var comments = el('div');
+    card.appendChild(comments);
+    var form = el('form', 'comment-form');
+    var input = el('input'); input.maxLength = 280; input.placeholder = 'Comment';
+    var go = el('button', 'btn quiet', 'Comment'); go.type = 'submit';
+    form.appendChild(input); form.appendChild(go);
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!walls || !input.value.trim()) return;
+      walls.comment(p.id, input.value.trim(), wallName()).then(function () { input.value = ''; fillComments(); }, function (err) { status(err.message); });
+    });
+    card.appendChild(form);
+    function fillComments() {
+      if (!walls) return;
+      walls.commentsFor(p.id).then(function (list) {
+        comments.replaceChildren();
+        (list || []).forEach(function (c) {
+          var line = el('p', 'meta', ((c.author && (c.author.name || c.author.handle)) || 'Someone') + ': ' + (c.text || ''));
+          comments.appendChild(line);
+        });
+      });
+    }
+    fillComments();
+    return card;
+  }
+  function composer(host, after) {
+    var box = el('form', 'card');
+    var area = el('textarea'); area.maxLength = 500; area.rows = 3; area.placeholder = 'Write on your wall';
+    var go = el('button', 'btn', 'Post on your wall'); go.type = 'submit';
+    box.appendChild(area); box.appendChild(go);
+    box.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!walls) return;
+      var text = area.value.trim();
+      if (!text) return;
+      go.disabled = true;
+      walls.publish(text, wallName()).then(function (post) {
+        area.value = '';
+        status(post && post.device ? 'On this device for now. The shared wall Worker is not answering yet.' : 'Posted on your wall and in the newsfeed.');
+        if (after) after();
+      }, function (err) { status(err.message); }).then(function () { go.disabled = false; });
+    });
+    host.appendChild(box);
+  }
+  function renderNews() {
+    var reel = $('reel'); if (!reel || !walls) return;
+    reel.replaceChildren();
+    reel.appendChild(el('div', 'reel-empty', 'Loading the newsfeed.'));
+    walls.feed().then(function (j) {
+      reel.replaceChildren();
+      var note = el('p', 'hint', j.shared ? 'Shared newsfeed. Posts on a wall show up here for everyone.' : 'On this device for now. The live Worker does not accept text posts yet, so these notes stay in this browser.');
+      reel.appendChild(note);
+      composer(reel, renderNews);
+      if (!j.posts.length) reel.appendChild(el('p', 'hint', 'No wall posts yet.'));
+      j.posts.forEach(function (p) { reel.appendChild(newsCard(p)); });
+    });
+  }
+  function renderWall(handle) {
+    var box = $('wall-box'); if (!box || !walls) return;
+    if ($('wall-who') && handle && handle !== 'you') $('wall-who').value = handle;
+    box.replaceChildren(el('p', 'hint', 'Loading.'));
+    var mine = !handle || handle === 'you' || (local.profile && handle === local.profile.handle);
+    walls.wall(mine ? ((local.profile && local.profile.handle) || 'you') : handle).then(function (j) {
+      box.replaceChildren();
+      box.appendChild(el('p', 'hint', j.shared ? 'This wall is shared.' : 'On this device for now. A shared wall will show here after the Worker deploy.'));
+      if (mine) composer(box, function () { renderWall(handle); });
+      (j.posts || []).forEach(function (p) { box.appendChild(newsCard(p)); });
+      if (!(j.posts || []).length) box.appendChild(el('p', 'hint', 'No posts on this wall yet.'));
+    });
   }
 
   loadLocal();

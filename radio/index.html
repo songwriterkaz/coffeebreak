@@ -169,7 +169,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#ff9ad5;box-sh
       <div class="np"><div class="rec" id="rec"></div>
         <div><div class="muted small">NOW PLAYING</div><div class="title" id="npTitle">Station is ready</div><div class="muted" id="npSub">Press Tune In to go live</div>
           <div class="bar"><b id="npBar"></b></div><div class="muted small" id="npTime">0:00 / 0:00</div>
-          <div class="ctl"><button id="pauseBtn">Pause</button><button id="nextBtn">Next Track</button>
+          <div class="ctl"><button id="pauseBtn">Pause</button><button id="nextBtn">Next Track</button><button type="button" id="dlBtn">Download song</button>
             <label class="small" style="margin:0">Volume <input type="range" id="vol" min="0" max="100" value="80"></label><span class="small" id="volTxt">80%</span>
             <label class="small" style="margin:0"><input type="checkbox" id="djVoice"> DJ voice</label></div>
         </div></div>
@@ -450,6 +450,27 @@ const INTROS = [
  (s, sh) => `Want to hear your business on air? Grab a promo spot. Next up, ${s.title}.`];
 function djSay(text) { $('#djText').textContent = text; const d = $('#dj'); d.style.animation = 'none'; d.offsetWidth; d.style.animation = 'cbPop .4s'; if ($('#djVoice').checked && window.speechSynthesis) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-AU'; u.rate = 1.05; speechSynthesis.speak(u); } catch (e) {} } }
 async function srcFor(s) { if (s.blobKey) { const b = await CB.idb.get(s.blobKey); return b ? URL.createObjectURL(b) : ''; } return s.src; }
+function songFileName(s){ return String((s && s.title) || 'song').replace(/[^\w]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,40) + '.mp3'; }
+async function downloadSong(s){
+  s = s || S.cur;
+  if (!s) return CB.toast('Play a song first, then download it');
+  const name = songFileName(s);
+  if (s.blobKey) {
+    const b = await CB.idb.get(s.blobKey);
+    if (!b) return CB.toast('That song could not be found');
+    CB.download(name, b, b.type || 'audio/mpeg');
+    return;
+  }
+  if (!s.src) return CB.toast('That song could not be found');
+  const a = document.createElement('a');
+  a.href = s.src;
+  a.download = name;
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
 let lastUrl = null;
 async function playSong(s, why) {
   S.cur = s; const url = await srcFor(s); if (lastUrl) { URL.revokeObjectURL(lastUrl); lastUrl = null; } if (url.startsWith('blob:')) lastUrl = url;
@@ -475,7 +496,7 @@ const cv = $('#viz'), cx = cv.getContext('2d'); window.__vizPeak = 0;
     if (got) window.__vizPeak = Math.max(window.__vizPeak, v);
     const h = Math.max(4, v * (H - 10)), w = W / N - 6, x = i * (W / N) + 3; const g = cx.createLinearGradient(0, H, 0, H - h); g.addColorStop(0, '#ff2fa0'); g.addColorStop(1, '#ffe066'); cx.fillStyle = g; cx.beginPath(); if (cx.roundRect) cx.roundRect(x, H - h, w, h, 6); else cx.rect(x, H - h, w, h); cx.fill(); } })(0);
 /* render */
-const row = (s, btn) => `<div class="item"><div class="cover" style="background:${CB.grad(s.title)};width:44px;height:44px;border-radius:12px"></div><div style="flex:1"><div class="t">${esc(s.title)}</div><div class="muted small">${esc(s.artist)} · ${esc(s.album)}${s.req ? ' · Request' : ''}</div></div>${btn || ''}</div>`;
+const row = (s, btn) => `<div class="item"><div class="cover" style="background:${CB.grad(s.title)};width:44px;height:44px;border-radius:12px"></div><div style="flex:1"><div class="t">${esc(s.title)}</div><div class="muted small">${esc(s.artist)} · ${esc(s.album)}${s.req ? ' · Request' : ''}</div></div>${btn || ''}${(s.src || s.blobKey) ? `<button type="button" data-dl="${s.id}">Download</button>` : ''}</div>`;
 function render() {
   const sh = showAt(); $('#showNow').textContent = 'Now on air: ' + sh.name;
   if (S.cur) { $('#npTitle').textContent = S.cur.title; $('#npSub').textContent = S.cur.artist + ' · ' + S.cur.album + ' · ' + sh.name; }
@@ -487,7 +508,7 @@ function render() {
 function renderReq() { const q = ($('#reqSearch').value || '').toLowerCase(); $('#reqList').innerHTML = allSongs().filter(s => (s.title + ' ' + s.artist + ' ' + s.album).toLowerCase().includes(q)).map(s => row(s, `<button data-req="${s.id}">Request</button>`)).join('');
   const log = CB.load('requests', []); $('#reqLog').innerHTML = log.length ? log.slice(0, 10).map(r => `<div class="item"><div style="flex:1"><div class="t">${esc(r.title)}</div><div class="muted small">${esc(new Date(r.at).toLocaleString('en-AU'))}</div></div></div>`).join('') : '<p class="muted small">No requests yet.</p>'; }
 function request(id) { const s = allSongs().find(x => x.id === id); if (!s) return; S.queue = S.queue.filter(q => q.id !== id); S.queue.unshift(Object.assign({}, s, {req: true})); const log = CB.load('requests', []); log.unshift({id, title: s.title, at: Date.now()}); CB.save('requests', log.slice(0, 50)); CB.toast(s.title + ' is next on air'); djSay(`A listener just requested ${s.title}. It is coming up next.`); if (!S.on) tune(); else render(); }
-document.addEventListener('click', e => { const b = e.target.closest('[data-req]'); if (b) request(b.dataset.req); const r = e.target.closest('[data-rm]'); if (r) removeSub(r.dataset.rm); const t = e.target.closest('[data-amt]'); if (t) { CB.$$('[data-amt]').forEach(x => x.classList.toggle('on', x === t)); tipAmt = +t.dataset.amt; } const p = e.target.closest('[data-promo]'); if (p) { CB.$$('[data-promo]').forEach(x => x.classList.toggle('on', x === p)); promo = p.dataset.promo; } });
+document.addEventListener('click', e => { const dl = e.target.closest('[data-dl]'); if (dl) { const song = allSongs().concat(community).concat(S.cur ? [S.cur] : []).find(x => x && x.id === dl.dataset.dl); downloadSong(song); return; } const b = e.target.closest('[data-req]'); if (b) request(b.dataset.req); const r = e.target.closest('[data-rm]'); if (r) removeSub(r.dataset.rm); const t = e.target.closest('[data-amt]'); if (t) { CB.$$('[data-amt]').forEach(x => x.classList.toggle('on', x === t)); tipAmt = +t.dataset.amt; } const p = e.target.closest('[data-promo]'); if (p) { CB.$$('[data-promo]').forEach(x => x.classList.toggle('on', x === p)); promo = p.dataset.promo; } });
 $('#reqSearch').oninput = renderReq;
 /* submissions */
 function renderSubs() { $('#subList').innerHTML = community.length ? community.map(s => row(s, `<button data-req="${s.id}">Play next</button><button class="icon" data-rm="${s.id}" title="Remove">x</button>`)).join('') : '<p class="muted small">No listener songs yet. Be the first artist on the station.</p>'; }
@@ -514,6 +535,7 @@ function tune() { audioGraph(); S.on = true; $('#tuneIn').textContent = 'On Air'
 $('#tuneIn').onclick = tune;
 $('#pauseBtn').onclick = () => { if (!S.cur) return tune(); audioGraph(); au.paused ? au.play() : au.pause(); };
 $('#nextBtn').onclick = () => { audioGraph(); S.on = true; next(); };
+$('#dlBtn').onclick = () => { downloadSong(S.cur); };
 $('#vol').oninput = e => { au.volume = e.target.value / 100; $('#volTxt').textContent = e.target.value + '%'; CB.save('vol', +e.target.value); };
 $('#vol').value = CB.load('vol', 80); $('#volTxt').textContent = $('#vol').value + '%';
 /* VR radio studio */
