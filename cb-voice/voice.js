@@ -562,37 +562,46 @@
     };
   }
 
+  function cleanApi() {
+    const g = typeof globalThis !== 'undefined' ? globalThis : null;
+    if (g && g.CBCleanVocal && typeof g.CBCleanVocal.processMono === 'function') return g.CBCleanVocal;
+    if (typeof require === 'function') {
+      try { return require('../shared/clean-vocal.js'); } catch (e) { return null; }
+    }
+    return null;
+  }
+
   function vocalChain(buf, sr) {
-    const hp = biquad('highpass', 90, 0.7, 0, sr);
-    const scoop = biquad('peaking', 380, 0.9, -2.0, sr);
-    const presence = biquad('peaking', 2800, 0.8, 1.35, sr);
-    const air = biquad('highshelf', 9000, 0.7, 1.15, sr);
-    const essF = 2 * Math.PI * 6500 / sr;
+    const api = cleanApi();
+    if (api) {
+      api.processMono(buf, sr, { reverb: true, gate: false });
+      return;
+    }
+    const hp = biquad('highpass', 95, 0.707, 0, sr);
+    const scoop = biquad('peaking', 320, 0.9, -2.4, sr);
+    const presence = biquad('peaking', 4000, 0.85, 3.2, sr);
+    const essF = 2 * Math.PI * 6200 / sr;
     const essA = Math.exp(-essF);
     let lp = 0, env = 0, cenv = 0;
-    const th = 0.12;
-    const ratio = 2.4;
-    const atk = Math.exp(-1 / (sr * 0.008));
-    const rel = Math.exp(-1 / (sr * 0.12));
-    const deessRel = Math.exp(-1 / (sr * 0.04));
+    const th = Math.pow(10, -18 / 20);
+    const rel = Math.exp(-1 / (sr * 0.16));
+    const deessRel = Math.exp(-1 / (sr * 0.045));
     for (let i = 0; i < buf.length; i++) {
-      let x = air(presence(scoop(hp(buf[i]))));
+      let x = presence(scoop(hp(buf[i])));
       lp = essA * lp + (1 - essA) * x;
       const high = x - lp;
       const ha = Math.abs(high);
       env = ha > env ? ha : env * deessRel + ha * (1 - deessRel);
-      const dg = env > 0.09 ? 0.09 / env : 1;
-      x = lp + high * (0.45 + 0.55 * dg);
+      const dg = env > 0.085 ? Math.max(0.38, 0.085 / env) : 1;
+      x = lp + high * (0.42 + 0.58 * dg);
       const a = Math.abs(x);
       cenv = a > cenv ? a : cenv * rel + a * (1 - rel);
       let cg = 1;
-      if (cenv > th) cg = (th + (cenv - th) / ratio) / cenv;
-      buf[i] = x * cg * 1.15;
-    }
-    const p = peakOf(buf);
-    if (p > 0) {
-      const g = 0.72 / p;
-      for (let i = 0; i < buf.length; i++) buf[i] *= g;
+      if (cenv > th) cg = (th + (cenv - th) / 2.15) / cenv;
+      let y = x * cg * 1.12;
+      if (y > 0.89) y = 0.89;
+      if (y < -0.89) y = -0.89;
+      buf[i] = y;
     }
   }
 
@@ -632,7 +641,7 @@
     const mono = new Float32Array(n);
     const rand = mulberry((opts.seed == null ? 17 : opts.seed) * 9973 + 13);
     const res = [0, 1, 2, 3, 4].map(function (i) { return resonator(VOWELS['@'][i], BW[i], sr); });
-    const singer = resonator(2850, 160, sr);
+    const singer = resonator(3600, 180, sr);
     const chest = resonator(520, 90, sr);
     const nasalRes = resonator(280, 70, sr);
     const sRes = resonator(6500, 1400, sr);
@@ -766,7 +775,7 @@
             y = noiseAt(seg.ph) * asp;
           }
         } else if (typ === 'fric' || typ === 'vfric') {
-          const amt = seg.restBreath ? (seg.amount || 0.04) : (typ === 'fric' ? 0.30 : 0.28);
+          const amt = seg.restBreath ? (seg.amount || 0.035) : (typ === 'fric' ? 0.22 : 0.2);
           env = Math.sin(Math.PI * Math.min(1, u * 1.2));
           y = noiseAt(seg.ph) * amt;
         }
@@ -797,18 +806,18 @@
           let breath = rand() * 2 - 1;
           airLp += 0.22 * (breath - airLp);
           breath = breath - airLp;
-          const breathAmt = (0.045 + 0.03 * (1 - u) + (seg.ph === 'HH' ? 0.07 * (1 - smooth(t / 0.28)) : 0)) * Math.max(0, breathScale);
+          const breathAmt = (0.032 + 0.02 * (1 - u) + (seg.ph === 'HH' ? 0.05 * (1 - smooth(t / 0.28)) : 0)) * Math.max(0, breathScale);
           const source = sourcePulse * 0.95 + breath * breathAmt;
           const fv = targets(seg, u, prevF, nextF);
           const bwMul = typ === 'nasal' ? 0.85 : 1;
           for (let k = 0; k < 5; k++) res[k].set((fv[k] || 4000) * formant * (1 + 0.0012 * Math.sin(2 * Math.PI * 0.45 * (seg.t + t) + k)), BW[k] * bwMul * (1 + 0.08 * (1 - u)));
-          let vf = res[0].tick(source) * 1.05
-            + res[1].tick(source) * 0.95
-            + res[2].tick(source) * 0.55
-            + res[3].tick(source) * 0.28
-            + res[4].tick(source) * 0.14
-            + singer.tick(source) * (typ === 'nasal' ? 0.1 : 0.22)
-            + chest.tick(source) * (typ === 'nasal' ? 0.28 : 0.16);
+          let vf = res[0].tick(source) * 0.92
+            + res[1].tick(source) * 1.08
+            + res[2].tick(source) * 0.7
+            + res[3].tick(source) * 0.34
+            + res[4].tick(source) * 0.16
+            + singer.tick(source) * (typ === 'nasal' ? 0.1 : 0.3)
+            + chest.tick(source) * (typ === 'nasal' ? 0.22 : 0.1);
           if (typ === 'nasal') vf = vf * 0.75 + nasalRes.tick(source) * 0.55;
           if (typ === 'vstop' && i >= closeN + burstN) y += vf * 0.8;
           else if (typ !== 'stop' && typ !== 'vstop' && typ !== 'vfric' && typ !== 'fric') y = vf;
@@ -841,15 +850,15 @@
 
     let peak = peakOf(mono);
     if (peak > 0) {
-      const g = 0.72 / peak;
+      const g = Math.min(1.4, 0.8 / peak);
       for (let i = 0; i < n; i++) mono[i] *= g;
     }
     vocalChain(mono, sr);
 
     const left = new Float32Array(n);
     const right = new Float32Array(n);
-    const wet = 0.28;
-    const dry = 0.78;
+    const wet = 0.1;
+    const dry = 0.92;
     const preDelay = Math.round(0.018 * sr);
     for (let i = 0; i < n; i++) {
       const dryS = mono[i];
@@ -866,10 +875,12 @@
 
     peak = Math.max(peakOf(left), peakOf(right));
     if (peak < 0.02) throw new Error('The Coffeebreak voice returned silence.');
-    const g = 0.89 / peak;
-    for (let i = 0; i < n; i++) {
-      left[i] *= g;
-      right[i] *= g;
+    if (peak > 0.9) {
+      const g = 0.89 / peak;
+      for (let i = 0; i < n; i++) {
+        left[i] *= g;
+        right[i] *= g;
+      }
     }
     return encodeWav(left, right, sr);
   }

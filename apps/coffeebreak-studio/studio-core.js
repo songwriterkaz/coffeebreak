@@ -34,9 +34,22 @@ function findAudio(x, depth) {
 }
 export { findAudio };
 
+export function clearVocalStyle(style, lyrics) {
+  const text = String(lyrics || "").trim();
+  const instrumental = /^\[instrumental\]$/i.test(text) || (!text && /\binstrumental\b/i.test(style || ""));
+  if (instrumental) return String(style || "");
+  const tag = "clear lead vocal, intelligible words, vocal in front of the mix, dry studio vocal";
+  const base = String(style || "").replace(/[,\s]+$/, "");
+  if (/clear lead vocal/i.test(base)) return base.slice(0, 500);
+  return ((base ? base + ", " : "") + tag).slice(0, 500);
+}
+
 export function buildV15Args(params, song) {
+  const modelParam = (params || []).find(function (p) { return p.parameter_name === "selected_model"; });
+  const model = (modelParam && modelParam.parameter_default) || "acestep-v15-xl-turbo";
+  const turbo = /turbo/i.test(model);
   const over = {
-    "prompt": song.style,
+    "prompt": clearVocalStyle(song.style, song.lyrics),
     "lyrics": song.lyrics,
     "vocal language": song.lang || "en",
     "audio duration (seconds)": song.duration,
@@ -48,6 +61,7 @@ export function buildV15Args(params, song) {
     const label = String(p.label || "").toLowerCase();
     if (p.parameter_name === "generation_mode") return "custom";
     if (p.parameter_name === "selected_model") return p.parameter_default || "acestep-v15-xl-turbo";
+    if (p.parameter_name === "shift" || label === "shift") return turbo ? 3 : (p.parameter_has_default ? p.parameter_default : 1);
     if (Object.prototype.hasOwnProperty.call(over, label)) return over[label];
     if (p.parameter_has_default) return p.parameter_default;
     const t = p.python_type && p.python_type.type;
@@ -67,16 +81,18 @@ export async function runBackend(Client, backend, song, onStatus, token) {
   if (token) opts.token = token;
   onStatus("Connecting to " + backend.name + "...");
   const app = await Client.connect(backend.id, opts);
+  const sung = Object.assign({}, song, { style: clearVocalStyle(song.style, song.lyrics) });
   let endpoint, args;
   if (backend.kind === "v15") {
     const api = await app.view_api();
     const ep = api.named_endpoints["/generation_wrapper"];
     if (!ep) throw new Error("This music engine changed its menu. Trying another one.");
     endpoint = "/generation_wrapper";
-    args = buildV15Args(ep.parameters, song);
+    args = buildV15Args(ep.parameters, sung);
   } else {
     endpoint = "/generate";
-    args = [song.style, song.lyrics, song.duration, 8, 7.0, -1, "", 0.8];
+    /* infer_step 8 is the turbo setting. The prompt asks for a vocal that sits in front. */
+    args = [sung.style, song.lyrics, song.duration, 8, 7.0, -1, "", 0.8];
   }
   const job = app.submit(endpoint, args);
   let data = null;
