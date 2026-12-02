@@ -71,7 +71,12 @@ Coffeebreak with a happy beat</textarea>
   <h2>2. Your new song</h2>
   <p id="resTitle" class="restitle"></p>
   <audio id="player" controls></audio>
-  <p><a id="dl" class="btn" download>⬇ Download</a></p>
+  <p class="song-actions"><a id="dl" class="btn" download>⬇ Download</a> <button type="button" id="dlWav" class="btn">Download WAV</button></p>
+  <p class="small muted">Save song as WAV. 16-bit, 44.1 kHz stereo, the full mix as heard.</p>
+  <div id="wavProgress" class="status" hidden role="status" aria-live="polite">
+    <progress id="wavBar" max="100" value="0"></progress>
+    <span id="wavMsg"></span>
+  </div>
   <p>You own 100% of the commercial rights to the songs you create here. Use, sell, stream and license them freely.</p>
   <p class="small muted" id="resInfo"></p>
 </section>

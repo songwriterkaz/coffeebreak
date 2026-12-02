@@ -1,5 +1,6 @@
 import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client@2.8.0/dist/index.min.js";
 import { makeSong } from "./studio-core.js";
+import { mixToWavBlob, wavFilename, wavProgressText, WAV_DONE_TEXT, WAV_FAIL_TEXT, WAV_EMPTY_TEXT } from "./wav-export.mjs";
 
 const $ = (id) => document.getElementById(id);
 const LIST_KEY = "cbStudioSongs.v1";
@@ -73,8 +74,79 @@ function showSong(title, blobOrUrl, info) {
   $("dl").href = url;
   $("dl").download = safeName(title) + "." + extOf(typeof blobOrUrl === "string" ? null : blobOrUrl, url);
   $("resInfo").textContent = info || "";
+  clearWavProgress();
   $("result").scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+function clearWavProgress() {
+  $("wavProgress").hidden = true;
+  $("wavBar").value = 0;
+  $("wavMsg").textContent = "";
+  $("dlWav").disabled = false;
+}
+function songSourceUrl() {
+  const player = $("player");
+  if (player.currentSrc) return player.currentSrc;
+  const attr = player.getAttribute("src");
+  if (!attr) return "";
+  try { return new URL(attr, location.href).href; } catch (e) { return ""; }
+}
+function showWavMessage(text, value) {
+  $("wavProgress").hidden = false;
+  $("wavMsg").textContent = text;
+  $("wavBar").value = value;
+}
+async function decodeSong(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Could not read the song audio.");
+  const bytes = await response.arrayBuffer();
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new Ctx();
+  try {
+    return await ctx.decodeAudioData(bytes.slice(0));
+  } finally {
+    if (ctx.close) await ctx.close().catch(function () {});
+  }
+}
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+}
+$("dlWav").onclick = async function () {
+  const btn = $("dlWav");
+  const url = songSourceUrl();
+  const title = ($("resTitle").textContent || "").trim();
+  if (!url) {
+    showWavMessage(WAV_EMPTY_TEXT, 0);
+    return;
+  }
+  btn.disabled = true;
+  showWavMessage(wavProgressText(0), 0);
+  try {
+    const audio = await decodeSong(url);
+    const player = $("player");
+    const blob = await mixToWavBlob(audio, {
+      volume: player.volume,
+      muted: player.muted,
+      onProgress: function (fraction) {
+        const pct = Math.max(0, Math.min(100, Math.round(fraction * 100)));
+        showWavMessage(wavProgressText(fraction), pct);
+      },
+    });
+    downloadBlob(blob, wavFilename(title));
+    showWavMessage(WAV_DONE_TEXT, 100);
+  } catch (e) {
+    showWavMessage(WAV_FAIL_TEXT, 0);
+  } finally {
+    btn.disabled = false;
+  }
+};
 
 async function renderList() {
   const ul = $("songList");
@@ -156,3 +228,4 @@ $("go").onclick = async () => {
 };
 
 renderList();
+window.__cbStudioReady = true;
