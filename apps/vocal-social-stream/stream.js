@@ -58,7 +58,7 @@
     return card;
   }
 
-  function drawPosts(host, posts, shared) {
+  function drawPosts(host, posts, shared, withDelete) {
     host.innerHTML = '';
     var note = document.getElementById('news-note');
     if (note) note.textContent = shared ? 'Shared newsfeed for Vocal Social walls.' : 'On this device for now. The wall Worker is not deployed, so new text stays in this browser.';
@@ -89,6 +89,31 @@
           else if (document.getElementById('open')) document.getElementById('open').click();
         });
       };
+      if (withDelete && walls.canRemove(p)) {
+        var del = document.createElement('button');
+        del.className = 'btn quiet';
+        del.type = 'button';
+        del.textContent = 'Delete';
+        del.onclick = function () {
+          if (!confirm('Delete this post?')) return;
+          del.disabled = true;
+          walls.remove(p.id).then(function () {
+            var opener = document.getElementById('open');
+            if (opener && host && host.id === 'wall') opener.click();
+            else card.remove();
+          }, function (err) {
+            del.disabled = false;
+            var msg = card.querySelector('.delete-msg');
+            if (!msg) {
+              msg = document.createElement('span');
+              msg.className = 'tag delete-msg';
+              card.querySelector('.row').appendChild(msg);
+            }
+            msg.textContent = String((err && err.message) || 'Could not delete that post.').replace(/!/g, '');
+          });
+        };
+        card.querySelector('.row').appendChild(del);
+      }
       host.appendChild(card);
     });
   }
@@ -101,7 +126,7 @@
     app().innerHTML = '<section class="card"><h2>Walls</h2><p>Open a handle to see that person\'s wall. Posts here are the same notes as the stream newsfeed.</p><input id="who" placeholder="handle"><p><button class="btn" id="open" type="button">Open wall</button></p><div id="wall"></div></section>';
     document.getElementById('open').onclick = function () {
       var handle = document.getElementById('who').value.trim() || 'you';
-      walls.wall(handle).then(function (j) { drawPosts(document.getElementById('wall'), j.posts || [], j.shared); });
+      walls.wall(handle).then(function (j) { drawPosts(document.getElementById('wall'), j.posts || [], j.shared, true); });
     };
   }
 
