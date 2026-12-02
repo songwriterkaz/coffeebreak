@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Coffeebreak Motion Bowl</title>
+<link rel="icon" href="cb-logo.png">
+<meta name="description" content="Coffeebreak Motion Bowl is a Wii-style bowling game you play with your phone motion sensors, or with a mouse or touch fallback. US$10.">
+<script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:linear-gradient(160deg,#ffe3f1,#ffc2df 50%,#f7d9a8);color:#3a1030;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#ff4fa3;color:#fff;box-shadow:0 2px 10px #0002}
+header img{width:48px;height:48px;border-radius:50%;background:#fff;object-fit:cover}
+header h1{font-size:1.15rem;margin:0;font-weight:700}
+.price-pill{margin-left:auto;background:#fff;color:#c2186a;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.9rem;white-space:nowrap}
+main{max-width:980px;margin:0 auto;padding:12px 12px 24px}
+.card{background:#fff;border-radius:18px;padding:12px 14px;margin:10px 0;box-shadow:0 4px 16px #ff4fa333}
+#board{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;font-size:.72rem;text-align:center}
+.frame{border:1px solid #ffb3d6;border-radius:8px;overflow:hidden;background:#fff8fb}
+.frame b{display:block;background:#ff4fa3;color:#fff;padding:2px 0}
+.rolls{display:grid;grid-template-columns:1fr 1fr 1fr;min-height:22px}
+.rolls span{border-left:1px solid #ffd0e6;padding:2px 0}
+.rolls span:first-child{border-left:0}
+.total{font-weight:700;padding:3px 0}
+#stage-wrap{position:relative;border-radius:16px;overflow:hidden;background:#1b1020;aspect-ratio:16/10;touch-action:none}
+#cv{width:100%;height:100%;display:block;cursor:crosshair}
+#hud{position:absolute;left:10px;top:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;color:#fff;text-shadow:0 1px 4px #000;font-weight:600}
+button,.btn{background:#ff4fa3;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-size:1rem;cursor:pointer;margin:4px 4px 4px 0;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#e0358a}
+button.alt{background:#fff;color:#ff4fa3;border:2px solid #ff4fa3}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.muted{color:#8a5a78;font-size:.9rem}
+.pay{background:#fff0f7;border:2px dashed #ff4fa3;border-radius:14px;padding:14px;text-align:center}
+#gate{position:fixed;inset:0;background:rgba(58,16,48,.88);display:flex;align-items:center;justify-content:center;padding:16px;z-index:40}
+#gate .panel{background:#fff;max-width:460px;width:100%;border-radius:20px;padding:22px;text-align:center;color:#3a1030}
+#gate img{width:96px;height:96px;border-radius:50%;background:#fff;object-fit:cover}
+#gate h2{margin:10px 0 6px}
+footer{background:#3a1030;color:#ffd6ea;padding:20px 16px;font-size:.85rem;text-align:center}
+footer a{color:#ff9ccc;margin:0 8px}
+.gfm{background:#fff;color:#c2186a;border:2px solid #ff4fa3}
+#toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#3a1030;color:#fff;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <img src="cb-logo.png" alt="Coffeebreak logo">
+  <h1>Coffeebreak Motion Bowl</h1>
+  <div class="price-pill">US$10</div>
+</header>
+<main>
+  <div class="card">
+    <div id="board" aria-label="Scoreboard"></div>
+    <p class="muted" id="status">Frame 1, first roll. Aim, then throw.</p>
+  </div>
+  <div class="card" style="padding:0">
+    <div id="stage-wrap">
+      <canvas id="cv" width="960" height="600"></canvas>
+      <div id="hud"><span id="hud-left">Ready</span><span id="hud-right">Power 0</span></div>
+      <div id="toast" role="status"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <button id="btn-motion" type="button">Enable motion sensors</button>
+      <button id="btn-bowl" class="alt" type="button">Hold to bowl</button>
+      <button id="btn-new" class="alt" type="button">New game</button>
+    </div>
+    <p class="muted">On a phone, hold it like a remote, tap Enable motion sensors, then press and hold Hold to bowl, swing forward, and release. On a computer, drag the ball back to set power, move sideways for aim and hook, then release. You can also use a finger on the lane.</p>
+  </div>
+  <div class="pay card" role="note">
+    <p><b>Coffeebreak Motion Bowl is US$10</b> to buy. Pay by PayID (Teachers Mutual Bank): <b>darkokaz@gmx.com</b>. Put "Coffeebreak Motion Bowl" and your email in the payment description.</p>
+    <p><a class="btn gfm" href="https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st" target="_blank" rel="noopener">Support Coffeebreak on GoFundMe</a></p>
+  </div>
+</main>
+<footer>
+  <p><b>Disclaimer:</b> Provided as is for personal and entertainment use. It is not professional, medical, legal or financial advice. Coffeebreak keeps all rights to its products, designs, apps, name and logo. Buyers may resell physical products they bought, but may not copy them or make their own versions. Subject to Australian Consumer Law. Coffeebreak and app names are trademarks of Karen O'Brien. Other brands belong to their owners. Coffeebreak is not affiliated with or endorsed by them.</p>
+  <p>Supporting the future with <a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla</a> and <a href="https://www.starlink.com" target="_blank" rel="noopener">Starlink</a></p>
+  <p><a href="../../">Coffeebreak hub</a></p>
+</footer>
+<div id="gate">
+  <div class="panel">
+    <img src="cb-logo.png" alt="Coffeebreak logo">
+    <h2>Coffeebreak Motion Bowl</h2>
+    <p>A Wii-style bowling game you play with your phone motion sensors, or with a mouse or touch fallback.</p>
+    <p><b>Price: US$10</b></p>
+    <p>Pay by PayID (Teachers Mutual Bank): <b>darkokaz@gmx.com</b>. Put "Coffeebreak Motion Bowl" and your email in the payment description.</p>
+    <p><a class="btn gfm" href="https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st" target="_blank" rel="noopener">Support Coffeebreak on GoFundMe</a></p>
+    <p><button id="btn-paid" type="button">I have paid US$10</button></p>
+    <p class="muted">This unlocks the game on this device after you have sent the PayID payment.</p>
+  </div>
+</div>
+<script>
+(function(){
+  const KEY='cb_motion_bowl_paid_v1';
+  const gate=document.getElementById('gate');
+  if(localStorage.getItem(KEY)==='1') gate.style.display='none';
+  document.getElementById('btn-paid').onclick=()=>{localStorage.setItem(KEY,'1');gate.style.display='none';toast('Unlocked on this device');};
+
+  const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  const W=960,H=600;
+  const toastEl=document.getElementById('toast');
+  let toastT=0;
+  function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),1800);}
+
+  // Lane coords: x in [-1,1], z from 0 (foul line) to 1 (pins), y up.
+  const PINR=0.045, BALLR=0.07, LANE_HALF=0.42, PIN_Z=0.92, GUTTER=0.5;
+
+  function pinLayout(){
+    const rows=[[0],[-1,1],[-2,0,2],[-3,-1,1,3]];
+    const pins=[];
+    rows.forEach((row,r)=>{
+      row.forEach(slot=>{
+        pins.push({x:slot*0.09,z:PIN_Z+r*0.055,y:0,vx:0,vz:0,fallen:false,vis:true});
+      });
+    });
+    return pins;
+  }
+
+  let pins=pinLayout();
+  let ball={x:0,z:0.02,y:0,vx:0,vz:0,spin:0,moving:false,inGutter:false,hidden:false};
+  let dragging=false, dragStart=null, aimX=0, power=0, hook=0;
+  let holdingBowl=false, motionOn=false, swingPeak=0, swingBack=0;
+  let frames=Array.from({length:10},()=>({rolls:[],score:null}));
+  let frameI=0, rollI=0, pending=false, gameOver=false, lastStanding=10;
+
+  function standing(){return pins.filter(p=>!p.fallen).length;}
+  function resetPins(){pins=pinLayout();lastStanding=10;}
+  function resetBall(){ball={x:aimX,z:0.02,y:0,vx:0,vz:0,spin:0,moving:false,inGutter:false,hidden:false};power=0;}
+
+  function renderBoard(){
+    const el=document.getElementById('board');
+    el.innerHTML=frames.map((f,i)=>{
+      const r=f.rolls.slice();
+      while(r.length<(i===9?3:2)) r.push('');
+      const cells=r.map((v,k)=>{
+        if(v==='X') return 'X';
+        if(v==='/') return '/';
+        if(v==='-') return '-';
+        return v===''?'':v;
+      }).map(v=>`<span>${v}</span>`).join('');
+      const tot=f.score==null?'':f.score;
+      return `<div class="frame"><b>${i+1}</b><div class="rolls">${cells}</div><div class="total">${tot}</div></div>`;
+    }).join('');
+  }
+
+  function markRoll(pinsDown, isLastFrame){
+    const f=frames[frameI];
+    const first=rollI===0;
+    if(!isLastFrame){
+      if(first && pinsDown===10){f.rolls.push('X');}
+      else if(!first && standing()===0){f.rolls.push('/');}
+      else if(pinsDown===0){f.rolls.push('-');}
+      else f.rolls.push(String(pinsDown));
+    } else {
+      const prev=f.rolls[f.rolls.length-1];
+      if(pinsDown===10 && (first || prev==='X' || prev==='/')) f.rolls.push('X');
+      else if(!first && prev!=='X' && prev!=='/' && standing()===0) f.rolls.push('/');
+      else if(pinsDown===0) f.rolls.push('-');
+      else f.rolls.push(String(pinsDown));
+    }
+  }
+
+  function rollValue(sym){
+    if(sym==='X') return 10;
+    if(sym==='/') return 10;
+    if(sym==='-'||sym==null||sym==='') return 0;
+    return parseInt(sym,10)||0;
+  }
+  function framePins(f,i){
+    const r=f.rolls;
+    if(!r.length) return null;
+    const vals=r.map(rollValue);
+    if(i<9){
+      if(r[0]==='X') return 10;
+      if(r.length>=2 && r[1]==='/') return 10;
+      if(r.length>=2) return vals[0]+(r[1]==='/'?0:vals[1]);
+      return null;
+    }
+    return null;
+  }
+  function computeScores(){
+    const seq=[];
+    frames.forEach((f,i)=>{
+      f.rolls.forEach((r,k)=>{
+        if(r==='X') seq.push({v:10,t:'X',i,k});
+        else if(r==='/') seq.push({v:10-rollValue(frames[i].rolls[k-1]),t:'/',i,k});
+        else if(r==='-') seq.push({v:0,t:'n',i,k});
+        else if(r!=='') seq.push({v:parseInt(r,10)||0,t:'n',i,k});
+      });
+    });
+    let running=0;
+    for(let i=0;i<10;i++){
+      const f=frames[i];
+      const idxs=[];
+      seq.forEach((s,n)=>{if(s.i===i) idxs.push(n);});
+      if(!idxs.length){f.score=null;continue;}
+      const first=seq[idxs[0]];
+      function nextSum(from,n){
+        let s=0,c=0;
+        for(let k=from;k<seq.length && c<n;k++){s+=seq[k].v;c++;}
+        return c===n?s:null;
+      }
+      if(i<9){
+        if(first.t==='X'){
+          const add=nextSum(idxs[0]+1,2);
+          if(add==null){f.score=null;continue;}
+          running+=10+add;f.score=running;
+        } else if(f.rolls[1]==='/'){
+          const add=nextSum(idxs[1]+1,1);
+          if(add==null){f.score=null;continue;}
+          running+=10+add;f.score=running;
+        } else if(f.rolls.length>=2){
+          running+=rollValue(f.rolls[0])+rollValue(f.rolls[1]);f.score=running;
+        } else f.score=null;
+      } else {
+        if(f.rolls.length>=2 && (f.rolls[0]==='X'||f.rolls[1]==='/') && f.rolls.length<3){f.score=null;continue;}
+        if(f.rolls.length>=2 && f.rolls[0]!=='X' && f.rolls[1]!=='/' ){
+          running+=rollValue(f.rolls[0])+rollValue(f.rolls[1]);f.score=running;
+        } else if(f.rolls.length>=3){
+          let s=0;
+          f.rolls.forEach((r,k)=>{
+            if(r==='/') s+=10-rollValue(f.rolls[k-1]);
+            else s+=rollValue(r);
+          });
+          running+=s;f.score=running;
+        } else f.score=null;
+      }
+    }
+  }
+
+  function setStatus(){
+    if(gameOver){
+      const s=frames[9].score;
+      document.getElementById('status').textContent='Game over. Final score '+s+'. Start a new game when you are ready.';
+      return;
+    }
+    const names=['first','second','third'];
+    document.getElementById('status').textContent='Frame '+(frameI+1)+', '+names[rollI]+' roll. Standing pins: '+standing()+'.';
+  }
+
+  function finishRoll(){
+    pending=false;
+    const stoodBefore=lastStanding;
+    const stoodNow=standing();
+    const down=stoodBefore-stoodNow;
+    const last=frameI===9;
+    markRoll(down,last);
+    computeScores();
+    renderBoard();
+    if(down===10 && rollI===0) toast('Strike');
+    else if(!last && rollI===1 && stoodNow===0) toast('Spare');
+    else if(down===0) toast('Gutter or miss');
+
+    if(!last){
+      if(rollI===0 && down===10){frameI++;rollI=0;resetPins();resetBall();}
+      else if(rollI===0){rollI=1;lastStanding=stoodNow;resetBall();}
+      else {frameI++;rollI=0;resetPins();resetBall();}
+    } else {
+      const r=frames[9].rolls;
+      const extra=(r[0]==='X'||r[1]==='/');
+      if(r.length===1){
+        rollI=1;
+        if(r[0]==='X') resetPins();
+        lastStanding=standing();
+        resetBall();
+      } else if(r.length===2 && extra){
+        rollI=2;
+        if(r[1]==='X'||r[1]==='/') resetPins();
+        lastStanding=standing();
+        resetBall();
+      } else {
+        gameOver=true;
+      }
+    }
+    setStatus();
+  }
+
+  function throwBall(spd, ang, spin){
+    if(ball.moving||pending||gameOver||gate.style.display!=='none') return;
+    const speed=Math.max(0.35,Math.min(1.35,spd));
+    ball.vx=Math.sin(ang)*speed*0.35;
+    ball.vz=Math.cos(ang)*speed*0.85;
+    ball.spin=spin;
+    ball.moving=true;
+    ball.inGutter=false;
+    pending=true;
+  }
+
+  function collide(a,b,ra,rb){
+    const dx=b.x-a.x, dz=b.z-a.z;
+    const d=Math.hypot(dx,dz)||0.0001;
+    if(d>=ra+rb) return false;
+    const nx=dx/d,nz=dz/d;
+    const overlap=ra+rb-d;
+    a.x-=nx*overlap*0.5; a.z-=nz*overlap*0.5;
+    b.x+=nx*overlap*0.5; b.z+=nz*overlap*0.5;
+    const av= (a.vx||0)*nx+(a.vz||0)*nz;
+    const bv= (b.vx||0)*nx+(b.vz||0)*nz;
+    const diff=bv-av;
+    a.vx=(a.vx||0)+diff*nx; a.vz=(a.vz||0)+diff*nz;
+    b.vx=(b.vx||0)-diff*nx; b.vz=(b.vz||0)-diff*nz;
+    return true;
+  }
+
+  function step(dt){
+    if(!ball.moving) return;
+    ball.vx+=ball.spin*dt*0.55;
+    ball.spin*=Math.pow(0.2,dt);
+    ball.x+=ball.vx*dt;
+    ball.z+=ball.vz*dt;
+    ball.vx*=Math.pow(0.18,dt*0.15);
+    if(Math.abs(ball.x)>LANE_HALF && !ball.inGutter){
+      ball.inGutter=true;
+      ball.vx=0; ball.spin=0;
+      ball.x=Math.sign(ball.x)*(LANE_HALF+0.06);
+    }
+    if(ball.inGutter){
+      ball.x=Math.sign(ball.x)*(LANE_HALF+0.06);
+    } else {
+      pins.forEach(p=>{
+        if(p.fallen) return;
+        if(collide(ball,p,BALLR,PINR)){
+          p.fallen=true;
+          p.vx+= (p.x-ball.x)*2;
+          p.vz+=0.3+Math.random()*0.2;
+        }
+      });
+    }
+    pins.forEach((p,i)=>{
+      if(!p.fallen) return;
+      p.x+=p.vx*dt; p.z+=p.vz*dt;
+      p.vx*=Math.pow(0.08,dt); p.vz*=Math.pow(0.08,dt);
+      pins.forEach((q,j)=>{
+        if(i>=j||!q.fallen) return;
+        collide(p,q,PINR,PINR);
+      });
+      if(!p.fallen) return;
+    });
+    // standing pins can be knocked by fallen pins
+    pins.forEach(p=>{
+      if(p.fallen){
+        pins.forEach(q=>{
+          if(q.fallen) return;
+          if(collide(p,q,PINR,PINR)){
+            q.fallen=true;
+            q.vx+=(q.x-p.x)*3; q.vz+=0.2;
+          }
+        });
+      }
+    });
+    const still=Math.abs(ball.vz)<0.02 && Math.abs(ball.vx)<0.02;
+    const past=ball.z>1.15;
+    const pinsStill=pins.every(p=>!p.fallen || (Math.hypot(p.vx,p.vz)<0.03));
+    if((past||still)&&pinsStill){
+      ball.moving=false;
+      ball.hidden=past||ball.inGutter;
+      setTimeout(finishRoll, 350);
+    }
+  }
+
+  function project(x,z,y){
+    const depth=0.22+z*1.15;
+    const px=W/2 + x*(420/depth);
+    const py=100 + z*430 - y*180/depth;
+    const s=1/depth;
+    return {x:px,y:py,s};
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // room
+    const g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#3b1a2c'); g.addColorStop(1,'#1a0c14');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    // back wall
+    ctx.fillStyle='#5a2240'; ctx.fillRect(0,0,W,120);
+    ctx.fillStyle='#fff'; ctx.font='bold 22px system-ui'; ctx.textAlign='center';
+    ctx.fillText('Coffeebreak Motion Bowl', W/2, 36);
+    ctx.font='14px system-ui'; ctx.fillText('US$10', W/2, 58);
+
+    // lane trapezoid
+    const fl=project(-LANE_HALF,0,0), fr=project(LANE_HALF,0,0);
+    const bl=project(-LANE_HALF,1.05,0), br=project(LANE_HALF,1.05,0);
+    ctx.beginPath(); ctx.moveTo(fl.x,fl.y); ctx.lineTo(fr.x,fr.y); ctx.lineTo(br.x,br.y); ctx.lineTo(bl.x,bl.y); ctx.closePath();
+    const lg=ctx.createLinearGradient(0,fl.y,0,bl.y);
+    lg.addColorStop(0,'#e8c27a'); lg.addColorStop(1,'#c9953d');
+    ctx.fillStyle=lg; ctx.fill();
+    // gutters
+    const gfl=project(-GUTTER,0,0), gbl=project(-GUTTER,1.05,0);
+    ctx.fillStyle='#2a1520';
+    ctx.beginPath(); ctx.moveTo(gfl.x,gfl.y); ctx.lineTo(fl.x,fl.y); ctx.lineTo(bl.x,bl.y); ctx.lineTo(gbl.x,gbl.y); ctx.closePath(); ctx.fill();
+    const gfr=project(GUTTER,0,0), gbr=project(GUTTER,1.05,0);
+    ctx.beginPath(); ctx.moveTo(fr.x,fr.y); ctx.lineTo(gfr.x,gfr.y); ctx.lineTo(gbr.x,gbr.y); ctx.lineTo(br.x,br.y); ctx.closePath(); ctx.fill();
+    // arrows
+    ctx.strokeStyle='rgba(180,40,90,.35)'; ctx.lineWidth=2;
+    for(let i=1;i<=7;i++){
+      const z=0.12+i*0.07; const p=project(0,z,0);
+      ctx.beginPath(); ctx.moveTo(p.x-18/ (0.4+z), p.y); ctx.lineTo(p.x, p.y-10/(0.4+z)); ctx.lineTo(p.x+18/(0.4+z), p.y); ctx.stroke();
+    }
+    // pins then ball by z
+    const sprites=[];
+    pins.forEach(p=>{
+      if(!p.vis) return;
+      sprites.push({z:p.z, draw:()=>{
+        const pr=project(p.x,p.z,p.fallen?0.02:0.08);
+        const h=48*pr.s, w=22*pr.s;
+        ctx.save();
+        ctx.translate(pr.x,pr.y);
+        if(p.fallen) ctx.rotate(1.1);
+        ctx.fillStyle='#fff';
+        ctx.beginPath(); ctx.ellipse(0,-h*0.15,w*0.45,h*0.55,0,0,7); ctx.fill();
+        ctx.fillStyle='#ff4fa3';
+        ctx.fillRect(-w*0.35,-h*0.45,w*0.7,h*0.16);
+        ctx.strokeStyle='#c9a'; ctx.lineWidth=1; ctx.stroke();
+        ctx.restore();
+      }});
+    });
+    if(!ball.hidden){
+      sprites.push({z:ball.z, draw:()=>{
+        const pr=project(ball.x,ball.z,BALLR);
+        const r=34*pr.s;
+        const grd=ctx.createRadialGradient(pr.x-r*0.3,pr.y-r*0.4,r*0.1,pr.x,pr.y,r);
+        grd.addColorStop(0,'#ff9ad0'); grd.addColorStop(1,'#c2186a');
+        ctx.fillStyle=grd;
+        ctx.beginPath(); ctx.arc(pr.x,pr.y,r,0,7); ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,.35)';
+        ctx.beginPath(); ctx.arc(pr.x-r*0.25,pr.y-r*0.3,r*0.22,0,7); ctx.fill();
+      }});
+    }
+    sprites.sort((a,b)=>a.z-b.z).forEach(s=>s.draw());
+
+    // aim guide
+    if(!ball.moving && !gameOver){
+      const a=project(aimX,0.02,0), b=project(aimX+hook*0.4,0.5,0);
+      ctx.strokeStyle='rgba(255,255,255,.45)'; ctx.setLineDash([8,6]); ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); ctx.setLineDash([]);
+      // power bar
+      ctx.fillStyle='rgba(0,0,0,.35)'; ctx.fillRect(24,H-28,200,12);
+      ctx.fillStyle='#ff4fa3'; ctx.fillRect(24,H-28,200*Math.max(0,Math.min(1,power)),12);
+    }
+  }
+
+  let last=performance.now();
+  function loop(now){
+    const dt=Math.min(0.033,(now-last)/1000); last=now;
+    step(dt);
+    draw();
+    document.getElementById('hud-left').textContent=motionOn?'Motion ready':(dragging?'Aiming':'Ready');
+    document.getElementById('hud-right').textContent='Power '+Math.round(power*100);
+    requestAnimationFrame(loop);
+  }
+  renderBoard(); setStatus(); requestAnimationFrame(loop);
+
+  function canvasPos(e){
+    const r=cv.getBoundingClientRect();
+    const src=e.touches?e.touches[0]:e;
+    return {x:(src.clientX-r.left)*W/r.width, y:(src.clientY-r.top)*H/r.height};
+  }
+  function startDrag(e){
+    if(ball.moving||gameOver||gate.style.display!=='none') return;
+    dragging=true; dragStart=canvasPos(e); power=0;
+    e.preventDefault();
+  }
+  function moveDrag(e){
+    if(!dragging||!dragStart) return;
+    const p=canvasPos(e);
+    const back=Math.max(0, p.y-dragStart.y);
+    power=Math.min(1, back/260);
+    hook=(p.x-dragStart.x)/400;
+    aimX=Math.max(-0.35,Math.min(0.35,(p.x-W/2)/420));
+    ball.x=aimX;
+    e.preventDefault();
+  }
+  function endDrag(e){
+    if(!dragging) return;
+    dragging=false;
+    if(power>0.08) throwBall(0.4+power*0.95, hook*0.5, hook*1.2);
+    else toast('Drag back further to set power');
+    e.preventDefault();
+  }
+  cv.addEventListener('mousedown',startDrag);
+  window.addEventListener('mousemove',moveDrag);
+  window.addEventListener('mouseup',endDrag);
+  cv.addEventListener('touchstart',startDrag,{passive:false});
+  window.addEventListener('touchmove',moveDrag,{passive:false});
+  window.addEventListener('touchend',endDrag);
+
+  // Hold-to-bowl + motion
+  const btnBowl=document.getElementById('btn-bowl');
+  function startHold(){ if(ball.moving||gameOver||gate.style.display!=='none') return; holdingBowl=true; swingPeak=0; swingBack=0; power=0.15; }
+  function endHold(){
+    if(!holdingBowl) return;
+    holdingBowl=false;
+    const spd=Math.max(power, Math.min(1, swingPeak/18));
+    throwBall(0.4+spd*0.95, aimX*0.4+hook*0.3, hook*1.1);
+  }
+  btnBowl.addEventListener('mousedown',startHold);
+  btnBowl.addEventListener('mouseup',endHold);
+  btnBowl.addEventListener('mouseleave',()=>{if(holdingBowl) endHold();});
+  btnBowl.addEventListener('touchstart',e=>{e.preventDefault();startHold();},{passive:false});
+  btnBowl.addEventListener('touchend',e=>{e.preventDefault();endHold();});
+
+  document.getElementById('btn-new').onclick=()=>{
+    frames=Array.from({length:10},()=>({rolls:[],score:null}));
+    frameI=0; rollI=0; pending=false; gameOver=false; aimX=0; hook=0;
+    resetPins(); resetBall(); computeScores(); renderBoard(); setStatus();
+  };
+
+  document.getElementById('btn-motion').onclick=async()=>{
+    try{
+      if(typeof DeviceMotionEvent!=='undefined' && typeof DeviceMotionEvent.requestPermission==='function'){
+        const res=await DeviceMotionEvent.requestPermission();
+        if(res!=='granted'){toast('Motion permission was not granted');return;}
+      }
+      if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
+        await DeviceOrientationEvent.requestPermission();
+      }
+      motionOn=true;
+      toast('Motion sensors are on');
+      window.addEventListener('deviceorientation',ev=>{
+        if(ball.moving) return;
+        const g=ev.gamma; // left-right tilt
+        if(typeof g==='number'){
+          aimX=Math.max(-0.35,Math.min(0.35,g/35));
+          hook=Math.max(-1,Math.min(1,g/30));
+          if(!ball.moving) ball.x=aimX;
+        }
+      });
+      window.addEventListener('devicemotion',ev=>{
+        if(!holdingBowl||ball.moving) return;
+        const a=ev.accelerationIncludingGravity||ev.acceleration; if(!a) return;
+        const mag=Math.hypot(a.x||0,a.y||0,a.z||0);
+        // backswing often lowers, forward swing spikes
+        if(mag<8) swingBack=Math.max(swingBack, 1);
+        if(mag>12) swingPeak=Math.max(swingPeak, mag-9);
+        power=Math.max(power, Math.min(1, swingPeak/16));
+      });
+    }catch(err){
+      toast('Motion is not available, use drag instead');
+    }
+  };
+
+  // No exclamation marks in any user-facing string above.
+})();
+</script>
+<!--cb-game-cart-start--><section id="cb-game-cart" data-store="apps/coffeebreak-bowl" aria-label="Cart"><script type="application/json" id="cb-game-cart-data">{"storeId":"apps/coffeebreak-bowl","currency":"USD","items":[{"id":"full","name":"Coffeebreak Motion Bowl","amount":"10.00","currency":"USD"}]}</script></section><script src="../../payid-cart/cart.js"></script><script src="../../apps/cb-static-checkout.js"></script><script src="../../payid-cart/game-cart.js"></script><script src="../../payid-cart/game-mount.js"></script><!--cb-game-cart-end-->
+</body>
+</html>
