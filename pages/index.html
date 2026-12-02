@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coffeebreak Pages — directory of every Coffeebreak app</title>
-<meta name="description" content="Coffeebreak Pages is Karen's original phone-book style directory of every Coffeebreak app, game and store. Not affiliated with Yellow Pages.">
+<meta name="description" content="Coffeebreak Pages is Karen's original phone-book style directory of every Coffeebreak app, game and store, grouped by colour. Not affiliated with Yellow Pages.">
 <link rel="icon" href="cb-logo.png">
 <script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 <style>
@@ -14,6 +14,7 @@
 }
 * { box-sizing:border-box; }
 html,body { margin:0; padding:0; }
+html { scroll-behavior:smooth; }
 body {
   font-family: "Courier New", Courier, ui-monospace, monospace;
   background:
@@ -21,7 +22,7 @@ body {
     linear-gradient(180deg, #fff3b0 0%, var(--yellow) 40%, #f0d56a 100%);
   color: var(--ink); min-height:100vh;
 }
-.wrap { max-width:1100px; margin:0 auto; padding:16px 14px 48px; }
+.wrap { max-width:1100px; width:100%; margin:0 auto; padding:16px 14px 48px; }
 .brand {
   display:flex; gap:14px; align-items:center; flex-wrap:wrap;
   background: var(--cream); border:3px solid var(--ink);
@@ -33,28 +34,95 @@ body {
 .note { background:#fffbe6; border:2px dashed var(--line); padding:8px 12px; margin:10px 0 16px; font-family: Georgia, serif; font-size:13px; }
 .toolbar {
   display:flex; flex-wrap:wrap; gap:10px; align-items:center;
-  background:var(--cream); border:2px solid var(--ink); padding:10px; margin-bottom:14px;
+  background:var(--cream); border:2px solid var(--ink); padding:10px; margin-bottom:10px;
   position:sticky; top:36px; z-index:20;
 }
-.toolbar input[type=search] { flex:1 1 220px; min-width:180px; font:inherit; font-size:16px; padding:10px 12px; border:2px solid var(--ink); background:#fff; }
-.toolbar select { font:inherit; font-size:14px; padding:10px; border:2px solid var(--ink); background:#fff; }
-.az { display:flex; flex-wrap:wrap; gap:4px; margin:0 0 14px; }
-.az a { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; text-decoration:none; color:var(--ink); background:#fff; border:2px solid var(--ink); font-weight:700; }
-.az a:hover, .az a.on { background:var(--pink); color:#fff; border-color:var(--pink); }
+.toolbar input[type=search] { flex:1 1 220px; min-width:0; font:inherit; font-size:16px; padding:10px 12px; border:2px solid var(--ink); background:#fff; }
+.toolbar select { font:inherit; font-size:14px; padding:10px; border:2px solid var(--ink); background:#fff; max-width:100%; }
+.chips {
+  display:flex; flex-wrap:nowrap; gap:6px; margin:0 0 14px; padding:2px 2px 8px;
+  overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity; scrollbar-width:thin;
+}
+.chips::-webkit-scrollbar { height:6px; }
+.chips::-webkit-scrollbar-thumb { background:#8a6d00; border-radius:99px; }
+.chip {
+  flex:0 0 auto; scroll-snap-align:start;
+  display:inline-flex; align-items:center; gap:6px;
+  min-height:36px; padding:6px 10px; border-radius:999px;
+  border:2px solid transparent; text-decoration:none;
+  font-weight:800; font-size:13px; line-height:1; color:#fff;
+}
+.chip .n { font-weight:600; font-size:12px; opacity:.9; }
+.chip.off { opacity:.38; pointer-events:none; }
+.chip:focus-visible, .card:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+.chip.pink { background:#c2185b; }
+.chip.red { background:#b71c1c; }
+.chip.orange { background:#c2410c; }
+.chip.yellow { background:#f6e27a; color:#2a2208; border-color:#8a6d00; }
+.chip.green { background:#2e7d32; }
+.chip.blue { background:#1565c0; }
+.chip.purple { background:#6a1b9a; }
+.chip.bw { background:#1a1a1a; }
+.chip.brown { background:#4e342e; }
 .meta { font-family: Georgia, serif; font-size:14px; margin:0 0 12px; }
-.sec { margin:22px 0; }
-.sec h2 { margin:0 0 10px; font-size:20px; text-transform:uppercase; letter-spacing:.06em; border-bottom:3px double var(--ink); padding-bottom:4px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
-.card { display:flex; gap:10px; align-items:flex-start; background:#fffef5; border:2px solid var(--ink); text-decoration:none; color:var(--ink); padding:10px; min-height:74px; box-shadow: 3px 3px 0 rgba(42,34,8,.25); }
-.card:hover { background:#fff; transform:translate(-1px,-1px); box-shadow:4px 4px 0 rgba(42,34,8,.35); }
-.icon { flex:0 0 44px; width:44px; height:44px; border:2px solid var(--ink); background:var(--yellow-deep); display:flex; align-items:center; justify-content:center; font-size:22px; font-family: system-ui, sans-serif; }
+.sec {
+  --c:#c2185b; --bg:#ffe4ef; --on:#fff; --card:#fff0f6; --icon:#f48fb1; --edge:#ad1457;
+  margin:18px 0; border:3px solid var(--c); border-radius:14px; background:var(--bg);
+  scroll-margin-top:150px; max-width:100%;
+}
+.sec h2 {
+  margin:0; padding:10px 12px; background:var(--c); color:var(--on);
+  font-size:clamp(18px, 4vw, 22px); text-transform:uppercase; letter-spacing:.06em;
+  border-bottom:none;
+}
+.sec h2 small { font-weight:500; letter-spacing:0; text-transform:none; }
+.sec .blurb { margin:0; padding:8px 12px 0; font-family:Georgia, serif; font-size:13px; color:var(--ink); }
+.sec.pink { --c:#c2185b; --bg:#ffe4ef; --on:#fff; --card:#fff0f6; --icon:#f48fb1; --edge:#ad1457; }
+.sec.red { --c:#b71c1c; --bg:#ffecec; --on:#fff; --card:#fff6f6; --icon:#ef9a9a; --edge:#8e1515; }
+.sec.orange { --c:#c2410c; --bg:#fff1e6; --on:#fff; --card:#fff8f2; --icon:#ffcc80; --edge:#9a3412; }
+.sec.yellow { --c:#e6c200; --bg:#fff8dc; --on:#2a2208; --card:#fffdf2; --icon:#ffe566; --edge:#8a6d00; }
+.sec.green { --c:#2e7d32; --bg:#e8f6ea; --on:#fff; --card:#f4fff5; --icon:#a5d6a7; --edge:#1b5e20; }
+.sec.blue { --c:#1565c0; --bg:#e3f2fd; --on:#fff; --card:#f5faff; --icon:#90caf9; --edge:#0d47a1; }
+.sec.purple { --c:#6a1b9a; --bg:#f3e5f5; --on:#fff; --card:#fdf7ff; --icon:#ce93d8; --edge:#4a148c; }
+.sec.bw { --c:#1a1a1a; --bg:#f4f4f4; --on:#fff; --card:#fff; --icon:#ececec; --edge:#111; }
+.sec.brown { --c:#4e342e; --bg:#f6eee6; --on:#fff; --card:#fffaf5; --icon:#d7ccc8; --edge:#3e2723; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap:10px; padding:10px 12px 12px; }
+.card {
+  display:flex; gap:10px; align-items:flex-start; background:var(--card, #fffef5);
+  border:2px solid var(--edge, var(--ink)); text-decoration:none; color:var(--ink);
+  padding:10px; min-height:74px; min-width:0; max-width:100%;
+  box-shadow:3px 3px 0 var(--edge, rgba(42,34,8,.25));
+}
+.card:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--edge, rgba(42,34,8,.35)); }
+.icon {
+  flex:0 0 44px; width:44px; height:44px; border:2px solid var(--edge, var(--ink));
+  background:var(--icon, var(--yellow-deep)); display:flex; align-items:center; justify-content:center;
+  font-size:22px; font-family:system-ui, sans-serif;
+}
 .card .body { flex:1; min-width:0; }
 .card .name { font-weight:800; font-size:14px; line-height:1.25; word-break:break-word; }
 .card .cat { font-family: Georgia, serif; font-size:12px; color:var(--ink-soft); margin-top:3px; }
 .empty { padding:24px; text-align:center; font-family:Georgia,serif; }
 footer.cb { margin-top:28px; padding:16px; background:#2a1030; color:#ffd6e7; font-family: Georgia, serif; font-size:13px; line-height:1.45; }
 footer.cb a { color:#ffb3d6; }
-@media (max-width:420px) { .brand img { width:48px; height:48px; } .card { min-height:64px; } }
+footer.cb a.gfm {
+  display:inline-block; margin:4px 0; padding:8px 14px; border-radius:999px;
+  background:#c2185b; color:#fff; font:600 13px/1.2 system-ui, sans-serif; text-decoration:none;
+  max-width:100%;
+}
+footer.cb a.gfm:hover { background:#ad1457; }
+@media (max-width:640px) {
+  .wrap { padding:12px 10px 36px; }
+  .toolbar input[type=search], .toolbar select { flex:1 1 100%; }
+  .brand img { width:48px; height:48px; }
+  .card { min-height:64px; }
+  .chip { min-height:40px; }
+  .sec { scroll-margin-top:180px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+}
 </style>
 </head>
 <body>
@@ -66,7 +134,7 @@ footer.cb a { color:#ffb3d6; }
       <p class="tag">Karen's original phone-book directory of every Coffeebreak app, game and store. Yellow pages look, Coffeebreak name — not affiliated with any Yellow Pages trademark or company.</p>
     </div>
   </header>
-  <p class="note">Browse A–Z or by category. Search by name. Every link below was live (HTTP 200) when this directory was built. Tip Karen via PayID (Teachers Mutual Bank): darkokaz@gmx.com</p>
+  <p class="note">Browse by colour. Each colour is sorted A to Z. Search by name, or pick a category. Every link below was live (HTTP 200) when this directory was built. Tip Karen via PayID (Teachers Mutual Bank): darkokaz@gmx.com</p>
   <div class="toolbar">
     <input type="search" id="q" placeholder="Search Coffeebreak Pages…" aria-label="Search">
     <select id="cat" aria-label="Category">
@@ -83,44 +151,24 @@ footer.cb a { color:#ffb3d6; }
       <option value="Travel &amp; Places">Travel &amp; Places (31)</option>
       <option value="Money &amp; Business">Money &amp; Business (16)</option>
     </select>
-    <select id="view" aria-label="View">
-      <option value="az">A–Z</option>
-      <option value="cat">By category</option>
-    </select>
   </div>
-  <nav class="az" id="aznav" aria-label="Alphabet">
-    <a href="#A" data-letter="A" class="on">A</a>
-    <a href="#B" data-letter="B" class="on">B</a>
-    <a href="#C" data-letter="C" class="on">C</a>
-    <a href="#D" data-letter="D" class="on">D</a>
-    <a href="#E" data-letter="E" class="on">E</a>
-    <a href="#F" data-letter="F" class="on">F</a>
-    <a href="#G" data-letter="G" class="on">G</a>
-    <a href="#H" data-letter="H" class="on">H</a>
-    <a href="#I" data-letter="I" class="on">I</a>
-    <a href="#J" data-letter="J" class="on">J</a>
-    <a href="#K" data-letter="K" class="on">K</a>
-    <a href="#L" data-letter="L" class="on">L</a>
-    <a href="#M" data-letter="M" class="on">M</a>
-    <a href="#N" data-letter="N" class="on">N</a>
-    <a href="#O" data-letter="O" class="on">O</a>
-    <a href="#P" data-letter="P" class="on">P</a>
-    <a href="#Q" data-letter="Q" class="on">Q</a>
-    <a href="#R" data-letter="R" class="on">R</a>
-    <a href="#S" data-letter="S" class="on">S</a>
-    <a href="#T" data-letter="T" class="on">T</a>
-    <a href="#U" data-letter="U" class="on">U</a>
-    <a href="#V" data-letter="V" class="on">V</a>
-    <a href="#W" data-letter="W" class="on">W</a>
-    <a href="#" data-letter="X" class="">X</a>
-    <a href="#Y" data-letter="Y" class="on">Y</a>
-    <a href="#Z" data-letter="Z" class="on">Z</a>
+  <nav class="chips" id="colourchips" aria-label="Colour groups">
+    <a class="chip pink" href="#colour-pink" data-colour="pink">Pink <span class="n"></span></a>
+    <a class="chip red" href="#colour-red" data-colour="red">Red <span class="n"></span></a>
+    <a class="chip orange" href="#colour-orange" data-colour="orange">Orange <span class="n"></span></a>
+    <a class="chip yellow" href="#colour-yellow" data-colour="yellow">Yellow <span class="n"></span></a>
+    <a class="chip green" href="#colour-green" data-colour="green">Green <span class="n"></span></a>
+    <a class="chip blue" href="#colour-blue" data-colour="blue">Blue <span class="n"></span></a>
+    <a class="chip purple" href="#colour-purple" data-colour="purple">Purple <span class="n"></span></a>
+    <a class="chip bw" href="#colour-bw" data-colour="bw">Black &amp; White <span class="n"></span></a>
+    <a class="chip brown" href="#colour-brown" data-colour="brown">Brown/Coffee <span class="n"></span></a>
   </nav>
   <p class="meta" id="count">1159 listings</p>
   <div id="results"></div>
   <footer class="cb">
     <p style="margin:0 0 8px"><b>Disclaimer:</b> © Karen O&#x27;Brien (Coffeebreak). Karen O&#x27;Brien keeps all rights to her products, designs, apps, name and logo. Buyers and fans may resell the physical items they bought, but may not copy them or make their own versions. Subject to Australian Consumer Law. Karen claims no copyright or ownership of any third-party brands or products named here; those trademarks belong to their owners and are used only to describe the items.</p>
     <p style="margin:0 0 8px">Payments: <b>Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com</b></p>
+    <p id="cb-gofundme" style="margin:8px 0;text-align:center"><a class="gfm" href="https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st" target="_blank" rel="noopener">Support Coffeebreak on GoFundMe</a></p>
     <p style="margin:0"><a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla</a> · <a href="https://www.starlink.com" target="_blank" rel="noopener">Starlink</a> · <a href="../">Coffeebreak Hub</a></p>
   </footer>
 </div>
@@ -135,63 +183,169 @@ footer.cb a { color:#ffb3d6; }
       if (!DATA.some(function (row) { return row.path === item.path; })) DATA.push(item);
     });
   }
+  var COLOURS = [
+    { id:'pink', name:'Pink', blurb:'Fashion, beauty, dolls and romance' },
+    { id:'red', name:'Red', blurb:'Sport, racing, fire and rescue' },
+    { id:'orange', name:'Orange', blurb:'Games, kitchens and sweets' },
+    { id:'yellow', name:'Yellow', blurb:'Apps, kids, learning and gold' },
+    { id:'green', name:'Green', blurb:'Health, nature, animals and money' },
+    { id:'blue', name:'Blue', blurb:'Water, travel, tech and social' },
+    { id:'purple', name:'Purple', blurb:'Music, magic and spirit' },
+    { id:'bw', name:'Black & White', blurb:'Horror, mystery, print and ink' },
+    { id:'brown', name:'Brown/Coffee', blurb:'Coffee, cafe, chocolate and earth' }
+  ];
+  var DEFAULTS = {
+    'Fashion & Beauty':'pink',
+    'Games':'orange',
+    'Music':'purple',
+    'Stores & Shopping':'brown',
+    'Social & Mail':'blue',
+    'Creative Tools':'yellow',
+    'Health & Care':'green',
+    'Manifest & Magic':'purple',
+    'Travel & Places':'blue',
+    'Money & Business':'green',
+    'Apps & More':'yellow'
+  };
+  var FASHION_MUSIC = ['Fashion & Beauty', 'Music'];
+  var RULES = [
+    { id:'pink', re:/\bpink\b|\bmagenta\b|\bfuchsia\b|\bblush\b|\bbubblegum\b|\brose\b/ },
+    { id:'red', re:/(^|[^a-z])red([^a-z]|riding|paper|tape)|\bcrimson\b|\bscarlet\b|\bruby\b/ },
+    { id:'orange', re:/\borange\b|\btangerine\b|\bpumpkin\b|\bamber\b/ },
+    { id:'yellow', re:/\byellow\b|\blemon\b|\bbanana\b|\bsunflower\b|\bgold\b|\bgolden\b/ },
+    { id:'green', re:/\bgreen\b|\bemerald\b|\blime\b|\bolive\b|\bjade\b/ },
+    { id:'blue', re:/\bblue\b|\bnavy\b|\bazure\b|\baqua\b|\bcyan\b|\bteal\b|\bturquoise\b/ },
+    { id:'purple', re:/\bpurple\b|\bviolet\b|\blavender\b|\bindigo\b|\blilac\b|\bplum\b/ },
+    { id:'bw', re:/\bblack\b|\bwhite\b|\bnoir\b|\bmonochrome\b|\bgrey\b|\bgray\b|\bsilver\b/ },
+    { id:'brown', coffee:true, re:/\bespresso\b|\blatte\b|\bmocha\b|\bcappuccino\b|\bbarista\b|\bcafe\b|\bcaf\b|\bcafetycoon\b|\bbrew\b|\bchocolate\b|\bcocoa\b|\bbean\b|\bbeans\b|\broaster\b|\bbakery\b|\bgingerbread\b|\bpies?\b|\bpour\b/ },
+    { id:'bw', re:/\bhorror\b|\bhaunt|\bghost\b|\bthriller\b|\bmurder\b|\bmystery\b|\bcemetery\b|\bcrypt\b|\bmidnight\b|\bstalker\b|\bskull\b|\bchess\b|\bafter dark\b/ },
+    { id:'yellow', re:/\bkids?\b|\btoys?\b|\bschool\b|\bwhiteboard\b|\blego\b|\bfidget\b|\bslime\b|\bquiz\b|\bmaths?\b/ },
+    { id:'purple', re:/\bsongs?\b|\blyrics?\b|\bradio\b|\bband\b|\bvinyl\b|\bpiano\b|\bguitar\b|\bdrums?\b|\bviolin\b|\bukulele\b|\bsynth\b|\bmelody\b|\bkaraoke\b|\bmusic\b|\bchoir\b|\bchant\b|\bdj\b|\bplaylist\b|\bvocals?\b|\balbums?\b|hypno/ },
+    { id:'purple', re:/\bmagick?\b|\bspells?\b|\bwitch\b|\btarot\b|\bpsychic\b|\bastrology\b|\brunes?\b|\bprayers?\b|\bbible\b|\bchurch\b|\bangel\b|\bheaven\b|\bspiritual\b|\bmanifest\b|past[- ]life|\bpalm\b|\bcrystal\b|\bvoodoo\b|\blucifer\b|\bsaints?\b|\bcatholic\b|\brosary\b|\bjesus\b|\bgod\b|law of attraction|\bvision board\b|tea[- ]leaf/ },
+    { id:'green', re:/\bhealth\b|\bhealing\b|\bheals?\b|\bmedical\b|\bclinic\b|\bglucose\b|\bdiabetes\b|\btherapist\b|\breiki\b|\bacupuncture\b|\bdental\b|\bnurses?\b|\bdoctor\b|\bhospital\b|\bwellbeing\b|\byoga\b|\bcalm\b|\bparents?\b|\bparenting\b|\bmidwife\b|\bbreech\b|\borthotic\b|\bprosthetic\b|\biridology\b|\bpulse\b|\bdiagnosis\b|\bsurgeon\b/ },
+    { id:'green', skip:FASHION_MUSIC, re:/\bgardens?\b|\bfarm\b|\bforest\b|\bflowers?\b|\bplants?\b|\btrees?\b|\bbonsai\b|\bbloom\b|\banimals?\b|\bpets?\b|\bdogs?\b|\bcats?\b|\bkoala\b|\bhorses?\b|\bbirds?\b|\bwildlife\b|\beco\b|\brecycl\w*|\bbush\b|\bcamping\b|\bemu\b|\bsnakes?\b|\bspiders?\b|\bstables?\b/ },
+    { id:'orange', re:/\bkitchen\b|\bcuisine\b|\bmeals?\b|\bpasta\b|\bpizza\b|\bburgers?\b|\bbbq\b|\bcandy\b|\bsweets?\b|\bcakes?\b|\bchefs?\b|\bgrocery\b|\bfeast\b|\btreats?\b|\bicecream\b|ice cream|fairy floss|\bmarshmallows?\b|\bsherbet\b|\byoghurt\b|\byogurt\b|\bfood\b|\bdiner\b|\bcocktail\b|\brecipe\b|\bcooks?\b|\bsnacks?\b|\bpinata\b|\bconfetti\b/ },
+    { id:'blue', re:/\bocean\b|\bsea\b|\bmarine\b|\bboats?\b|\bships?\b|\bswim\b|\bcatfish\b|\bfish(?:ing)?\b|\bbeach\b|\bislands?\b|\bharbour\b|\bharbor\b|\bcoast|\bcruise\b|\btitanic\b|\bwifi\b|\binternet\b|\bbluetooth\b|\blaptops?\b|\bhotspot\b|\bphones?\b|\bchats?\b|\bmail\b|\bmessages?\b|\btravel\b|\bflights?\b|\bmaps?\b|\bsky\b|\bsnow\b|\bskate\b|\bskating\b|\bice\b|\bpolice\b|\bpatrol\b|\bports?\b|\brivers?\b|\bsocial\b|instant-sim|simple-sim|wifisim|sim-app|\bsim-[23]\b/ },
+    { id:'red', re:/\bfire\b|\bfirey\b|\brescue\b|\bwar\b|\bmilitaria\b|\barmy\b|\bsoldiers?\b|\bracing\b|\brace\b|\bjudo\b|\bboxing\b|\bbrawl\b|\bfights?\b|\bfury\b|\bsports?\b|\bfooty\b|\bfootball\b|\bsoccer\b|\bcricket\b|\bgolf\b|\bdarts?\b|\barena\b|\bfencing\b|\bmoto\b|\bmotors?\b|\bheroes?\b|\bemergency\b|\btarget\b|\brifle\b|\bguns?\b/ },
+    { id:'pink', re:/\bfashion\b|\bbeauty\b|\bmakeup\b|\bcosmetics?\b|\bperfume\b|\blingerie\b|\bdolls?\b|\bplush\b|formaldress|dresses?\b|\bwigs?\b|\bglam\b|\bsalons?\b|\bhair\b|\bboudoir\b|\bflirt|\bdates?\b|\blove\b|\bromance\b|\bhearts?\b|\bwedding\b|\bprincess\b|\bballerina\b|\bbeanies?\b|\bhoodies?\b|\bshoes?\b|\bhats?\b|\bsunglasses?\b|\bjewell?ery\b|\bdiamonds?\b|\bdenim\b|\boutfits?\b|\bcorset\b|\bmodels?\b|\brunway\b|\bgoddess(?:es)?\b|\bfairy\b|\bpin[- ]?up\b/ },
+    { id:'green', re:/\bbank\b|\bwallet\b|\bstocks?\b|\blotto\b|\bbusiness\b|\bfundraiser\b|\bcredit\b|\bcoins?\b|\bbullion\b|\bmoney\b|\bdollars?\b|\bbillion\b/ },
+    { id:'bw', re:/\bmagazines?\b|\bphotos?\b|\bfilms?\b|\bmovies?\b|\bcinema\b|\bcameras?\b|\bnewspapers?\b|\bpictures?\b|\btattoo\b|\bblockbuster\b/ },
+    { id:'brown', skip:FASHION_MUSIC, re:/\bantiques?\b|\bleather\b|\bwood\b|\bfurniture\b|\bmattress\b|\bcabin\b/ }
+  ];
   var results = document.getElementById('results');
   var q = document.getElementById('q');
   var cat = document.getElementById('cat');
-  var view = document.getElementById('view');
   var count = document.getElementById('count');
-  function filtered(){
-    var term = (q.value||'').trim().toLowerCase();
+  var chips = document.getElementById('colourchips');
+
+  function mentionsCoffee(blob) {
+    var i = blob.indexOf('coffee');
+    while (i !== -1) {
+      if (blob.slice(i + 6, i + 11) !== 'break') return true;
+      i = blob.indexOf('coffee', i + 6);
+    }
+    return false;
+  }
+  function textOf(e) {
+    var path = e.path || '';
+    var parts = path.replace(/\/+$/, '').split('/');
+    var slug = parts.length ? parts[parts.length - 1] : '';
+    var blob = ((e.title || '') + ' \n ' + slug).toLowerCase();
+    if (blob.normalize) blob = blob.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (blob.indexOf('flick-the-bean') !== -1 || blob.indexOf('flick the bean') !== -1) {
+      blob = blob.replace(/flick-the-bean/g, ' ').replace(/flick the bean/g, ' ');
+    }
+    return blob;
+  }
+  function colourOf(e) {
+    var blob = textOf(e);
+    var category = e.category || '';
+    var i, rule;
+    for (i = 0; i < RULES.length; i++) {
+      rule = RULES[i];
+      if (rule.skip && rule.skip.indexOf(category) !== -1) continue;
+      if (rule.coffee) {
+        if (mentionsCoffee(blob) || rule.re.test(blob)) return rule.id;
+        continue;
+      }
+      if (rule.re.test(blob)) return rule.id;
+    }
+    return DEFAULTS[category] || 'yellow';
+  }
+  DATA.forEach(function (e) { e.colour = colourOf(e); });
+
+  function filtered() {
+    var term = (q.value || '').trim().toLowerCase();
     var c = cat.value;
-    return DATA.filter(function(e){
+    return DATA.filter(function (e) {
       if (c && e.category !== c) return false;
       if (!term) return true;
-      return (e.title+' '+e.category+' '+e.path).toLowerCase().indexOf(term) !== -1;
+      return (e.title + ' ' + e.category + ' ' + e.path + ' ' + e.colour).toLowerCase().indexOf(term) !== -1;
     });
   }
-  function escapeHtml(s){
-    return String(s).replace(/[&<>"']/g, function(ch){
-      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch];
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[ch];
     });
   }
-  function card(e){
-    return '<a class="card" href="'+e.url+'" target="_blank" rel="noopener">'
-      + '<div class="icon" aria-hidden="true"><span>'+e.icon+'</span></div>'
-      + '<div class="body"><div class="name">'+escapeHtml(e.title)+'</div>'
-      + '<div class="cat">'+escapeHtml(e.category)+' · '+escapeHtml(e.letter)+'</div></div></a>';
+  function byAz(a, b) {
+    var la = String(a.letter || '~').toUpperCase();
+    var lb = String(b.letter || '~').toUpperCase();
+    if (la < lb) return -1;
+    if (la > lb) return 1;
+    return String(a.title || '').localeCompare(String(b.title || ''));
   }
-  function render(){
+  function card(e) {
+    return '<a class="card" data-colour="' + e.colour + '" href="' + escapeHtml(e.url) + '" target="_blank" rel="noopener">'
+      + '<div class="icon" aria-hidden="true"><span>' + (e.icon || '') + '</span></div>'
+      + '<div class="body"><div class="name">' + escapeHtml(e.title) + '</div>'
+      + '<div class="cat">' + escapeHtml(e.category) + ' · ' + escapeHtml(e.letter) + '</div></div></a>';
+  }
+  function render() {
     var list = filtered();
-    count.textContent = list.length + ' listings';
-    if (!list.length) { results.innerHTML = '<p class="empty">No listings match that search.</p>'; return; }
-    var html = '';
-    if (view.value === 'cat') {
-      var groups = {};
-      list.forEach(function(e){ (groups[e.category]=groups[e.category]||[]).push(e); });
-      Object.keys(groups).sort().forEach(function(k){
-        html += '<section class="sec"><h2>'+escapeHtml(k)+' <small style="font-weight:400">('+groups[k].length+')</small></h2><div class="grid">';
-        groups[k].sort(function(a,b){return a.title.localeCompare(b.title);}).forEach(function(e){ html += card(e); });
-        html += '</div></section>';
-      });
-    } else {
-      var groups = {};
-      list.forEach(function(e){ (groups[e.letter]=groups[e.letter]||[]).push(e); });
-      Object.keys(groups).sort().forEach(function(k){
-        html += '<section class="sec" id="'+k+'"><h2>'+escapeHtml(k)+' <small style="font-weight:400">('+groups[k].length+')</small></h2><div class="grid">';
-        groups[k].sort(function(a,b){return a.title.localeCompare(b.title);}).forEach(function(e){ html += card(e); });
-        html += '</div></section>';
-      });
+    var groups = {};
+    list.forEach(function (e) { (groups[e.colour] = groups[e.colour] || []).push(e); });
+    var shown = 0;
+    COLOURS.forEach(function (c) { if (groups[c.id]) shown += 1; });
+    count.textContent = list.length + (list.length === 1 ? ' listing' : ' listings')
+      + (shown ? ' across ' + shown + (shown === 1 ? ' colour' : ' colours') : '');
+    var chipLinks = chips.querySelectorAll('a[data-colour]');
+    Array.prototype.forEach.call(chipLinks, function (a) {
+      var id = a.getAttribute('data-colour');
+      var n = groups[id] ? groups[id].length : 0;
+      var badge = a.querySelector('.n');
+      if (badge) badge.textContent = String(n);
+      if (n) {
+        a.classList.remove('off');
+        a.href = '#colour-' + id;
+        a.removeAttribute('aria-disabled');
+        a.removeAttribute('tabindex');
+      } else {
+        a.classList.add('off');
+        a.removeAttribute('href');
+        a.setAttribute('aria-disabled', 'true');
+        a.setAttribute('tabindex', '-1');
+      }
+    });
+    if (!list.length) {
+      results.innerHTML = '<p class="empty">No listings match that search.</p>';
+      return;
     }
+    var html = '';
+    COLOURS.forEach(function (c) {
+      var rows = groups[c.id];
+      if (!rows || !rows.length) return;
+      rows.sort(byAz);
+      html += '<section class="sec ' + c.id + '" id="colour-' + c.id + '" data-colour="' + c.id + '">';
+      html += '<h2>' + escapeHtml(c.name) + ' <small>(' + rows.length + ')</small></h2>';
+      html += '<p class="blurb">' + escapeHtml(c.blurb) + '</p><div class="grid">';
+      rows.forEach(function (e) { html += card(e); });
+      html += '</div></section>';
+    });
     results.innerHTML = html;
   }
   q.addEventListener('input', render);
   cat.addEventListener('change', render);
-  view.addEventListener('change', render);
-  document.getElementById('aznav').addEventListener('click', function(ev){
-    var a = ev.target.closest('a[data-letter]');
-    if (!a) return;
-    if (view.value !== 'az') { view.value='az'; render(); }
-  });
   render();
 })();
 </script>
