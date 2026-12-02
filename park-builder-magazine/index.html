@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffeebreak Magazine: Park Builder</title>
+<link rel="icon" href="cb-logo.png">
+<meta name="description" content="Coffeebreak Magazine, the Park Builder issue. A flip-through look at the live pink music park, real-player rooms, Christmas 2026, and PayID coin packs.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#2b1020;color:#2b1020;font-family:Georgia,serif;display:flex;flex-direction:column;height:100%;overflow:hidden}
+header.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#ff4fa3;color:#fff}
+header.top img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff}
+header.top b{font-size:18px}
+header.top span{margin-left:auto;font:bold 12px Arial,sans-serif;letter-spacing:1px}
+.bar{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px;color:#fff}
+.bar button{background:#ff4fa3;color:#fff;border:0;border-radius:18px;padding:8px 14px;font:bold 15px Georgia,serif;cursor:pointer;min-height:44px}
+.bar button:disabled{opacity:.45}
+#pos{min-width:140px;text-align:center;font:bold 14px Arial,sans-serif}
+#source{position:absolute;width:0;height:0;overflow:hidden}
+#viewport{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:4px 8px;overflow:hidden;perspective:1800px}
+#book{position:relative;display:flex;gap:0;transform-origin:center center;transition:transform .45s ease}
+.sheet{width:420px;height:640px;background:#fffaf6;position:relative;overflow:hidden;flex:none;box-shadow:0 12px 30px #0006}
+.sheet.right{box-shadow:inset 12px 0 18px -14px #0006, 0 12px 30px #0006}
+.sheet.left{box-shadow:inset -12px 0 18px -14px #0006, 0 12px 30px #0006}
+.sheet.turn{animation:flip .45s ease}
+@keyframes flip{from{transform:rotateY(-18deg)}to{transform:rotateY(0)}}
+.pin{position:absolute;inset:0 0 28px 0;padding:16px 18px 8px;overflow:auto}
+.pno{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:11px Arial,sans-serif;color:#a56}
+h2{margin:0 0 8px;color:#c2186b;font-size:26px;line-height:1.1}
+h3{margin:8px 0 4px;color:#c2186b;font-size:16px}
+p,li{font-size:14px;line-height:1.45;margin:0 0 8px}
+.kicker{font:bold 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#ff4fa3;margin:0 0 6px}
+.shot{width:100%;border-radius:10px;display:block;margin:0 0 8px;border:2px solid #ffd0e6}
+.small{font-size:12px;color:#6d4458}
+ol.steps{margin:0;padding-left:18px}
+ol.steps li{margin:0 0 6px}
+.cover{background:linear-gradient(165deg,#ff7eb8 0%,#c2186b 46%,#4a1840 100%);color:#fff}
+.cover .pin{text-align:center}
+.cover h2,.cover p,.cover .kicker{color:#fff}
+.mast{font:bold 15px Arial,sans-serif;letter-spacing:4px;margin:0}
+.cover h2{font-size:42px;margin:4px 0;text-shadow:0 3px 0 #7a1848}
+.cover .shot{height:250px;object-fit:cover;border-color:#fff}
+.badge{display:inline-block;background:#ffd23f;color:#3a1030;border-radius:999px;padding:4px 10px;font:bold 12px Arial,sans-serif}
+.ad{background:#1a0820;color:#fff}
+.ad .pin{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ad h2{color:#ff8ec4;font-size:36px}
+.ad p{color:#ffe3f1}
+.cta{display:inline-block;background:#ff4fa3;color:#fff;text-decoration:none;font:bold 20px Arial,sans-serif;border-radius:999px;padding:14px 22px;margin:8px 0}
+.cta.alt{background:#ffd23f;color:#3a1030}
+a{color:#c2186b}
+.ad a.cta{color:#fff}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #f3b;padding:5px 0;font-size:14px}
+.toc span{color:#c2186b}
+.quiz button{display:block;width:100%;text-align:left;margin:4px 0;background:#ffe3f1;border:0;border-radius:10px;padding:8px 10px;font:14px Georgia,serif;cursor:pointer}
+.quiz button.on{background:#ff4fa3;color:#fff}
+.res{background:#fff;border:2px solid #ff4fa3;border-radius:12px;padding:8px}
+.star{border-bottom:1px dashed #f3b;padding:4px 0}
+.star b{color:#c2186b}
+.back .pin{font-size:13px}
+.gfm{display:inline-block;background:#c2185b;color:#fff;text-decoration:none;border-radius:999px;padding:8px 14px;font:bold 14px Arial,sans-serif}
+.sitefoot{background:#3a1030;color:#ffd6ea;padding:8px 12px 10px;font:12px/1.35 Georgia,serif;text-align:center}
+.sitefoot p{margin:4px 0}
+.sitefoot img{width:36px;height:36px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid #fff}
+.sitefoot a{color:#ff9ccc}
+.hint{color:#ffd0e6;text-align:center;font:12px Arial,sans-serif;margin:0 0 6px}
+@media (max-width:720px){
+  header.top span{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<img src="cb-logo.png" alt="Coffeebreak logo">
+<b>Coffeebreak Magazine</b>
+<span>Park Builder issue</span>
+</header>
+<div class="bar">
+<button type="button" id="prev">Previous</button>
+<span id="pos">Page 1</span>
+<button type="button" id="next">Next</button>
+</div>
+<p class="hint">Swipe, or use the arrow keys, to turn the page.</p>
+<div id="viewport"><div id="book"></div></div>
+<div id="source">
+<article class="sheet cover" data-single="1">
+<div class="pin">
+<p class="mast">Coffeebreak</p>
+<h2>Park Builder</h2>
+<p>The pink music park issue. December 2026.</p>
+<img class="shot" src="img/park.jpg" alt="Live park screenshot with a pink stage, speakers, and the reader standing on the path">
+<p class="badge">Cover story</p>
+<p>Build the park. Then press Join the park and invite real friends.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">In this issue</p>
+<h2>Contents</h2>
+<ul class="toc">
+<li>Your dream park <span>3</span></li>
+<li>The opening screen <span>4</span></li>
+<li>12,000 tools <span>5</span></li>
+<li>Gardens <span>6</span></li>
+<li>Rides <span>7</span></li>
+<li>Tidy and move <span>8</span></li>
+<li>Real people, real chat <span>9</span></li>
+<li>How to join <span>10</span></li>
+<li>Christmas 2026 <span>11</span></li>
+<li>Season pass <span>12</span></li>
+<li>Songs in the park <span>13</span></li>
+<li>What kind of park builder are you <span>14</span></li>
+<li>Park stars <span>15</span></li>
+<li>Coin packs <span>16</span></li>
+<li>Coins stay in the game <span>17</span></li>
+<li>Play now <span>18</span></li>
+<li>Join the park <span>19</span></li>
+<li>About this issue <span>20</span></li>
+</ul>
+<p class="small">Screenshots were taken from the live game on 2 December 2026. Buttons and prices are the ones on that site.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">Cover story</p>
+<h2>Build your dream park</h2>
+<img class="shot" src="img/park.jpg" alt="The live pink music park, with the stage, lamps, and a player named Reader">
+<p>Coffeebreak Park Builder is a pink music park you walk around in the browser. The live view opens on a round stage, speakers, lamps, and a path. Your name floats over your character.</p>
+<p>Press Build to open the tool shop. Place a piece, rotate it, then press Done when you want to walk again. The park saves on this device.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">Open the gate</p>
+<h2>The opening screen</h2>
+<img class="shot" src="img/start.jpg" alt="Opening screen with Name, Room code, Join the park, Play, and Copy invite link">
+<p>The opening screen asks for a name and an optional room code. Join the park puts you in with other people. Play walks you in on your own. Copy invite link is there before you enter.</p>
+<p>A line on that screen reads: Coins have no cash value and cannot be exchanged for money. The banner on 2 December 2026 read: Christmas 2026 is on. 30 days left.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">Tool shop</p>
+<h2>12,000 tools</h2>
+<img class="shot" src="img/tools.jpg" alt="Build panel showing 12,000 tools, page 1 of 1000, with speakers, a stage, and rides">
+<p>Press Build. The panel says 12,000 tools, page 1 of 1000. Search by name, or pick a tab: Classic, Rides, Coasters, Paths, Gardens, Water, Food stalls, Lights, Fences, Statues, Coffee, Anime, Country music, Plush, Weather, Seasonal, Billionaire, and Event.</p>
+<p>The first page shows Speaker, Party Light, Stage, and the Coffeebreak Sign with no coin price, then a Character Poster at 50 coins, a Dance Floor at 50, coaster pieces, a Coffee Stall at 80, a Slide at 120, a Swing at 150, and a Carousel at 300.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">Gardens</p>
+<h2>Shade, hedges, flowers</h2>
+<img class="shot" src="img/gardens.jpg" alt="Gardens tab with shade trees priced from 50 coins">
+<p>The Gardens tab lists 1,296 tools. Page 1 is shade trees: Mini Pink Wood Classic Shade Tree at 50 coins, striped and neon versions, then standard, large, and grand sizes.</p>
+<p>The same tab also builds flower beds, hedges, planters, topiary, and garden arches, in wood, metal, or stone, and in pink, hot pink, purple, mint, sky, and gold.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">Rides</p>
+<h2>Carousels and wheels</h2>
+<img class="shot" src="img/rides.jpg" alt="Rides tab showing pink wood carousels and a count of 1,296 tools">
+<p>The Rides tab also holds 1,296 tools. Page 1 starts with the Mini Pink Wood Classic Carousel at 176 coins, then striped and neon carousels, and larger sizes.</p>
+<p>That tab includes swings, slides, Ferris wheels, teacups, and drop towers. Coasters have their own tab, with track, ramps, a station, and a roller coaster. Every button shows the coin price before you buy it.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">Tidy park</p>
+<h2>Move it, do not lose it</h2>
+<img class="shot" src="img/tidy.jpg" alt="Tidy park panel with Move, Rotate, Pick up, Box select, Undo, Redo, Auto-tidy, and Clear builds">
+<p>Press Tidy. The panel says: Move, rotate, or pick up pieces. Bought tools stay in your list.</p>
+<p>The buttons are Move, Rotate, Pick up, Box select, Undo, Redo, Auto-tidy, and Clear builds. Move means tap a piece, then tap a new spot. Box select drags a box around several pieces. Clear builds asks before it removes every piece. Bought tools stay in your list either way.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">New this season</p>
+<h2>Real people in the park</h2>
+<img class="shot" src="img/people.jpg" alt="People in the park panel with room code, invite link, and chat">
+<p>Press Join the park. The panel is titled People in the park now. It lists who is here, the visitor tally, a room code, Join this room, Copy invite link, and Chat.</p>
+<p>Leave the room code empty for the main park. A code, or the invite link, puts friends in the same park. The link on the live panel looks like the game address with ?room= and the code. Chat has a box that says Say something, and a Send button.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">How to join</p>
+<h2>Six steps on a phone</h2>
+<img class="shot" src="img/phone.jpg" alt="Phone layout of the opening screen with Join the park and Copy invite link">
+<ol class="steps">
+<li>Open the game and type a name.</li>
+<li>Leave Room code empty for the main park, or type a short code of your own.</li>
+<li>Press Join the park.</li>
+<li>Read People in the park now so you can see who is already there.</li>
+<li>Press Copy invite link and send that link to a friend.</li>
+<li>In Chat, type a note and press Send. Friends in that room can reply.</li>
+</ol>
+<p class="small">Press Play if you want to walk the park without joining a room yet. Join the park is the button that shares the room.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">December</p>
+<h2>Christmas countdown</h2>
+<img class="shot" src="img/event.jpg" alt="Park with the Christmas 2026 banner and the Event tab in Build">
+<p>A banner across the top counts Christmas 2026. On 2 December 2026 it read: Christmas 2026 is on. 30 days left. The season runs from 1 December through 31 December.</p>
+<p>Press Build, then Event. The live list is Christmas Tree 80 coins, Christmas Wreath 50, Candy Cane Arch 160, Present Pile 120, Snow Lantern 90, Reindeer Statue 240, Cocoa Stall 200, Star Topper 70, Ice Fountain 280, Sleigh Bench 140, Garland Fence 90, and Carol Stage. Outside those dates the game tells you the Christmas tools are closed.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">Rewards</p>
+<h2>Season pass</h2>
+<img class="shot" src="img/pass.jpg" alt="Rewards panel with Daily, Pass, Quests, Share, Event, Board, Gallery, and Settings">
+<p>Press Rewards, then Pass. The pass has 30 tiers. You earn a tier for each 50 XP from building. Each tier has a free coin reward and a premium coin reward. You press Free or Premium to claim the one you have reached.</p>
+<p>Premium costs 1,200 coins. If you do not have enough, the game opens the PayID panel. This is a listed track, not a loot box. Nothing in the pass is a random draw.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">Now playing</p>
+<h2>Songs in the park</h2>
+<img class="shot" src="img/music.jpg" alt="Coffeebreak music panel over the pink park">
+<p>Press Music. The panel is titled Coffeebreak music and lists Coffee Break, Sweet Juices Cotton Candy, Drip Drip Drip (Country), I'm Weak, and Knee Deep Mashup. Music on and Music off sit on the bottom bar.</p>
+<p>Billionaire is in that same panel as a link, Billionaire on Apple Music, because the park file for that song is not on the live site. Press Playlist for the public Coffee Break Suno set, including Toffee Apple Drip, Bunny Boop, CoffeeBreak with the King, Fire in a Cup, Home Sweet Home, and Finish Line.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">Magazine quiz</p>
+<h2>What kind of park builder are you</h2>
+<p class="small">This quiz lives in the magazine. It is not a mode inside the game.</p>
+<div class="quiz" id="quiz"></div>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">For fun</p>
+<h2>Park stars</h2>
+<p class="small">A horoscope-style extra for the issue. It is not in the game, and it is not a prediction.</p>
+<p class="star"><b>Aries.</b> You press Build and place the Ferris wheel first.</p>
+<p class="star"><b>Taurus.</b> You spend the afternoon on hedges, planters, and one perfect tree.</p>
+<p class="star"><b>Gemini.</b> You keep two parks: one loud, one quiet, and you invite both.</p>
+<p class="star"><b>Cancer.</b> You learn the room code by heart and save a seat for a friend.</p>
+<p class="star"><b>Leo.</b> The stage, the sign, and the playlist are your whole front page.</p>
+<p class="star"><b>Virgo.</b> You open Tidy, line up the paths, and undo anything crooked.</p>
+<p class="star"><b>Libra.</b> Pink and gold, even counts, and a gate that matches the lamps.</p>
+<p class="star"><b>Scorpio.</b> You pick the neon tab and hide a cocoa stall around a corner.</p>
+<p class="star"><b>Sagittarius.</b> You copy the invite link before the first ride is down.</p>
+<p class="star"><b>Capricorn.</b> You read the coin price, then you buy the grand size.</p>
+<p class="star"><b>Aquarius.</b> Weather arches and string lights, and a chat that welcomes strangers.</p>
+<p class="star"><b>Pisces.</b> Ponds, fountains, and a song left playing while you walk.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">Coins</p>
+<h2>Packs paid by PayID</h2>
+<img class="shot" src="img/coins.jpg" alt="Buy coins panel with three PayID packs and a redeem code box">
+<p>Press Buy coins. The panel says: Choose a pack and pay by PayID. After your payment lands you will be sent a redeem code.</p>
+<p>The packs on that panel are 1,000 coins for AUD $2, 6,000 coins for AUD $10, and 15,000 coins for AUD $20. Paste the code and press Redeem. There is no loot box on this screen. You pick the pack yourself.</p>
+</div>
+</article>
+
+<article class="sheet">
+<div class="pin">
+<p class="kicker">Read this</p>
+<h2>Coins stay in the game</h2>
+<img class="shot" src="img/send.jpg" alt="Send money panel with PayID coin packs and a note that coins have no cash value">
+<p>Press Send money. It says: Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com. The packs there are 100 coins for A$1, 1,200 coins for A$10, and 6,500 coins for A$50. Coins are credited once the payment is checked and have no cash value.</p>
+<p>Coins cannot be cashed out and cannot be exchanged for money. There are no loot boxes. A tool shows its coin price on the button before you buy it.</p>
+<p>Donate on GoFundMe is on that same panel. The game says a donation is voluntary and does not buy coins or items.</p>
+</div>
+</article>
+
+<article class="sheet ad" data-single="1">
+<div class="pin">
+<img src="img/game-logo.png" alt="Coffeebreak Games cup logo" style="width:120px;height:120px;border-radius:50%;background:#fff">
+<p class="kicker" style="color:#ffb3d4">Full page</p>
+<h2>Play now</h2>
+<p>Walk the pink park, open 12,000 tools, and play Karen's songs while you build.</p>
+<a class="cta" href="https://songwriterkaz.github.io/coffeebreak-park-builder/">Play now</a>
+</div>
+</article>
+
+<article class="sheet ad" data-single="1">
+<div class="pin">
+<p class="kicker" style="color:#ffb3d4">Bring a friend</p>
+<h2>Join the park</h2>
+<p>Type your name, press Join the park, and copy the invite link. Friends in the same room can see who is there and use chat.</p>
+<a class="cta alt" href="https://songwriterkaz.github.io/coffeebreak-park-builder/">Join the park</a>
+</div>
+</article>
+
+<article class="sheet back" data-single="1">
+<div class="pin">
+<img src="cb-logo.png" alt="Coffeebreak logo" style="width:72px;height:72px;border-radius:50%;background:#fff;object-fit:cover">
+<h2>About this issue</h2>
+<p>Coffeebreak is Karen O'Brien, a songwriter and creator in Newcastle, NSW. She makes apps, games, stores, and music under the Coffeebreak name.</p>
+<p>Karen keeps all rights to her products, designs, apps, name, and logo. Buyers may resell physical items they bought, but may not copy them or make their own versions. Subject to Australian Consumer Law.</p>
+<p>Third-party trademarks and brand names belong to their owners. Coffeebreak claims no ownership of them and is not affiliated with or endorsed by them. Names are used only to describe what is on the screen.</p>
+<p><a class="gfm" href="https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st">Support Coffeebreak on GoFundMe</a></p>
+<p class="small">A donation is voluntary. It does not buy coins, packs, or items.</p>
+<p><a href="https://www.tesla.com">Tesla</a> · <a href="https://www.starlink.com">Starlink</a> · <a href="https://coffeebreaks.itch.io">coffeebreaks.itch.io</a></p>
+<p class="small">Game: <a href="https://songwriterkaz.github.io/coffeebreak-park-builder/">Coffeebreak Park Builder</a></p>
+</div>
+</article>
+</div>
+
+<footer class="sitefoot">
+<p><img src="cb-logo.png" alt="Coffeebreak logo"></p>
+<p>Coffeebreak is Karen O'Brien, a songwriter and creator in Newcastle, NSW. She makes apps, games, stores, and music under the Coffeebreak name.</p>
+<p>Karen keeps all rights to her products, designs, apps, name, and logo. Buyers may resell physical items they bought, but may not copy them or make their own versions. Subject to Australian Consumer Law.</p>
+<p>Third-party trademarks and brand names belong to their owners. Coffeebreak claims no ownership of them and is not affiliated with or endorsed by them.</p>
+<p><a class="gfm" href="https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st">Support Coffeebreak on GoFundMe</a></p>
+<p>A donation is voluntary. It does not buy coins, packs, or items.</p>
+<p><a href="https://www.tesla.com">Tesla</a> · <a href="https://www.starlink.com">Starlink</a> · <a href="../">Coffeebreak hub</a> · <a href="../pages/">A to Z pages</a></p>
+</footer>
+<script>
+(function () {
+  var GAME = 'https://songwriterkaz.github.io/coffeebreak-park-builder/';
+  var pages = [].slice.call(document.querySelectorAll('#source .sheet'));
+  var book = document.getElementById('book');
+  var pos = document.getElementById('pos');
+  var index = 0;
+  var touchX = null;
+
+  pages.forEach(function (sheet, i) {
+    var n = document.createElement('div');
+    n.className = 'pno';
+    n.textContent = (i + 1) + ' / ' + pages.length;
+    sheet.appendChild(n);
+  });
+
+  function wide() { return window.innerWidth >= 900; }
+
+  function show() {
+    if (index < 0) index = 0;
+    if (index > pages.length - 1) index = pages.length - 1;
+    var count = 1;
+    if (wide() && !pages[index].dataset.single && index + 1 < pages.length && !pages[index + 1].dataset.single) count = 2;
+    var source = document.getElementById('source');
+    while (book.firstChild) source.appendChild(book.firstChild);
+    for (var n = 0; n < count; n++) {
+      var sheet = pages[index + n];
+      sheet.classList.remove('left', 'right', 'turn');
+      sheet.classList.add(count === 2 ? (n === 0 ? 'left' : 'right') : 'turn');
+      book.appendChild(sheet);
+    }
+    var end = index + count;
+    pos.textContent = count === 2 ? ('Pages ' + (index + 1) + ' and ' + end) : ('Page ' + (index + 1) + ' of ' + pages.length);
+    document.getElementById('prev').disabled = index === 0;
+    document.getElementById('next').disabled = end >= pages.length;
+    var naturalW = count * 420;
+    var availW = document.getElementById('viewport').clientWidth - 12;
+    var availH = document.getElementById('viewport').clientHeight - 8;
+    var scale = Math.min(availW / naturalW, availH / 640, 1);
+    if (!isFinite(scale) || scale <= 0) scale = 1;
+    book.style.width = naturalW + 'px';
+    book.style.height = '640px';
+    book.style.transform = 'scale(' + scale + ')';
+  }
+
+  function go(next) {
+    if (next) {
+      var count = book.children.length || 1;
+      index = Math.min(pages.length - 1, index + count);
+    } else if (index > 0) {
+      if (wide() && index >= 2 && !pages[index - 1].dataset.single && !pages[index - 2].dataset.single) index -= 2;
+      else index -= 1;
+      if (index < 0) index = 0;
+    }
+    show();
+  }
+
+  document.getElementById('next').onclick = function () { go(true); };
+  document.getElementById('prev').onclick = function () { go(false); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(true);
+    if (e.key === 'ArrowLeft') go(false);
+  });
+  document.getElementById('viewport').addEventListener('touchstart', function (e) {
+    touchX = e.changedTouches[0].clientX;
+  }, {passive: true});
+  document.getElementById('viewport').addEventListener('touchend', function (e) {
+    if (touchX == null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (dx < -40) go(true);
+    if (dx > 40) go(false);
+    touchX = null;
+  });
+  window.addEventListener('resize', show);
+
+  var quiz = document.getElementById('quiz');
+  var qs = [
+    ['You have one clear hour. What do you open first?', ['Gardens', 'Rides', 'Tidy', 'Join the park']],
+    ['A friend is waiting. What do you send?', ['A picture of the hedge', 'The Ferris wheel price', 'A note that the paths are straight', 'The invite link']],
+    ['The park looks busy. What do you do?', ['Add one more tree', 'Add one more ride', 'Box-select and line it up', 'Say hello in chat']],
+    ['Christmas tools are open. You place which piece?', ['A wreath by the gate', 'Nothing, the carousel stays centre stage', 'The pieces in a neat row', 'A cocoa stall and then you copy the link']]
+  ];
+  var picks = [];
+  function drawQuiz() {
+    if (picks.length >= qs.length) {
+      var score = [0, 0, 0, 0];
+      picks.forEach(function (p) { score[p] += 1; });
+      var best = 0;
+      score.forEach(function (n, i) { if (n > score[best]) best = i; });
+      var titles = ['Garden keeper', 'Ride captain', 'Tidy planner', 'Park host'];
+      var lines = [
+        'You build shade, flowers, and a gate people want to walk through. Open the Gardens tab and start with a shade tree.',
+        'You want height and colour. Open Rides and put a carousel or a Ferris wheel where the path ends.',
+        'You notice the crooked piece. Press Tidy, then Move or Auto-tidy, and keep the tools you already bought.',
+        'The park is a room, not a solo lot. Press Join the park, copy the invite link, and say hello in chat.'
+      ];
+      quiz.innerHTML = '<div class="res"><b>' + titles[best] + '</b><p>' + lines[best] + '</p><p class="small">Play the live park when you want to try that for real.</p><p><a href="' + GAME + '">Open Park Builder</a></p></div>';
+      return;
+    }
+    var q = qs[picks.length];
+    var html = '<p><b>' + (picks.length + 1) + '. ' + q[0] + '</b></p>';
+    q[1].forEach(function (label, i) {
+      html += '<button type="button" data-i="' + i + '">' + label + '</button>';
+    });
+    quiz.innerHTML = html;
+    [].forEach.call(quiz.querySelectorAll('button'), function (btn) {
+      btn.onclick = function () {
+        picks.push(Number(btn.getAttribute('data-i')));
+        drawQuiz();
+      };
+    });
+  }
+  drawQuiz();
+  show();
+})();
+</script>
+</body>
+</html>

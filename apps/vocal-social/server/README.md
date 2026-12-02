@@ -10,6 +10,8 @@ No secrets are stored here. Each visitor gets a random token kept in their brows
 
 Text walls (a post on someone's wall, also listed in the channel newsfeed) are in `worker.js` under `/api/walls`. They need `schema-walls.sql`. Song posts still require MP3 audio on `/api/posts`.
 
+`DELETE /api/walls/:id` removes that wall post and its comments. The signed-in author, the person whose wall it is, or a handle listed in `ADMIN_HANDLES` or `OWNER_HANDLES` can delete it.
+
 From the repo root, after `npx wrangler login` and with the existing `DB` and `AUDIO` bindings:
 
 ```
