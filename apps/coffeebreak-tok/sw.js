@@ -1,4 +1,4 @@
-var CACHE = 'cb-tok-shell-v1';
+var CACHE = 'cb-tok-shell-v2';
 var SHELL = [
   './index.html',
   './app.css',
