@@ -22,4 +22,4 @@ function loop(){requestAnimationFrame(loop);if(au.paused)return;an.getByteFreque
  $('pulse').style.opacity=.2+b*.8;$('pulse').style.transform='scale('+(0.9+b*.15)+')';const now=performance.now();
  if(b>avg*1.25&&b>.35&&now-last>300){last=now;if($('vib').checked&&navigator.vibrate)navigator.vibrate(60);if($('bc').checked)$('cap').textContent=b>.75?'[ BIG BEAT ]':'[ beat ]'}
  else if(now-last>1500&&$('bc').checked)$('cap').textContent=b<.15?'[ quiet ]':'[ music playing ]'}
-</script></body></html>
+</script><script src="../../shared/voice-memo.js" data-cb-voice-memo></script></body></html>
