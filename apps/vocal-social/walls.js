@@ -130,6 +130,52 @@
       });
     }
 
+    function canRemove(post) {
+      if (!post || post.id == null || post.id === '') return false;
+      if (post.canDelete) return true;
+      if (post.device) {
+        var author = post.author || {};
+        if (!author.id || author.id === 'device' || author.handle === 'you') return true;
+        return false;
+      }
+      var me = readToken().profile;
+      if (!me || !me.id) return false;
+      if (post.author && post.author.id === me.id) return true;
+      if (post.wall && post.wall.id === me.id) return true;
+      return false;
+    }
+
+    function forget(postId) {
+      var box = loadBox(storageKey);
+      var next = [];
+      for (var i = 0; i < box.posts.length; i++) if (box.posts[i].id !== postId) next.push(box.posts[i]);
+      box.posts = next;
+      saveBox(storageKey, box);
+    }
+
+    function remove(postId) {
+      postId = String(postId || '');
+      if (!postId) return Promise.reject(new Error('That post is not here.'));
+      var box = loadBox(storageKey);
+      var local = null;
+      for (var i = 0; i < box.posts.length; i++) if (box.posts[i].id === postId) local = box.posts[i];
+      if (local && local.device) {
+        if (!canRemove(local)) return Promise.reject(new Error('You can only delete your own posts.'));
+        forget(postId);
+        return Promise.resolve({ ok: true });
+      }
+      return probe().then(function (okShared) {
+        if (!okShared) {
+          if (local && canRemove(local)) { forget(postId); return { ok: true }; }
+          return Promise.reject(new Error('That post is not on this device.'));
+        }
+        return request('/api/walls/' + encodeURIComponent(postId), { method: 'DELETE' }).then(function (j) {
+          forget(postId);
+          return j;
+        });
+      });
+    }
+
     function merge(remote) {
       var box = loadBox(storageKey);
       var local = box.posts.filter(function (p) { return p.device; });
@@ -161,7 +207,7 @@
       });
     }
 
-    return { channel: channel, probe: probe, publish: publish, comment: comment, commentsFor: commentsFor, feed: feed, wall: wall, isShared: function () { return shared; } };
+    return { channel: channel, probe: probe, publish: publish, comment: comment, commentsFor: commentsFor, feed: feed, wall: wall, remove: remove, canRemove: canRemove, isShared: function () { return shared; } };
   }
 
   root.CBWalls = { create: create };

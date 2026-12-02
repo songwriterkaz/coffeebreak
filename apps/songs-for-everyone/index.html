@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Songs for Everyone</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#fff5fb;color:#3a1028}
+main{max-width:860px;margin:auto;padding:16px}
+h1{color:#c2185b}
+.card{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 4px 14px #ff69b433}
+.song{border-top:1px solid #ffd0e4;padding:12px 0}
+.braille{font-size:1.6rem;letter-spacing:2px}
+.signs{display:flex;flex-wrap:wrap;gap:6px}
+.sign{min-width:36px;height:36px;border:2px solid #ff4fa3;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800}
+button{background:#ff4fa3;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+footer{text-align:center;padding:16px}a{color:#c2185b}
+img.logo{width:72px;height:72px;border-radius:12px}
+</style>
+<script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
+</head>
+<body>
+<main>
+<p><a href="../../">Coffeebreak hub</a></p>
+<img class="logo" src="../cb-logo.png" alt="Coffeebreak logo">
+<h1>Songs for Everyone</h1>
+<p>Each song that is already on the site is shown as grade 1 braille letters and as letter tiles. The tiles spell the title. They are not a certified sign-language translation.</p>
+<audio id="au" controls style="width:100%"></audio>
+<div id="list" class="card"></div>
+<div class="card">
+<p>Coffeebreak makes music, apps and stores that run in the browser.</p>
+<p><small>Coffeebreak keeps all rights to its products, designs, apps, name and logo. Buyers receive a licence to use what they bought. They may not copy the files or make their own versions. Third-party trademarks belong to their owners. Coffeebreak is not affiliated with or endorsed by them.</small></p>
+<p><a href="https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st" target="_blank" rel="noopener">Support Coffeebreak on GoFundMe</a></p>
+</div>
+</main>
+<footer>
+<p>Supporting the future with <a href="https://www.tesla.com">Tesla</a> and <a href="https://www.starlink.com">Starlink</a></p>
+<p>Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com</p>
+</footer>
+<script src="../radio-24-7/assets/music/playlist.js"></script>
+<script>
+var B={a:'⠁',b:'⠃',c:'⠉',d:'⠙',e:'⠑',f:'⠋',g:'⠛',h:'⠓',i:'⠊',j:'⠚',k:'⠅',l:'⠇',m:'⠍',n:'⠝',o:'⠕',p:'⠏',q:'⠟',r:'⠗',s:'⠎',t:'⠞',u:'⠥',v:'⠧',w:'⠺',x:'⠭',y:'⠽',z:'⠵',' ':'⠀'};
+function braille(s){return s.toLowerCase().split('').map(function(c){return B[c]||' '} ).join('')}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var songs=(window.PLAYLIST||[]).filter(function(s){return s.url});
+var au=document.getElementById('au');
+document.getElementById('list').innerHTML=songs.length?songs.map(function(s,i){
+  var tiles=s.title.toUpperCase().split('').map(function(c){return '<span class="sign">'+(c===' '?'&nbsp;':esc(c))+'</span>'}).join('');
+  return '<div class="song"><b>'+esc(s.title)+'</b><div class="braille" aria-label="Braille letters">'+braille(s.title)+'</div><div class="signs">'+tiles+'</div><p><button type="button" data-i="'+i+'">Play</button></p></div>';
+}).join(''):'<p>Song coming soon.</p>';
+document.getElementById('list').onclick=function(e){
+  if(e.target.dataset.i==null) return;
+  var s=songs[+e.target.dataset.i];
+  au.src=s.url;
+  au.play().catch(function(){});
+};
+au.addEventListener('error',function(){au.insertAdjacentHTML('afterend','<p>Song coming soon.</p>')});
+</script>
+</body>
+</html>
