@@ -26,11 +26,102 @@ footer{padding:10px;font-size:12px;color:var(--mu);text-align:center;border-top:
 #lock{position:fixed;inset:0;background:var(--bk);z-index:15;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .modal{position:fixed;inset:0;background:#000c;z-index:12;display:none;align-items:center;justify-content:center;padding:16px}.modal .card{max-width:520px;max-height:90vh;overflow:auto}
 @media print{header,nav,footer{display:none}}
+.outfit-wrap{display:flex;flex-direction:column;gap:10px}
+.ogrid{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.othumb{flex:0 0 108px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;background:#241c19;min-width:0}
+.othumb canvas{width:100%;height:auto;border-radius:8px;background:#1a1210;pointer-events:none}
+.othumb span{font-size:12px;line-height:1.25;text-align:center}
+.othumb.on{box-shadow:0 0 0 2px var(--ch)}
+#outfitCv{max-height:none;touch-action:pan-y;background:#140e0c;display:block;margin:0 auto}
+.swatch{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid #fff6}
+.req-list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.req-list li{background:#241c19;border-radius:10px;padding:8px 10px}
+#fs{white-space:nowrap}
+header{flex-wrap:wrap}
+.form input[type=email]{width:100%}
+@media(max-width:700px){
+ header h1{font-size:15px}
+ nav button,header button,.row button{min-height:44px}
+}
+@media(min-width:960px){
+ .outfit-wrap{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(280px,1.15fr);gap:12px;align-items:start}
+ .ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+ .othumb{flex:initial}
+}
 </style></head><body>
-<header><img src="logo.png" alt="Coffeebreak logo"><h1>Coffeebreak Boudoir Studio</h1><button id="qh" title="Quick hide">Hide</button></header>
-<nav id="nav"><button data-s="cam" class="on">Camera</button><button data-s="ed">Editor</button><button data-s="gal">Gallery</button><button data-s="con">Consent</button><button data-s="pro">Pro</button><button data-s="about">About</button></nav>
+<header><img src="logo.png" alt="Coffeebreak logo"><h1>Coffeebreak Boudoir Studio</h1><button type="button" id="fs">Full screen</button><button type="button" id="qh" title="Quick hide">Hide</button></header>
+<nav id="nav"><button type="button" data-s="outfits" class="on">Outfits</button><button type="button" data-s="cam">Camera</button><button type="button" data-s="ed">Editor</button><button type="button" data-s="gal">Gallery</button><button type="button" data-s="con">Consent</button><button type="button" data-s="pro">Pro</button><button type="button" data-s="about">About</button></nav>
 <main>
-<section id="cam" class="on">
+<section id="outfits" class="on" aria-label="Outfits">
+ <div class="outfit-wrap">
+  <div>
+   <h2 style="color:var(--ch);margin:0">Outfits</h2>
+   <p class="note">Tap an outfit to try it on. Each one is drawn in the studio, fully covering, in pink, black, red or cream.</p>
+   <div class="ogrid" id="outfitGrid">
+    <button type="button" class="othumb on" data-id="robe" aria-pressed="true"><canvas width="160" height="210" aria-hidden="true"></canvas><span>Satin robe</span></button>
+    <button type="button" class="othumb" data-id="corset" aria-pressed="false"><canvas width="160" height="210" aria-hidden="true"></canvas><span>Corset top</span></button>
+    <button type="button" class="othumb" data-id="babydoll" aria-pressed="false"><canvas width="160" height="210" aria-hidden="true"></canvas><span>Babydoll</span></button>
+    <button type="button" class="othumb" data-id="pyjama" aria-pressed="false"><canvas width="160" height="210" aria-hidden="true"></canvas><span>Silk pyjama set</span></button>
+    <button type="button" class="othumb" data-id="stockings" aria-pressed="false"><canvas width="160" height="210" aria-hidden="true"></canvas><span>Stockings and heels</span></button>
+    <button type="button" class="othumb" data-id="boa" aria-pressed="false"><canvas width="160" height="210" aria-hidden="true"></canvas><span>Feather boa</span></button>
+    <button type="button" class="othumb" data-id="cherry" aria-pressed="false"><canvas width="160" height="210" aria-hidden="true"></canvas><span>Cherry-print corset</span></button>
+    <button type="button" class="othumb" data-id="bandana" aria-pressed="false"><canvas width="160" height="210" aria-hidden="true"></canvas><span>Polka-dot bandana</span></button>
+    <button type="button" class="othumb" data-id="jacket" aria-pressed="false"><canvas width="160" height="210" aria-hidden="true"></canvas><span>Leopard-trim jacket</span></button>
+    <button type="button" class="othumb" data-id="rolls" aria-pressed="false"><canvas width="160" height="210" aria-hidden="true"></canvas><span>Victory-roll hair piece</span></button>
+    <button type="button" class="othumb" data-id="gown" aria-pressed="false"><canvas width="160" height="210" aria-hidden="true"></canvas><span>1930s bias-cut satin gown</span></button>
+    <button type="button" class="othumb" data-id="tutu" aria-pressed="false"><canvas width="160" height="210" aria-hidden="true"></canvas><span>Pink tutu</span></button>
+   </div>
+  </div>
+  <div>
+   <div class="stage" id="outfitStage"><canvas id="outfitCv" width="600" height="800"></canvas></div>
+   <p class="note" id="outfitStatus">No photo yet, so this is the studio mannequin. Wearing: Satin robe. Drag to move. Scale and rotate, then save.</p>
+   <p class="note" id="outfitSaveMsg"></p>
+   <div class="row">
+    <span id="outfitPick">Satin robe</span>
+    <button type="button" id="outfitOff">Take off</button>
+    <button type="button" id="outfitClear">Take all off</button>
+    <button type="button" id="outfitMannequin">Mannequin</button>
+    <button type="button" id="outfitOpen">Open photo</button>
+    <input id="outfitFile" type="file" accept="image/*" hidden>
+    <button type="button" class="bl" id="outfitSave">Save to gallery</button>
+    <button type="button" id="outfitJpg">Export JPG</button>
+    <button type="button" id="outfitPng">Export PNG</button>
+    <button type="button" id="reqJump">Request an outfit</button>
+   </div>
+   <div class="row" id="tintSwatches">
+    <span>Colour tint</span>
+    <button type="button" class="swatch" data-tint="#e7a0b4" style="background:#e7a0b4" aria-label="Pink"></button>
+    <button type="button" class="swatch" data-tint="#1c1416" style="background:#1c1416" aria-label="Black"></button>
+    <button type="button" class="swatch" data-tint="#b4233a" style="background:#b4233a" aria-label="Red"></button>
+    <button type="button" class="swatch" data-tint="#f3e6d4" style="background:#f3e6d4" aria-label="Cream"></button>
+    <label>Custom <input type="color" id="outfitTint" value="#e7a0b4" aria-label="Colour tint"></label>
+   </div>
+   <div class="sl" id="outfitSliders">
+    <label>Scale <input type="range" id="outfitScale" min="45" max="220" value="100"></label>
+    <label>Rotate <input type="range" id="outfitRotate" min="-180" max="180" value="0"></label>
+   </div>
+  </div>
+ </div>
+ <div class="card form" id="outfitRequest">
+  <h2 style="color:var(--ch);margin-top:0">Request an outfit</h2>
+  <p class="note">Requests are reviewed and must be non-nude.</p>
+  <form id="reqForm" novalidate>
+   <label>Name <input type="text" id="reqName" name="name" autocomplete="name" required></label>
+   <label>Email <input type="email" id="reqEmail" name="email" autocomplete="email" required></label>
+   <label>Outfit description <textarea id="reqDesc" name="description" rows="3" required></textarea></label>
+   <label>Colours <input type="text" id="reqColours" name="colours" placeholder="Pink, black, red, cream"></label>
+   <label>Size and notes <textarea id="reqNotes" name="notes" rows="2"></textarea></label>
+   <label>Reference image filename (optional) <input type="text" id="reqFile" name="filename" placeholder="example-satin-robe.png"></label>
+   <p class="note" id="reqMsg"></p>
+   <button type="submit" class="bl">Send request</button>
+  </form>
+  <h3 style="color:var(--bl)">Your requests on this device</h3>
+  <p class="note">Your requests stay on this device. Nothing is uploaded.</p>
+  <p class="note" id="reqEmpty">No requests saved on this device yet.</p>
+  <ul class="req-list" id="reqList"></ul>
+ </div>
+</section>
+<section id="cam">
  <div class="stage" id="camStage"><video id="vid" playsinline muted autoplay></video><div class="ov" id="poseOv"></div><div class="ov" id="gridOv"></div><div class="count" id="count"></div><p id="camMsg" style="position:absolute;color:var(--mu);padding:20px;text-align:center">Tap Start camera. Only photograph people who have given clear consent.</p></div>
  <div class="row"><button class="bl" id="start">Start camera</button><button id="flip">Front/Back</button><button id="shoot" class="bl">Capture</button>
  <select id="timer"><option value="0">No timer</option><option value="3">3 s timer</option><option value="10">10 s timer</option></select>
@@ -39,14 +130,15 @@ footer{padding:10px;font-size:12px;color:var(--mu);text-align:center;border-top:
  <select id="live"><option value="none">No filter</option><option value="soft">Soft light</option><option value="warm">Warm</option><option value="cool">Cool</option></select>
  <button id="gridB">Grid</button><button id="mir">Mirror</button>
  <select id="ringSel"><option value="">Ring light off</option><option value="w">White ring</option><option value="warm">Warm ring</option></select>
- <select id="pose"><option value="">No pose guide</option><option value="stand">Standing S-curve</option><option value="seat">Seated</option><option value="lean">Leaning</option><option value="portrait">Portrait</option></select></div>
+ <select id="pose"><option value="">No pose guide</option><option value="stand">Standing S-curve</option><option value="seat">Seated</option><option value="lean">Leaning</option><option value="portrait">Portrait</option></select>
+ <button type="button" id="toOutfits">Use on outfits</button></div>
 </section>
 <section id="ed">
  <div class="stage" id="edStage"><canvas id="cv"></canvas></div>
  <div class="row"><button id="open">Open photo</button><input type="file" id="file" accept="image/*" hidden><button id="demo">Demo photo</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="cmp">Hold to compare</button>
  <button id="rot">Rotate 90</button><select id="crop"><option value="">Crop</option><option>4:5</option><option>1:1</option><option>9:16</option><option>3:2</option></select>
  <button id="heal">Heal brush</button><button id="txtB">Add text</button><label class="row" style="color:var(--mu)"><input type="checkbox" id="wm">Coffeebreak watermark</label>
- <button class="bl" id="saveG">Save to gallery</button><button id="expJ">Export JPG</button><button id="expP">Export PNG</button></div>
+ <button class="bl" id="saveG">Save to gallery</button><button id="expJ">Export JPG</button><button id="expP">Export PNG</button><button type="button" id="edOutfits">Place outfits</button></div>
  <div class="row" id="presets"></div>
  <div class="sl" id="sliders"></div>
 </section>
@@ -87,5 +179,5 @@ footer{padding:10px;font-size:12px;color:var(--mu);text-align:center;border-top:
 <div id="hide"><div><h2>Notes</h2><p>Shopping: milk, bread, coffee beans</p><p style="font-size:12px;color:#999">Tap twice to return</p></div></div>
 <div id="lock"><img src="logo.png" style="width:80px" alt=""><p>Enter PIN</p><input id="pinIn" inputmode="numeric" maxlength="4" type="password" style="text-align:center;width:120px"><button class="bl" id="pinGo">Open</button><p class="note" id="pinMsg"></p></div>
 <div class="modal" id="ageM"><div class="card"><img src="logo.png" style="width:70px" alt=""><h2 style="color:var(--ch)">Welcome</h2><p>This app is for adults 18 and over.</p><p>Only photograph people who have given clear consent. Use the Consent tab to record it.</p><button class="bl" id="ageOk">I am 18 or over</button></div></div>
-<script src="lib.js"></script><script src="codes.js"></script><script src="app.js"></script>
+<script src="lib.js"></script><script src="codes.js"></script><script src="outfits.js"></script><script src="app.js"></script>
 <!--cb-game-cart-start--><section id="cb-game-cart" data-store="apps/boudoir-studio" aria-label="Cart"><script type="application/json" id="cb-game-cart-data">{"storeId":"apps/boudoir-studio","currency":"USD","items":[{"id":"full","name":"Coffeebreak Boudoir Studio","amount":"10.00","currency":"USD"},{"id":"food-coffee","name":"Park coffee","amount":"10.00","currency":"USD","kind":"food"},{"id":"food-snacks","name":"Park snack pack","amount":"10.00","currency":"USD","kind":"food"},{"id":"food-icecream","name":"Park ice cream","amount":"10.00","currency":"USD","kind":"food"},{"id":"food-candy","name":"Park candy bag","amount":"10.00","currency":"USD","kind":"food"},{"id":"food-meal","name":"Light park meal","amount":"10.00","currency":"USD","kind":"food"},{"id":"prize-plush","name":"Park prize plush","amount":"49.00","currency":"USD","kind":"prize"},{"id":"prize-trophy","name":"Park prize trophy","amount":"59.00","currency":"USD","kind":"prize"},{"id":"prize-plush-large","name":"Large park prize plush","amount":"89.00","currency":"USD","kind":"prize"},{"id":"prize-hamper","name":"Park gift hamper","amount":"129.00","currency":"USD","kind":"prize"}]}</script></section><script src="../../payid-cart/cart.js"></script><script src="../../apps/cb-static-checkout.js"></script><script src="../../payid-cart/game-cart.js"></script><script src="../../payid-cart/game-mount.js"></script><footer id="cb-game-legal"><p>Subject to Australian Consumer Law.</p><p><a href="https://www.youtube.com/@coffeebreakTVSERIES" target="_blank" rel="noopener">Coffeebreak on YouTube</a> <a href="mailto:coffeebreakhq@mail.grokbot.com?subject=Coffeebreak%20game%20report">Report a problem</a></p></footer><!--cb-game-cart-end--></body></html>
