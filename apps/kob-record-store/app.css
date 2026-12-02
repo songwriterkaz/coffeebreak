@@ -34,3 +34,11 @@ input,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1p
 .legal{padding:18px;background:var(--tan);border-top:4px solid var(--brown)}
 .cta{display:flex;flex-wrap:wrap;gap:8px}
 .links a{margin-right:10px}
+.preview{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.preview .prog{flex:1 1 120px;height:8px;border-radius:9px;background:var(--tan);overflow:hidden}
+.preview .prog i{display:block;height:100%;width:0;background:var(--rust)}
+.preview .ptime{font:600 13px system-ui,sans-serif;min-width:5.5em}
+.preview [data-unlock],.preview a.btn{flex:1 1 100%}
+.soon{margin:0;font-size:.9rem}
+#song-preview{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.preview .prog i{transition:none}}
