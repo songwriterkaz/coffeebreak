@@ -299,6 +299,46 @@
     else startRec();
   }
 
+  function cleanScriptUrl() {
+    var scripts = document.getElementsByTagName('script');
+    var i;
+    for (i = 0; i < scripts.length; i++) {
+      var src = scripts[i].getAttribute('src') || '';
+      if (/voice-memo\.js(?:\?|$)/.test(src)) return src.replace(/voice-memo\.js(\?.*)?$/, 'clean-vocal.js$1');
+    }
+    return '';
+  }
+
+  function loadClean() {
+    if (window.CBCleanVocal) {
+      if (window.CBCleanVocal.mountToggle) window.CBCleanVocal.mountToggle();
+      return Promise.resolve(window.CBCleanVocal);
+    }
+    var url = cleanScriptUrl();
+    if (!url) return Promise.resolve(null);
+    return new Promise(function (resolve) {
+      var s = document.createElement('script');
+      s.src = url;
+      s.onload = function () {
+        if (window.CBCleanVocal && window.CBCleanVocal.mountToggle) window.CBCleanVocal.mountToggle();
+        resolve(window.CBCleanVocal || null);
+      };
+      s.onerror = function () { resolve(null); };
+      document.head.appendChild(s);
+    });
+  }
+
+  async function openMic() {
+    var clean = await loadClean();
+    var audio = true;
+    if (clean && clean.isOn && clean.isOn() && clean.singingConstraints) audio = clean.singingConstraints({});
+    var raw = await navigator.mediaDevices.getUserMedia({ audio: audio });
+    if (clean && clean.wrapStream) {
+      try { return await clean.wrapStream(raw); } catch (e) { return raw; }
+    }
+    return raw;
+  }
+
   async function startRec() {
     if (state.recording || state.starting) {
       if (state.starting) state.cancelStart = true;
@@ -319,7 +359,7 @@
     setStatus('Waiting for the microphone');
     paintStatus();
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await openMic();
     } catch (e) {
       state.starting = false;
       stopStream();
@@ -699,6 +739,7 @@
     observer.observe(document.documentElement, { childList: true });
     attach();
     loadMemos();
+    loadClean();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
