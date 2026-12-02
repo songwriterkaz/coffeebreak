@@ -37,4 +37,4 @@ function downloadCur(){const t=T[cur];if(!t){return}if(t.file){const u=URL.creat
 $('bdl').onclick=downloadCur;
 $('f').onchange=async e=>{const fs=[...e.target.files],txt={};for(const f of fs)if(/\.(txt|lrc)$/i.test(f.name))txt[f.name.replace(/\.\w+$/,'')]=await f.text();
 fs.filter(f=>f.type.startsWith('audio')).forEach(f=>{const b=f.name.replace(/\.\w+$/,''),lines=(txt[b]||'').split(/\n/).map(s=>s.trim()).filter(Boolean);const timed=lines.map(l=>{const m=l.match(/^\[?(\d+):(\d+(?:\.\d+)?)\]?\s*(.*)/);return m?[m[1]*60+ +m[2],m[3]]:null});
-T.push({n:b,url:URL.createObjectURL(f),file:f,fname:f.name,cap:lines.length?lines:['(no captions added)'],timed:timed.every(x=>x)&&timed.length?timed:null})});list();speak(fs.length+' files added')};list();</script></body></html>
+T.push({n:b,url:URL.createObjectURL(f),file:f,fname:f.name,cap:lines.length?lines:['(no captions added)'],timed:timed.every(x=>x)&&timed.length?timed:null})});list();speak(fs.length+' files added')};list();</script><script src="../shared/voice-memo.js" data-cb-voice-memo></script></body></html>

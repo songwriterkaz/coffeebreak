@@ -55,4 +55,4 @@ $('ld').onchange=function(){var s=JSON.parse(localStorage.cbBeats||'{}')[this.va
 $('ex').onclick=function(){var sp=60/$('bpm').value/4,len=sp*16*2+1,c=new OfflineAudioContext(1,44100*len,44100);for(var bar=0;bar<2;bar++)for(var s=0;s<16;s++)P.forEach(function(row,r){if(row[s])hit(c,r,(bar*16+s)*sp)});c.startRendering().then(function(b){dl(wav(b),'coffeebreak-beat.wav')})};
 P[0][0]=P[0][8]=P[1][4]=P[1][12]=1;for(var i=0;i<16;i+=2)P[2][i]=1;draw();
 </script><div id="cb-tip" style="max-width:820px;margin:24px auto;padding:16px;background:#fff0f6;border-radius:16px;font-family:system-ui,sans-serif;color:#4a1030;text-align:center"><b>&#9749; Buy Karen a coffee</b><br>Send a coffee tip by PayID: <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.<br><a href="../../" style="color:#d6336c">&larr; Coffeebreak hub</a></div>
-</body></html>
+<script src="../../shared/voice-memo.js" data-cb-voice-memo></script></body></html>
