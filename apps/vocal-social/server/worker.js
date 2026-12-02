@@ -89,9 +89,16 @@ const WALL_COLS = `w.id, w.user_id, w.wall_id, w.channel, w.text, w.created, w.c
   u.handle AS u_handle, u.name AS u_name, u.avatar AS u_avatar,
   o.handle AS w_handle, o.name AS w_name`;
 const WALL_FROM = `FROM wall_posts w JOIN profiles u ON u.id = w.user_id JOIN profiles o ON o.id = w.wall_id`;
-function shapeWall(row) {
+function isWallAdmin(me, env) {
+  if (!me || !me.handle) return false;
+  const raw = [env && env.ADMIN_HANDLES, env && env.OWNER_HANDLES].filter(Boolean).join(',');
+  const handles = String(raw).toLowerCase().split(/[\s,]+/).filter(Boolean);
+  return handles.indexOf(String(me.handle).toLowerCase()) >= 0;
+}
+function shapeWall(row, me, env) {
   return {
     id: row.id, text: row.text, channel: row.channel, created: row.created, comments: row.comments, device: false,
+    canDelete: !!(me && (me.id === row.user_id || me.id === row.wall_id || isWallAdmin(me, env))),
     author: { id: row.user_id, handle: row.u_handle, name: row.u_name, avatar: row.u_avatar },
     wall: { id: row.wall_id, handle: row.w_handle, name: row.w_name }
   };
@@ -109,7 +116,7 @@ async function wallRoute(req, env, me, ip, seg, p, m) {
     const before = +url.searchParams.get('before') || 0;
     const rows = await env.DB.prepare(`SELECT ${WALL_COLS} ${WALL_FROM} WHERE w.hidden = 0 AND w.channel = ? ${before ? 'AND w.created < ?' : ''} ORDER BY w.created DESC LIMIT 40`)
       .bind(...[channel].concat(before ? [before] : [])).all();
-    return json({ shared: true, channel, posts: rows.results.map(shapeWall) });
+    return json({ shared: true, channel, posts: rows.results.map(row => shapeWall(row, me, env)) });
   }
   if (p === '/api/walls' && m === 'POST') {
     if (!me) return fail('Make a profile first.', 401);
@@ -131,7 +138,18 @@ async function wallRoute(req, env, me, ip, seg, p, m) {
     await env.DB.prepare('INSERT INTO wall_posts (id, user_id, wall_id, channel, text, created) VALUES (?,?,?,?,?,?)')
       .bind(id, me.id, wall.id, channel, text, now()).run();
     const row = await env.DB.prepare(`SELECT ${WALL_COLS} ${WALL_FROM} WHERE w.id = ?`).bind(id).first();
-    return json({ post: shapeWall(row), shared: true });
+    return json({ post: shapeWall(row, me, env), shared: true });
+  }
+  if (seg[1] === 'walls' && seg[2] && seg[2] !== 'feed' && seg[2] !== 'capabilities' && !seg[3] && m === 'DELETE') {
+    if (!me) return fail('Not signed in.', 401);
+    const row = await env.DB.prepare('SELECT user_id, wall_id FROM wall_posts WHERE id = ?').bind(seg[2]).first();
+    if (!row) return fail('That post is not here.', 404);
+    if (row.user_id !== me.id && row.wall_id !== me.id && !isWallAdmin(me, env)) return fail('You can only delete your own posts.', 403);
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM wall_comments WHERE post_id = ?').bind(seg[2]),
+      env.DB.prepare('DELETE FROM wall_posts WHERE id = ?').bind(seg[2])
+    ]);
+    return json({ ok: true });
   }
   if (seg[1] === 'walls' && seg[2] && seg[2] !== 'feed' && !seg[3] && m === 'GET') {
     const url = new URL(req.url);
@@ -142,7 +160,7 @@ async function wallRoute(req, env, me, ip, seg, p, m) {
     if (!who) return fail('That wall is not here.', 404);
     const rows = await env.DB.prepare(`SELECT ${WALL_COLS} ${WALL_FROM} WHERE w.hidden = 0 AND w.channel = ? AND w.wall_id = ? ORDER BY w.created DESC LIMIT 60`)
       .bind(channel, who.id).all();
-    return json({ shared: true, channel, wall: { id: who.id, handle: who.handle, name: who.name }, posts: rows.results.map(shapeWall) });
+    return json({ shared: true, channel, wall: { id: who.id, handle: who.handle, name: who.name }, posts: rows.results.map(row => shapeWall(row, me, env)) });
   }
   if (seg[1] === 'walls' && seg[2] && seg[3] === 'comments' && m === 'GET') {
     const rows = await env.DB.prepare('SELECT c.id, c.text, c.created, u.id AS uid, u.handle, u.name, u.avatar FROM wall_comments c JOIN profiles u ON u.id = c.user_id WHERE c.post_id = ? AND c.hidden = 0 ORDER BY c.created ASC LIMIT 200').bind(seg[2]).all();
