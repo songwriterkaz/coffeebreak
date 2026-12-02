@@ -120,13 +120,13 @@
   function arrange(style, prog, melody, bars) {
     const made = [];
     const drums = putMidi(drumPreset(style.genre), 'Drums', genDrums(style.genre, 2, bars), bars);
-    if (drums) { drums.vol = 0.42; drums.fx.push(fxNew('comp', { threshold: -16, ratio: 3, makeup: 2 })); made.push('drums'); }
+    if (drums) { drums.vol = 0.3; drums.fx.push(fxNew('comp', { threshold: -16, ratio: 3, makeup: 2 })); made.push('drums'); }
     const bass = putMidi('Round bass', 'Bass', bassNotes(prog, style.key, bars), bars);
-    if (bass) { bass.vol = 0.38; made.push('bass'); }
+    if (bass) { bass.vol = 0.26; made.push('bass'); }
     const cycle = PROGS[prog.name].length;
     const chords = tile(genChords(prog.name, style.key, prog.minor, cycle), bars, cycle);
     const keys = putMidi(keysPreset(style.mood), 'Keys', chords, bars);
-    if (keys) { keys.vol = 0.32; keys.sendA = 0.12; keys.fx.push(fxNew('chorus', { mix: 0.2 })); made.push('keys'); }
+    if (keys) { keys.vol = 0.22; keys.sendA = 0.08; keys.fx.push(fxNew('chorus', { mix: 0.2 })); made.push('keys'); }
     const lead = putMidi('Soft keys', 'Sung pitches', melody.filter(n => n.s < bars * P.sig), bars);
     if (lead) { lead.mute = true; lead.vol = 0; made.push('sung pitches'); }
     return made;
@@ -170,8 +170,8 @@
       const vocalTrack = addTrack('audio', null, 'Vocals');
       if (!vocalTrack) throw new Error('The vocal track could not be added. Nothing was saved.');
       audioClip(vocalTrack, vocal, 0, 'Vocals');
-      vocalTrack.vol = input.vocalLevel > 0 ? Math.min(1.5, +input.vocalLevel) : 0.95;
-      vocalTrack.sendA = input.vocalLevel > 0 ? 0.1 : 0.16;
+      vocalTrack.vol = input.vocalLevel > 0 ? Math.min(1.5, +input.vocalLevel) : 1.05;
+      vocalTrack.sendA = 0.06;
       if (input.bandLevel > 0 && input.bandLevel < 1) {
         P.tracks.forEach(t => { if (t !== vocalTrack && typeof t.vol === 'number') t.vol = t.vol * input.bandLevel; });
       }

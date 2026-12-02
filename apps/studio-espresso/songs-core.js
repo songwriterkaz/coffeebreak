@@ -250,7 +250,7 @@
     const style = opts.style || (g.CBVocals && typeof g.CBVocals.voiceStyle === 'function' ? g.CBVocals.voiceStyle(opts.vocalPreset || (g.CBVocals.getSelected && g.CBVocals.getSelected())) : {});
     const wav = await voice.sing(score, { seed: opts.seed, key: opts.key, bpm: bpm, style: style || {} });
     if (!wav || wav.byteLength < 100) throw new Error('The Coffeebreak voice returned silence. Nothing was saved.');
-    return packSung(wav, MODEL, '', 'Coffeebreak voice', 'Sung in the browser with the Coffeebreak voice.', 'coffeebreak-voice');
+    return packSung(wav, MODEL, '', 'Coffeebreak voice', 'Sung in the browser with the Coffeebreak voice. A clean vocal chain keeps the words easy to hear.', 'coffeebreak-voice');
   }
 
   function singAceStep(lyrics, opts) {

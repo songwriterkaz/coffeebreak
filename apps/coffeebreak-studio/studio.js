@@ -200,6 +200,9 @@ $("go").onclick = async () => {
     const res = await makeSong(Client, song, (m) => setStatus(m, "busy"), token);
     let blob = null;
     try { blob = await toBlob(res.url); } catch (e) { /* fall back to the URL */ }
+    if (blob && !instrumental && window.CBCleanVocal && typeof window.CBCleanVocal.polishSongBlob === "function") {
+      try { blob = await window.CBCleanVocal.polishSongBlob(blob); } catch (e) { /* keep the engine audio */ }
+    }
     const info = "Made with " + res.backend + ".";
     if (blob) {
       const id = "s" + Date.now();

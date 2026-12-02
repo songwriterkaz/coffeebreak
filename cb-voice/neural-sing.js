@@ -220,11 +220,16 @@
     return y.subarray(0, outLen);
   }
 
-  /* gentle vocal polish: high-pass, presence lift, soft saturation */
+  /* Clean vocal chain when the shared processor is on the page, otherwise a light high-pass. */
   function polish(y, sr) {
-    var hp = 0, prev = 0, a = Math.exp(-2 * Math.PI * 90 / sr);
-    for (var i = 0; i < y.length; i++) { var v = y[i]; hp = a * (hp + v - prev); prev = v; y[i] = Math.tanh(hp * 1.4) / 1.4; }
-    return y;
+    var g = typeof globalThis !== 'undefined' ? globalThis : {};
+    if (g.CBCleanVocal && typeof g.CBCleanVocal.processMono === 'function') {
+      g.CBCleanVocal.processMono(y, sr, { reverb: true, gate: false });
+      return true;
+    }
+    var hp = 0, prev = 0, a = Math.exp(-2 * Math.PI * 95 / sr);
+    for (var i = 0; i < y.length; i++) { var v = y[i]; hp = a * (hp + v - prev); prev = v; y[i] = Math.tanh(hp * 1.2) / 1.2; }
+    return false;
   }
 
   function fold(p, lo, hi) { p = p | 0; while (p < lo) p += 12; while (p > hi) p -= 12; return p; }
@@ -296,13 +301,14 @@
         mix[s0 + k2] += y[k2] * g * e;
       }
     });
-    polish(mix, sr);
+    var cleaned = polish(mix, sr);
+    if (cleaned) return encodeWav(mix, sr);
     /* short slap and room so it sits like a sung vocal */
-    var d1 = Math.round(sr * 0.11), d2 = Math.round(sr * 0.23);
+    var d1 = Math.round(sr * 0.037), d2 = Math.round(sr * 0.061);
     var wet = new Float32Array(total);
-    for (var q = 0; q < total; q++) wet[q] = mix[q] + (q >= d1 ? 0.18 * wet[q - d1] : 0) + (q >= d2 ? 0.1 * mix[q - d2] : 0);
+    for (var q = 0; q < total; q++) wet[q] = mix[q] * 0.92 + (q >= d1 ? 0.08 * mix[q - d1] : 0) + (q >= d2 ? 0.05 * mix[q - d2] : 0);
     var peak = 1e-9; for (var z = 0; z < total; z++) peak = Math.max(peak, Math.abs(wet[z]));
-    var norm = 0.89 / peak; for (var z2 = 0; z2 < total; z2++) wet[z2] *= norm;
+    if (peak > 0.9) { var norm = 0.89 / peak; for (var z2 = 0; z2 < total; z2++) wet[z2] *= norm; }
     return encodeWav(wet, sr);
   }
 
