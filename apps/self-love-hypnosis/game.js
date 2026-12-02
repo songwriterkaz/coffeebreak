@@ -2,11 +2,11 @@ const c=document.getElementById('c');let x=c.getContext('2d');const $=id=>docume
 // ---- music playlist (shuffle, mute, skip, now playing) ----
 const music=$('music');let muted=localStorage.hsMuted==='1',musicOK=true,PL=(window.PLAYLIST||[]).slice(),ti=0,bad=0;
 for(let i=PL.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[PL[i],PL[j]]=[PL[j],PL[i]]}
-function load(){if(!PL.length){musicOK=false;$('np').textContent='No music in playlist';return}const t=PL[ti%PL.length];music.src='assets/music/'+t.file;$('np').textContent='Now playing: '+t.title}
+function load(){PL=PL.filter(t=>t&&(t.url||t.file));if(!PL.length){musicOK=false;$('np').textContent='Song coming soon';return}const t=PL[ti%PL.length];music.src=t.url||('assets/music/'+t.file);$('np').textContent='Now playing: '+t.title}
 function next(){ti=(ti+1)%Math.max(1,PL.length);load();if(started&&!muted)music.play().catch(()=>{})}
 let started=false;load();
 music.addEventListener('ended',next);music.addEventListener('playing',()=>bad=0);
-music.addEventListener('error',()=>{if(++bad>=PL.length){musicOK=false;$('np').textContent='Music file missing'}else next()});
+music.addEventListener('error',()=>{if(++bad>=PL.length){musicOK=false;$('np').textContent='Song coming soon'}else next()});
 $('skip').onclick=e=>{e.stopPropagation();started=true;next()};
 function startMusic(){started=true;if(musicOK&&!muted&&music.paused)music.play().catch(()=>{})}
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=muted?'1':'0';music.muted=muted;$('mute').textContent=muted?'🔇 Muted':'🔊 Music';if(!muted)startMusic()};
