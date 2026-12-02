@@ -4,7 +4,7 @@
 if(window.__cbplus)return;window.__cbplus=1;
 var D=document,s=D.currentScript||{},cfg=(s.dataset||{});
 var APP=cfg.app||(D.title||'Coffeebreak').replace(/\s*[|–-].*$/,'')||'Coffeebreak';
-var URL0=cfg.url||'https://coffeebreaks.itch.io';
+var URL0=cfg.url||'https://songwriterkaz.github.io/coffeebreak/apps/3d-printed-homes/';
 var LOGO=cfg.logo||'cb-plus-logo.png';
 var KIND=cfg.kind||'product';
 var KIDS=cfg.kids=='1';

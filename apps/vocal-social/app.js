@@ -88,7 +88,8 @@
     share: '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M14 4l7 7-7 7v-4c-5 0-8.5 1.5-11 5 1-5 4-10 11-11z"/></svg>',
     flag: '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 3h2v18H5zM8 4h10l-2 4 2 4H8z"/></svg>',
     play: '<svg viewBox="0 0 24 24" width="38" height="38"><path d="M8 5v14l11-7z"/></svg>',
-    pause: '<svg viewBox="0 0 24 24" width="38" height="38"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'
+    pause: '<svg viewBox="0 0 24 24" width="38" height="38"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+    download: '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 3v10l4-4 2 2-7 7-7-7 2-2 4 4V3zM4 19h16v2H4z"/></svg>'
   };
 
   /* ---------- waveform ---------- */
@@ -323,6 +324,7 @@
     var com = railBtn(ICON.chat, 'Comments', post.comments);
     var rmx = railBtn(ICON.remix, 'Remix, sing your own take', post.remixes);
     var shr = railBtn(ICON.share, 'Share', null); shr.querySelector('.n').textContent = 'Share';
+    var dl = railBtn(ICON.download, 'Download song', null); dl.querySelector('.n').textContent = 'Save';
     var rep = railBtn(ICON.flag, 'Report', null); rep.classList.add('small');
     card.appendChild(rail);
 
@@ -352,6 +354,7 @@
     com.addEventListener('click', function () { openComments(post, com); });
     rmx.addEventListener('click', function () { location.hash = '#remix=' + encodeURIComponent(post.id); });
     shr.addEventListener('click', function () { sharePost(post); });
+    dl.addEventListener('click', function () { downloadAudio(post.audio, post.title || 'song'); });
     rep.addEventListener('click', function () { report('post', post.id, post.title); });
     return card;
   }
@@ -768,6 +771,9 @@
           }).catch(function (err) { vote.disabled = false; if (err) status(err.message); });
         });
         s.appendChild(vote);
+        var dlb = el('button', 'btn quiet', 'Download'); dlb.type = 'button';
+        dlb.addEventListener('click', function () { downloadAudio(p.audio, p.title || 'song'); });
+        s.appendChild(dlb);
         sides[side] = { el: s, fill: mf, pct: pc, vote: vote };
         ring.appendChild(s);
         if (!i) ring.appendChild(el('div', 'vs', 'VS'));
@@ -946,10 +952,47 @@
       status(err.message || 'The song could not be made.');
     } finally { btn.disabled = false; btn.textContent = 'Create song'; }
   }
+
+  function extOfAudio(src, fallback) {
+    if (src instanceof Blob) {
+      var typ = src.type || '';
+      if (typ.indexOf('wav') >= 0) return '.wav';
+      if (typ.indexOf('mpeg') >= 0 || typ.indexOf('mp3') >= 0) return '.mp3';
+      if (typ.indexOf('webm') >= 0) return '.webm';
+    }
+    var s = String(src || '');
+    var m = /\.(wav|mp3|m4a|ogg|webm)(?:\?|$)/i.exec(s);
+    return m ? '.' + m[1].toLowerCase() : (fallback || '.mp3');
+  }
+  function fileName(title, src, fallbackExt) {
+    return String(title || 'song').replace(/[^\w]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 40) + extOfAudio(src, fallbackExt);
+  }
+  function clickDownload(url, name, revoke) {
+    var a = el('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (revoke) setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }
+  function downloadAudio(src, title, fallbackExt) {
+    if (!src) return;
+    var name = fileName(title, src, fallbackExt);
+    if (src instanceof Blob) { clickDownload(URL.createObjectURL(src), name, true); return; }
+    var href = String(src);
+    if (href.indexOf('blob:') === 0) { clickDownload(href, name, false); return; }
+    fetch(href, { mode: 'cors' }).then(function (r) {
+      if (!r.ok) throw new Error('download');
+      return r.blob();
+    }).then(function (b) { clickDownload(URL.createObjectURL(b), fileName(title, b, fallbackExt), true); }).catch(function () {
+      clickDownload(href, name, false);
+    });
+  }
   function downloadDraft() {
-    if (!state.draft) return;
-    var a = el('a'); a.href = state.draft.url; a.download = String(state.draft.title || 'song').replace(/[^\w]+/g, '-').slice(0, 40) + '.wav';
-    document.body.appendChild(a); a.click(); a.remove();
+    if (!state.draft || !state.draft.wav) return;
+    downloadAudio(state.draft.wav, state.draft.title || 'song', '.wav');
   }
   async function toMp3(buffer) {
     var sr = 44100;

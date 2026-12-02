@@ -26,7 +26,7 @@ window.__cbNav=function(u){var w=null;try{w=window.open(u,'_blank')}catch(e){}if
 
 <nav id="tabs"><button data-t="game" class="on">🃏 Play Brew Cards</button><button data-t="shop">☕ Coffee Shop</button><button data-t="cart">🛒 Cart (<span id="cc">0</span>)</button></nav>
 <main>
-<section id="game"><div id="ccMenu"><h2>☕ Brew Cards</h2><p><button id="ccGo" class="big">▶ Play Level</button> <button id="ccDaily" class="big"></button></p>
+<section id="game"><div id="ccMenu"><h2>☕ Brew Cards</h2><p id="ccStats" class="hint"></p><p><button id="ccGo" class="big">▶ Play Level</button> <button id="ccDaily" class="big"></button></p>
 <p class="hint">Customers order drinks. Tap ingredient cards to fill your cup – when the cup matches an order exactly, it’s served! Serve fast for big tips, chain orders for streak multipliers. Bin a wrong cup (costs time). 3 walk-outs and the level ends.</p>
 <h3>🥤 Cup designs</h3><div id="ccCups" class="ccRow"></div><h3>🏪 Café upgrades</h3><div id="ccUps" class="ccRow"></div><h3>📜 Recipe cards</h3><ul id="ccRecipes"></ul><p><button class="ghost" onclick="cbTab('shop')">Brew it for real → Coffee Shop</button></p></div>
 <div id="ccPlay" hidden><div id="ccHud"></div><div id="ccOrders"></div><div id="ccTray"></div><p><button id="ccBin" class="ghost">🗑️ Bin cup</button> <button id="ccQuit" class="ghost">Menu</button></p><div id="ccTable"></div><div id="ccFlash"></div><div id="ccEnd" hidden></div></div></section>
