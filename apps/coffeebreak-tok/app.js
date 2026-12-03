@@ -163,7 +163,7 @@
       return;
     }
     if (song && songById(song)) { view = 'sound'; viewSong = song; return; }
-    if (v && ['feed', 'create', 'sounds', 'saved', 'profile', 'about'].indexOf(v) >= 0) view = v;
+    if (v && ['feed', 'live', 'create', 'sounds', 'saved', 'profile', 'about'].indexOf(v) >= 0) view = v;
   }
   var viewSong = CAT.songs[0].id;
   function writeRoute(replace) {
@@ -367,13 +367,15 @@
   function footerHTML() {
     return '<section class="card legal-block"><img src="cb-logo.png" alt="Coffeebreak logo" width="72" height="72">' +
       '<p>' + esc(CAT.bio) + '</p>' +
+      '<p><b>Disclaimer.</b> Provided as is for personal and entertainment use. It is not professional, medical, legal or financial advice.</p>' +
       '<p>Karen O\'Brien keeps all rights to her products, designs, apps, name and logo. Buyers and fans may resell the physical items they bought, but may not copy them or make their own versions.</p>' +
-      '<p>Coffeebreak Tok is not affiliated with, endorsed by, or sponsored by TikTok or Meta. TikTok, Meta, Quest, Spotify, YouTube, Tesla and Starlink are trademarks of their owners.</p>' +
+      '<p>This app is not affiliated with, endorsed by, or sponsored by TikTok or Meta. TikTok, Meta, Quest, Spotify, YouTube, Tesla and Starlink are trademarks of their owners.</p>' +
+      '<p><b>AI disclosure.</b> AI tools helped build this app. The songs are by Karen O\'Brien.</p>' +
       '<p><a href="' + CAT.gofundme + '" target="_blank" rel="noopener">Support Coffeebreak on GoFundMe</a></p>' +
       '<p class="links"><a href="' + CAT.tesla + '" target="_blank" rel="noopener">Tesla</a><a href="' + CAT.starlink + '" target="_blank" rel="noopener">Starlink</a><a href="' + CAT.youtube + '" target="_blank" rel="noopener">YouTube</a><a href="' + CAT.spotify + '" target="_blank" rel="noopener">Spotify</a><a href="' + CAT.store + '">KOB Record Store</a></p>' +
       '<button type="button" class="tip" data-act="tip">' + esc(CAT.payid) + '</button>' +
       '<p class="note">Free to use. A tip is optional and does not unlock clips, songs or features. No loot boxes.</p>' +
-      '<p class="note">Likes, comments, follows, saves and clips you make stay on this device. The songs in the feed are part of the app, so every visitor can play them. A shared post server is not connected from this copy.</p>' +
+      '<p class="note">Likes, comments, follows, saves and clips you make stay on this device. The songs in the feed are part of the app, so every visitor can play them. Clip posts are not sent to a shared server. Live listings and live comments use the shared walls when the live channel is accepted, and otherwise stay on this device.</p>' +
       '</section>';
   }
 
@@ -439,11 +441,17 @@
     document.getElementById('view').innerHTML = '<div class="scroll"><h2>About</h2><div class="card"><p>Swipe up or down to move through clips. On a desktop, use the mouse wheel or the arrow keys. In the Meta Quest browser, point and click the arrows, or drag up and down.</p>' +
       '<p>To install, use Install in the header, or the browser menu, then Add to Home Screen or Install app.</p>' +
       '<p class="warn">No nudity. Do not post nude, sexual or private photos or video. Comments with banned words are blocked. Use Report to hide a clip on this device.</p>' +
-      '<p class="note">Posts you make, and your likes, comments and saves, stay on this device. Coffeebreak looked at the Vocal Social and Park Builder workers. This browser session cannot deploy a new worker, so there is no shared post feed.</p>' +
-      '<button type="button" class="btn ghost" id="clear-hidden">Show reported clips again</button></div>' +
+      '<p>Live turns on your camera and microphone in this browser. Clean vocal runs on the mic when that box is ticked. Other people can watch only when a real peer link opens and the shared wall lists the stream. If either of those is missing, you still see your own preview, and the page does not invent viewers or streams.</p>' +
+      '<p class="note">Posts you make, and your likes, comments and saves, stay on this device. Coffeebreak looked at the Vocal Social walls and the PeerJS calls already used by Coffeebreak phones. This browser session cannot deploy a new worker. Until the live wall channel is accepted on the server, live listings stay on this device. Coffeebreak Live does not send the camera to other people, so this Live tab does not copy a viewer badge from it.</p>' +
+      '<button type="button" class="btn ghost" id="clear-hidden">Show reported clips and streams again</button></div>' +
       footerHTML() + '</div>';
     var btn = document.getElementById('clear-hidden');
-    if (btn) btn.onclick = function () { state.hidden = {}; saveState(); toast('Reported clips are visible again.'); };
+    if (btn) btn.onclick = function () {
+      state.hidden = {};
+      saveState();
+      try { localStorage.removeItem('cb-tok-live-hidden'); } catch (e) {}
+      toast('Reported clips and streams are visible again.');
+    };
   }
 
   function paintCreate() {
@@ -595,6 +603,10 @@
     };
     function startCam(mode) {
       stopCam();
+      if (liveApp && liveApp.isOn()) {
+        status.textContent = 'End live before using the camera here.';
+        return;
+      }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         status.textContent = 'This browser has no camera. You can still upload a photo or video.';
         return;
@@ -659,8 +671,10 @@
   function paint() {
     if (view !== 'create') stopCam();
     if (view !== 'sound' && view !== 'create') audio.ontimeupdate = null;
+    if (view !== 'live') liveApp.hide();
     setDock();
     if (view === 'feed') paintFeed();
+    else if (view === 'live') liveApp.show(document.getElementById('view'), footerHTML());
     else if (view === 'create') paintCreate();
     else if (view === 'sounds') paintSounds();
     else if (view === 'sound') paintSound();
@@ -707,7 +721,7 @@
     url.search = '';
     url.searchParams.set('clip', clip.id);
     var link = url.toString();
-    var data = { title: 'Coffeebreak Tok', text: clip.title + ' · Coffeebreak', url: link };
+    var data = { title: 'Coffeebreak', text: clip.title + ' · Coffeebreak', url: link };
     var localNote = clip.local ? ' This clip stays on this device, so the link opens it here.' : '';
     if (navigator.share) {
       navigator.share(data).then(function () {
@@ -842,6 +856,14 @@
     readRoute();
     paint();
   });
+
+  var liveApp = window.CBTokLive ? window.CBTokLive.create({ badText: badText, toast: toast }) : {
+    show: function (el, footer) { el.innerHTML = '<div class="scroll"><p>Live did not load.</p>' + (footer || '') + '</div>'; },
+    hide: function () {},
+    isOn: function () { return false; },
+    end: function () {}
+  };
+  window.addEventListener('pagehide', function () { liveApp.end(); });
 
   idbAll().then(function (rows) {
     posts = rows.sort(function (a, b) { return b.created - a.created; });

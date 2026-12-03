@@ -24,7 +24,7 @@
   function create(opts) {
     opts = opts || {};
     var apiBase = String(opts.api || 'https://cb-vocal-social.coffeebreaks.workers.dev').replace(/\/+$/, '');
-    var channel = opts.channel === 'parenting' ? 'parenting' : 'vocal';
+    var channel = opts.channel === 'parenting' || opts.channel === 'tok' ? opts.channel : 'vocal';
     var storageKey = opts.storageKey || ('cb-walls-' + channel + '-v1');
     var shared = false;
     var checked = false;
@@ -207,7 +207,7 @@
       });
     }
 
-    return { channel: channel, probe: probe, publish: publish, comment: comment, commentsFor: commentsFor, feed: feed, wall: wall, remove: remove, canRemove: canRemove, isShared: function () { return shared; } };
+    return { channel: channel, probe: probe, publish: publish, comment: comment, commentsFor: commentsFor, feed: feed, wall: wall, remove: remove, canRemove: canRemove, ensureProfile: ensureProfile, isShared: function () { return shared; } };
   }
 
   root.CBWalls = { create: create };

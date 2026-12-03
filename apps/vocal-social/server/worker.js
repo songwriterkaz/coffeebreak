@@ -84,7 +84,7 @@ async function profileOut(env, row, me) {
     youFollow: !!(c[3].results && c[3].results.length) };
 }
 
-const WALL_CHANNELS = ['vocal', 'parenting'];
+const WALL_CHANNELS = ['vocal', 'parenting', 'tok'];
 const WALL_COLS = `w.id, w.user_id, w.wall_id, w.channel, w.text, w.created, w.comments,
   u.handle AS u_handle, u.name AS u_name, u.avatar AS u_avatar,
   o.handle AS w_handle, o.name AS w_name`;
@@ -390,7 +390,7 @@ async function route(req, env, url) {
   if (p === '/api/report' && m === 'POST') {
     if (!me) return fail('Make a profile first.', 401);
     const b = await req.json().catch(() => ({}));
-    const type = b.type === 'comment' ? 'comment' : b.type === 'profile' ? 'profile' : 'post';
+    const type = b.type === 'comment' ? 'comment' : b.type === 'profile' ? 'profile' : b.type === 'wall' ? 'wall' : 'post';
     const target = clean(b.id, 30); const reason = clean(b.reason, 200);
     if (!target) return fail('Nothing to report.');
     if (await limited(env, me.id, 'report')) return fail('You have sent a lot of reports today.', 429);
@@ -398,6 +398,7 @@ async function route(req, env, url) {
     if (r.meta && r.meta.changes) {
       if (type === 'post') await env.DB.prepare(`UPDATE posts SET reports = reports + 1, hidden = CASE WHEN reports + 1 >= ${HIDE_AT_REPORTS} THEN 1 ELSE hidden END WHERE id = ?`).bind(target).run();
       if (type === 'comment') await env.DB.prepare(`UPDATE comments SET reports = reports + 1, hidden = CASE WHEN reports + 1 >= ${HIDE_AT_REPORTS} THEN 1 ELSE hidden END WHERE id = ?`).bind(target).run();
+      if (type === 'wall') await env.DB.prepare(`UPDATE wall_posts SET reports = reports + 1, hidden = CASE WHEN reports + 1 >= ${HIDE_AT_REPORTS} THEN 1 ELSE hidden END WHERE id = ?`).bind(target).run();
     }
     return json({ ok: true, message: 'Thanks. The report is saved. Posts and comments with several reports are hidden automatically.' });
   }

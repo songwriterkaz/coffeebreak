@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ff4f9a">
-<meta name="description" content="Coffeebreak Tok is a free short-clip player for Coffeebreak songs. Not affiliated with TikTok or Meta.">
-<title>Coffeebreak Tok</title>
+<meta name="description" content="Coffeebreak is a free short-clip player for Coffeebreak songs, with a live camera. Not affiliated with TikTok or Meta.">
+<title>Coffeebreak</title>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -15,14 +15,15 @@
 <div id="app">
   <header class="topbar">
     <img src="cb-logo.png" alt="Coffeebreak logo" width="42" height="42">
-    <h1 class="brand">Coffeebreak Tok</h1>
+    <h1 class="brand">Coffeebreak</h1>
     <span class="spacer"></span>
     <button type="button" class="chip" id="install">Install</button>
     <a class="chip" href="../../">Hub</a>
   </header>
   <main id="view"></main>
-  <nav class="dock" aria-label="Coffeebreak Tok">
+  <nav class="dock" aria-label="Coffeebreak">
     <button type="button" data-go="feed">Feed</button>
+    <button type="button" data-go="live">Live</button>
     <button type="button" data-go="create">Create</button>
     <button type="button" data-go="sounds">Sounds</button>
     <button type="button" data-go="saved">Saved</button>
@@ -34,16 +35,22 @@
 <noscript>
   <footer class="legal-block" style="display:block;padding:16px;background:#3a1028;color:#fff">
     <img src="cb-logo.png" alt="Coffeebreak logo" width="72" height="72">
-    <p>Coffeebreak Tok needs JavaScript to play songs.</p>
+    <p>Coffeebreak needs JavaScript to play songs.</p>
     <p>Coffeebreak is songwriter Karen O'Brien. She writes country, candy-country and original songs and shares short clips of them here for free.</p>
+    <p><b>Disclaimer.</b> Provided as is for personal and entertainment use. It is not professional, medical, legal or financial advice.</p>
     <p>Karen O'Brien keeps all rights to her products, designs, apps, name and logo. Buyers and fans may resell the physical items they bought, but may not copy them or make their own versions.</p>
-    <p>Coffeebreak Tok is not affiliated with, endorsed by, or sponsored by TikTok or Meta. TikTok, Meta, Quest, Spotify, YouTube, Tesla and Starlink are trademarks of their owners.</p>
+    <p>This app is not affiliated with, endorsed by, or sponsored by TikTok or Meta. TikTok, Meta, Quest, Spotify, YouTube, Tesla and Starlink are trademarks of their owners.</p>
+    <p><b>AI disclosure.</b> AI tools helped build this app. The songs are by Karen O'Brien.</p>
     <p><a href="https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st">Support Coffeebreak on GoFundMe</a></p>
     <p><a href="https://www.tesla.com">Tesla</a> <a href="https://www.starlink.com">Starlink</a></p>
     <p>Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com</p>
   </footer>
 </noscript>
+<script src="../../shared/clean-vocal.js"></script>
+<script src="../vocal-social/walls.js"></script>
+<script src="../../wifiphone-jumbo/peerjs.min.js"></script>
 <script src="catalog.js"></script>
+<script src="live.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
