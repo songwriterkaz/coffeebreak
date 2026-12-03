@@ -1,8 +1,9 @@
-var CACHE = 'cb-tok-shell-v2';
+var CACHE = 'cb-tok-shell-v3';
 var SHELL = [
   './index.html',
   './app.css',
   './app.js',
+  './live.js',
   './catalog.js',
   './manifest.json',
   './cb-logo.png',
