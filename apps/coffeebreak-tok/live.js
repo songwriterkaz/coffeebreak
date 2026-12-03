@@ -102,6 +102,7 @@
         calls: [],
         postId: '',
         postDevice: true,
+        pendingComments: [],
         beatTimer: null,
         watching: '',
         commentPostId: '',
@@ -239,10 +240,20 @@
       }).join('');
     }
 
+    function visibleComments() {
+      var list = (session.comments || []).slice();
+      (session.pendingComments || []).forEach(function (text) {
+        if (!list.some(function (c) { return c && c.text === text; })) {
+          list.push({ text: text, author: { name: session.name || 'You' } });
+        }
+      });
+      return list;
+    }
+
     function renderComments() {
       var box = document.getElementById('live-comments');
       if (!box) return;
-      var list = session.comments || [];
+      var list = visibleComments();
       if (!list.length) {
         box.innerHTML = '<p class="note">No comments yet.</p>';
         return;
@@ -388,6 +399,7 @@
       }).then(function () {
         if (my !== liveGen || !session.streaming) return;
         if (session.postId) session.commentPostId = session.postId;
+        flushPending();
         startBeat();
         renderStatus();
         renderList();
@@ -593,6 +605,20 @@
       }, function () {});
     }
 
+    function flushPending() {
+      if (!session.commentPostId || !walls || !session.pendingComments.length) return;
+      var queued = session.pendingComments.slice();
+      session.pendingComments = [];
+      queued.forEach(function (text) {
+        walls.comment(session.commentPostId, text, session.name || 'Guest').then(function () {
+          loadComments(session.commentPostId);
+        }, function () {
+          session.pendingComments.push(text);
+          renderComments();
+        });
+      });
+    }
+
     function sendComment() {
       var input = document.getElementById('live-comment');
       if (!input) return;
@@ -600,14 +626,19 @@
       if (!text) return;
       if (hasLink(text)) { toast('A comment cannot contain a link.'); return; }
       if (badText(text)) { toast('That comment is not allowed here. Keep it kind, and no nudity.'); return; }
-      if (!session.commentPostId || !walls) {
-        toast('Comments open when the live listing is saved.');
+      var name = session.name || readName();
+      input.value = '';
+      if (session.commentPostId && walls) {
+        walls.comment(session.commentPostId, text, name).then(function () {
+          loadComments(session.commentPostId);
+        }, function () {
+          session.pendingComments.push(text);
+          renderComments();
+        });
         return;
       }
-      walls.comment(session.commentPostId, text, session.name || readName()).then(function () {
-        input.value = '';
-        loadComments(session.commentPostId);
-      }, function () { toast('The comment could not be saved.'); });
+      session.pendingComments.push(text);
+      renderComments();
     }
 
     function sendServerReport(id, reason, device) {

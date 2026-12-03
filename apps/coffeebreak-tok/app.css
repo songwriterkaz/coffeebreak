@@ -204,6 +204,7 @@ a { color: #ffe0f0; }
   color: var(--ink);
   -webkit-overflow-scrolling: touch;
 }
+.card a, .legal-block a { color: #a01858; font-weight: 800; }
 .card, .panel {
   background: rgba(255, 255, 255, .92);
   color: var(--ink);
