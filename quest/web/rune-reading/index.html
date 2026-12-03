@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html><head><script id="cbq-guard">/* Meta Quest edition: hide off-store payment prompts, tidy text */
+(function(){var BAD=/PayID|darkokaz|Teachers Mutual|PayPal|headspace|\$2 back|2 BACK|Membership|Buy for \$|Buy Karen a coffee|tip if you like|free demo|end of the (free )?demo|Get the song|Apple Music/i;
+var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1};
+function hide(n){var e=n.nodeType===3?n.parentElement:n;if(!e||e.id==='cbq-info'||(e.closest&&e.closest('#cbq-info')))return;var BL=/^(P|LI|DIV|SECTION|ASIDE|LABEL|FORM|DETAILS|FOOTER|TR)$/,a=e,best=e;
+while(a&&a!==document.body&&!BL.test(a.tagName))a=a.parentElement;if(a&&a!==document.body&&(a.textContent||'').length<400)best=a;
+if(best&&best!==document.body){best.style.setProperty('display','none','important');best.setAttribute('data-cbq-hidden','1')}}
+function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,list=[];while(t=w.nextNode())list.push(t);
+list.forEach(function(t){var p=t.parentElement;if(!p||SKIP[p.tagName])return;var v=t.nodeValue;if(BAD.test(v)){hide(t);return}
+if(v.indexOf('!')>=0)t.nodeValue=v.replace(/!+/g,'.');});
+(root.querySelectorAll?root.querySelectorAll('a[href]'):[]).forEach(function(a){var h=a.getAttribute('href')||'';
+if(/coffeebreaks\.itch\.io/i.test(h))a.setAttribute('href','https://coffeebreakmusican.itch.io');if(/paypal|payid/i.test(h))hide(a)});
+(root.querySelectorAll?root.querySelectorAll('[placeholder],[title],[alt],[aria-label]'):[]).forEach(function(e){['placeholder','title','alt','aria-label'].forEach(function(k){var v=e.getAttribute(k);if(v&&v.indexOf('!')>=0)e.setAttribute(k,v.replace(/!+/g,'.'))})})}
+function run(){fix(document.body);if(document.title.indexOf('!')>=0)document.title=document.title.replace(/!+/g,'');
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)fix(n);else if(n.nodeType===3&&n.parentElement)fix(n.parentElement)});if(m.type==='characterData'&&m.target.parentElement){var v=m.target.nodeValue;if(BAD.test(v))hide(m.target);else if(v.indexOf('!')>=0)m.target.nodeValue=v.replace(/!+/g,'.')}})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+window.DEMO=false;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});})();</script><script>/*storage-shim*/(function(){var ok=false;try{var s=window.localStorage;s.setItem('__t','1');s.removeItem('__t');ok=true}catch(e){}if(ok)return;var d={};var m={getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}};var p=new Proxy(m,{get:function(t,k){if(k in t)return t[k];return Object.prototype.hasOwnProperty.call(d,k)?d[k]:undefined},set:function(t,k,v){d[k]=String(v);return true},deleteProperty:function(t,k){delete d[k];return true}});try{Object.defineProperty(window,'localStorage',{value:p,configurable:true,writable:true})}catch(e){}window.CB_NO_STORAGE=true})();</script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Coffeebreak Rune Reading</title>
+<style>
+html,body{margin:0;height:100%;background:#12060c;color:#ffe9c7;font-family:Georgia,serif;overflow:hidden}
+#wrap{display:flex;flex-direction:column;height:100%}
+#bar{display:flex;gap:8px;align-items:center;padding:6px;flex-wrap:wrap;justify-content:center}
+button{background:#3a1424;color:#ffe9c7;border:2px solid #e8a0b0;border-radius:10px;padding:6px 12px;font:15px Georgia;cursor:pointer}
+button.sel{background:#e8a0b0;color:#1a0a10}button:disabled{opacity:.4;cursor:default}
+#np{font-size:12px;color:#e8a0b0}
+#stage{flex:1;min-height:0;overflow:auto;padding:10px 16px;background:radial-gradient(circle at 50% 0,#3a1424,#12060c 70%)}
+.scr{max-width:980px;margin:0 auto}
+h1,h2,h3{color:#e8a0b0;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;align-items:center}
+.card{background:#24101a;border:2px solid #5a2a3a;border-radius:12px;padding:8px 12px;cursor:pointer;max-width:300px}
+.card:hover{border-color:#e8a0b0}.card.lock{opacity:.45;cursor:default}.card.sel{border-color:#ffcf6a;background:#3a1a24}
+input,select{background:#1a0a10;color:#ffe9c7;border:2px solid #5a2a3a;border-radius:8px;padding:6px;font:15px Georgia}
+#script{background:#fff8ee;color:#2a1018;border-radius:10px;padding:10px 14px;min-height:80px;max-height:34vh;overflow:auto;font-family:'Courier New',monospace;font-size:14px}
+#script .ln{margin:4px 0}#script .who{font-weight:bold;text-transform:uppercase}#script .dir{font-style:italic;color:#7a4a5a}
+.kar{font-size:26px;text-align:center;min-height:90px;padding:14px;border-radius:14px;background:#24101a;margin:10px 0}
+.kar .done{color:#ffcf6a}.kar .todo{color:#8a6a72}
+.prog{height:8px;background:#3a1a24;border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:#e8a0b0;width:0}
+.big{font-size:20px;padding:10px 22px}
+#hero{height:150px;filter:drop-shadow(0 0 12px #e8a0b0)}
+.scr{max-width:900px;margin:0 auto;padding:8px;text-align:center}.box{background:rgba(20,16,24,.85);border:1px solid #6a5a4a;border-radius:12px;padding:10px;margin:8px auto;max-width:760px;text-align:left}#cv{max-width:100%;border-radius:14px;box-shadow:0 6px 24px #000c;touch-action:none}.rn{display:inline-block;width:88px;margin:4px;padding:6px;border-radius:10px;background:#2a2420;border:1px solid #6a5a4a;cursor:pointer;vertical-align:top}.rn b{font-size:30px;color:#ffcf8a}input#q{width:min(460px,80vw);background:#1a1418;color:#ffe9c7;border:2px solid #8a6a3a;border-radius:10px;padding:7px;font:16px Georgia}
+.ent{font-size:11px;opacity:.55;text-align:center;margin:10px 0}
+</style>
+<link href="manifest.webmanifest" rel="manifest"/></head><body><div id="wrap">
+<div id="bar"><b style="color:#e8a0b0">🪨 Coffeebreak Rune Reading</b><button id="mute">🔊 Music</button><button id="skip">⏭ Skip</button><span id="np">Now playing: —</span></div>
+<div id="stage"></div>
+</div><audio id="music" preload="auto"></audio>
+<script src="assets/music/playlist.js"></script><script src="game.js"></script><!--sunoUI--><div style="position:fixed;left:8px;bottom:8px;z-index:98;font:bold 13px sans-serif">
+<div id="applePanel" style="display:none;margin-bottom:6px;width:340px;max-width:85vw;background:#1a0a10;border:2px solid #fa586a;border-radius:10px;overflow:hidden;padding:4px;text-align:center"><iframe allow="autoplay *; encrypted-media *;" data-src="https://embed.music.apple.com/au/album/billionaire/1542958072?i=1542958079" frameborder="0" height="150" id="appleFrame" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" style="width:100%;max-width:660px;overflow:hidden;background:transparent;"></iframe><a href="https://music.apple.com/au/album/billionaire/1542958072?i=1542958079" id="appleBuy" rel="noopener" style="display:inline-block;margin:4px;padding:6px 12px;background:#fa586a;color:#fff;border-radius:10px;text-decoration:none" tabindex="-1" target="_blank">💸 Get the song</a></div>
+<button id="appleToggle" style="padding:6px 10px;border:0;border-radius:10px;font:inherit;cursor:pointer;color:#1a0a10;background:#fa586a;color:#fff" tabindex="-1">Apple Music</button> <a href="https://suno.com/@coffeebreakkobs" id="sunoBtn" rel="noopener" style="padding:6px 10px;background:#e8a0b0;color:#1a0a10;border-radius:10px;text-decoration:none" tabindex="-1" target="_blank">🎵 Listen on Suno</a></div>
+<script>(function(){function tg(b,p,f){b=document.getElementById(b);p=document.getElementById(p);f=document.getElementById(f);b.addEventListener('mousedown',function(e){e.preventDefault()});b.addEventListener('click',function(e){e.stopPropagation();var o=p.style.display=='none';if(o&&!f.src)f.src=f.dataset.src;p.style.display=o?'block':'none';b.blur()});b.addEventListener('keydown',function(e){e.preventDefault()})}tg('appleToggle','applePanel','appleFrame');['sunoBtn','appleBuy'].forEach(function(i){var a=document.getElementById(i);a.addEventListener('mousedown',function(e){e.preventDefault()});a.addEventListener('click',function(){a.blur()})})})();</script><!--/sunoUI-->
+<!--cbx--><script>window.CB_GAME={key:"rune",slug:"coffeebreak-rune-reading",name:"Coffeebreak Rune Reading",levelLabel:"Readings",resumeStates:['over'],read:function(){return {state:G.state,score:G.score,level:G.level}}};</script><script src="assets/cb-extras.js"></script><!--/cbx-->
+<!--cbtheme--><style>
+#sunoToggle,#appleToggle,#sunoBtn,#appleBuy,.cbx{font-family:Georgia,serif!important;font-weight:bold!important;border:1.5px solid #e8a0b0!important;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#sunoToggle,#sunoBtn,#cbCorner button,#cbBar button,#cbStatsPanel button,#cbMusicLinks .cbMin{background:#f6c6d2!important;color:#12060c!important}
+#appleToggle,#appleBuy,.cbx[href*="itch.io"]{background:#e8a0b0!important;color:#3a1424!important}
+.cbx[href*="youtube"]{background:#d42a4a!important;color:#fff!important;border-color:#fff!important}
+#sunoPanel,#applePanel,#cbStatsPanel,#cbBar{background:#12060c!important;border-color:#e8a0b0!important;color:#ffe9ef!important;font-family:Georgia,serif!important}
+#cbStatsPanel b{color:#e8a0b0!important}
+</style><!--/cbtheme-->
+<!--duetTune--><script>(function(){function go(){var st=document.getElementById('stage');if(!st||document.getElementById('cbTune'))return;
+var btns=['mute','skip'].map(function(i){return document.getElementById(i)}).filter(Boolean);
+document.documentElement.style.setProperty('--cbtc',getComputedStyle(btns[0]).color);
+var box=document.createElement('div');box.id='cbTune';var row=document.createElement('div');row.className='cbTr';box.appendChild(row);
+btns.forEach(function(b){b.removeAttribute('style');b.tabIndex=-1;b.addEventListener('mousedown',function(e){e.preventDefault()});b.addEventListener('click',function(){b.blur()});row.appendChild(b)});
+var np=document.getElementById('np');if(np){np.removeAttribute('style');np.classList.add('cbNpL');box.appendChild(np)}document.body.appendChild(box);
+addEventListener('touchstart',function(e){box.classList.toggle('cbTap',!!(e.target.closest&&e.target.closest('#cbTune')))},{passive:true});
+function place(){var r=st.getBoundingClientRect();box.style.top=Math.round(r.top+6)+'px';box.style.left='auto';box.style.right=Math.round(innerWidth-r.right+6)+'px'}
+place();setInterval(place,500);addEventListener('resize',function(){setTimeout(place,50)})}
+setTimeout(go,120)})();</script><!--/duetTune--><img alt="Coffeebreak" src="cb-logo.jpg" style="position:fixed;top:8px;right:8px;width:56px;height:56px;border-radius:50%;z-index:99999;pointer-events:none;box-shadow:0 2px 6px #0006"/><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
+<p><a href="https://songwriterkaz.github.io/coffeebreak/" style="color:#d6336c">← Back to the Coffeebreak hub</a></p>
+<p data-cbq-removed="pay" style="display:none"><b></b><b></b></p>
+<p><small><b>Disclaimer:</b> Provided as is for personal and entertainment use; not professional, medical, legal or financial advice. Coffeebreak and app names are trademarks of Karen O'Brien. Other brands belong to their owners.</small></p>
+<p><small>Supporting the future with <a href="https://www.tesla.com">Tesla</a> and <a href="https://www.starlink.com">Starlink</a></small></p></div><div aria-label="About this app" id="cbq-info-btn" onclick="var p=document.getElementById('cbq-info');p.hidden=!p.hidden" role="button" style="position:fixed;right:10px;bottom:10px;z-index:2147483646;width:34px;height:34px;border-radius:50%;background:#f4c6d4;color:#4a2a1a;font:700 18px/34px Georgia,serif;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)" tabindex="0">i</div>
+<div hidden="" id="cbq-info" style="position:fixed;right:10px;bottom:52px;z-index:2147483647;max-width:440px;max-height:80vh;overflow:auto;background:#fff8f2;color:#3a2418;border-radius:14px;padding:14px 16px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)">
+<img alt="Coffeebreak logo" src="cb-logo.jpg" style="width:72px;height:72px;float:left;margin:0 10px 6px 0;border-radius:50%"/>
+<b>Coffeebreak Rune Reading</b><br/>Coffeebreak app by Karen O'Brien. US$10 on the Meta Horizon Store.<br style="clear:both"/>
+<p style="margin:8px 0">Karen O'Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical items they bought, but may not copy them or make their own versions. Coffeebreak claims no copyright or ownership of any third-party brands named; they belong to their owners and are named only for description.</p>
+<p style="margin:8px 0"><a href="https://songwriterkaz.github.io/coffeebreak/" rel="noopener" target="_blank">More Coffeebreak apps</a> · <a href="https://coffeebreakmusican.itch.io" rel="noopener" target="_blank">Coffeebreak on itch</a> · <a href="privacy.html">Privacy</a></p>
+<p style="margin:8px 0"><a href="https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st" rel="noopener" target="_blank">Donate to Karen on GoFundMe</a></p>
+<p id="cbfooter" style="margin:8px 0">Supporting the future with <a href="https://www.tesla.com" rel="noopener" target="_blank">Tesla</a> and <a href="https://www.starlink.com" rel="noopener" target="_blank">Starlink</a></p></div></body></html>

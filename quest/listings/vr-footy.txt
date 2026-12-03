@@ -1,0 +1,33 @@
+Title: Coffeebreak VR Footy
+Price: US$10
+Category: VR experience (immersive WebXR)
+Package: io.coffeebreak.vrfooty
+Short description: AFL goal kicking, rugby league, a soccer penalty shootout and 5-a-side, with comfort settings.
+
+Long description:
+Coffeebreak VR Footy
+
+AFL goal kicking, rugby league, a soccer penalty shootout and 5-a-side, with comfort settings.
+
+Play on screen in a window, or step inside in VR with your Meta Quest controllers.
+
+Price: US$10 on the Meta Horizon Store.
+
+Karen O'Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical items they bought, but may not copy them or make their own versions. Coffeebreak claims no copyright or ownership of any third-party brands named; they belong to their owners and are named only for description.
+
+Supporting the future with Tesla and Starlink
+Tesla: https://www.tesla.com
+Starlink: https://www.starlink.com
+
+Donate to Karen on GoFundMe: https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st
+
+More Coffeebreak apps: https://songwriterkaz.github.io/coffeebreak/
+Coffeebreak on itch: https://coffeebreakmusican.itch.io
+
+Website: https://coffeebreak-quest.netlify.app/vr-footy/
+Privacy policy: https://coffeebreak-quest.netlify.app/vr-footy/privacy.html
+Support: songwriterkaz@gmail.com
+
+Store art (in this folder): store_icon.png (512x512), store-art/cover-landscape-2560x1440.png, store-art/cover-mini-landscape-1360x760.png, store-art/cover-square-1440x1440.png, store-art/cover-portrait-1008x1440.png, screenshots/shot-2560x1440.png
+
+Rights: All original music, art and content (c) Karen Elizabeth O'Brien (Coffeebreak). All rights reserved. Coffeebreak claims no ownership of any third-party brands, trademarks or names mentioned; they belong to their respective owners.
