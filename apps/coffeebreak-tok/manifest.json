@@ -1,7 +1,7 @@
 {
-  "name": "Coffeebreak Tok",
-  "short_name": "Coffeebreak Tok",
-  "description": "Short music clips from Coffeebreak. Free to use on your phone, desktop or Meta Quest browser.",
+  "name": "Coffeebreak",
+  "short_name": "Coffeebreak",
+  "description": "Short music clips and live camera from Coffeebreak. Free to use on your phone, desktop or Meta Quest browser.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
