@@ -11,10 +11,11 @@
 <body>
 <header class="hero">
   <a class="hub" href="../../">&larr; Coffeebreak hub</a>
+  <img class="cup" src="../cb-logo.png" alt="Coffeebreak cup" width="84" height="84">
   <h1>☕ Coffeebreak Studio</h1>
   <p class="tag">Type a style and your lyrics. Get back a full song <b>with vocals</b>.</p>
-  <p class="small">Songs take about 30 seconds to 2 minutes. Without a token, the free engine may allow only about one song a day per internet connection.</p>
-  <p class="free">Free for now &mdash; tip Karen a coffee via PayID (Teachers Mutual Bank): <b>darkokaz@gmx.com</b></p>
+  <p class="small">The remote engine has its own daily limit, often about one song a day per internet connection without a token. A batch can keep going on the in-browser engine after that. 12,000 is the in-browser target, not a promise of 12,000 remote-quality songs.</p>
+  <p class="free">Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com</p>
 </header>
 
 <main>
@@ -52,7 +53,7 @@ Coffeebreak with a happy beat</textarea>
     </div>
   </div>
 
-  <button id="go" class="big">🎤 Make my song</button>
+  <button id="go" class="big" type="button">🎤 Make my song</button>
   <p>You own 100% of the commercial rights to the songs you create here. Use, sell, stream and license them freely.</p>
   <p id="status" class="status" role="status" aria-live="polite">Ready when you are.</p>
 
@@ -61,10 +62,54 @@ Coffeebreak with a happy beat</textarea>
     <p>The free music engine gives each internet connection a small daily allowance &mdash; often only <b>about one song a day</b> without a token. If it says the free allowance is used up,
     you can make a free Hugging Face account, create a <b>read</b> token at
     <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">huggingface.co/settings/tokens</a>, and paste it here for a bigger allowance.
-    It is saved only in this browser and sent only to Hugging Face.</p>
+    It is saved only in this browser and sent only to Hugging Face. Public servers will not make 12,000 remote-quality songs in a day.</p>
     <input id="token" type="password" placeholder="hf_..." autocomplete="off">
-    <button id="saveToken" class="small">Save token</button> <button id="clearToken" class="small ghost">Remove</button>
+    <button id="saveToken" class="small" type="button">Save token</button> <button id="clearToken" class="small ghost" type="button">Remove</button>
   </details>
+</section>
+
+<section class="card" id="batch">
+  <h2>Batch maker</h2>
+  <p id="remoteLimit" class="honest"></p>
+  <ul id="engineRates"></ul>
+  <p id="todayCount" class="today" role="status" aria-live="polite">Songs made today: 0 / 12,000</p>
+  <p id="remotePause" class="status err" hidden></p>
+  <button id="tryRemote" class="small ghost" type="button" hidden>Try the remote engine again</button>
+
+  <label for="batchCount">How many songs <small>(up to 12,000)</small></label>
+  <input id="batchCount" type="number" min="1" max="12000" value="10" inputmode="numeric">
+
+  <label for="styleMix">Style mix <small>(one style per line, the batch cycles through them)</small></label>
+  <textarea id="styleMix" rows="4">upbeat pop, female vocal, acoustic guitar, warm, 110 BPM
+country, male vocal, acoustic guitar, hopeful, 96 BPM
+lofi, soft vocal, piano, calm, 80 BPM</textarea>
+
+  <label for="lyricSource">Lyric source</label>
+  <select id="lyricSource">
+    <option value="box">Lyrics box (same words for every song)</option>
+    <option value="lines">One block per song from the lyrics box</option>
+    <option value="builtin" selected>Built-in Coffeebreak lines</option>
+  </select>
+
+  <div class="row">
+    <div>
+      <label for="parallel">Songs at once</label>
+      <select id="parallel">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+        <option value="4">4</option>
+      </select>
+    </div>
+    <div>
+      <label class="inline" for="autoExport"><input type="checkbox" id="autoExport" checked> While a batch runs, export each older chunk as a ZIP, then remove it</label>
+    </div>
+  </div>
+
+  <button id="batchGo" class="big" type="button">Make this batch</button>
+  <button id="batchStop" class="small ghost" type="button">Pause</button>
+  <p id="batchStatus" class="status" role="status" aria-live="polite">No batch yet.</p>
+  <progress id="batchBar" max="100" value="0"></progress>
 </section>
 
 <section class="card" id="result" hidden>
@@ -89,23 +134,61 @@ Coffeebreak with a happy beat</textarea>
 
 <section class="card" id="saved">
   <h2>My saved songs</h2>
-  <p class="muted small">Saved in this browser only. Download anything you want to keep forever.</p>
-  <ul id="songList"></ul>
+  <p id="storageLine" class="muted small">Checking storage…</p>
+  <p class="muted small">Audio is saved as compressed files in this browser, not as text. Download anything you want to keep forever.</p>
+  <div class="row">
+    <div>
+      <label for="keepN">Keep newest songs on this device</label>
+      <input id="keepN" type="number" min="1" max="12000" value="500" inputmode="numeric">
+    </div>
+    <div class="tidy-actions">
+      <button id="exportOlder" class="small" type="button">Export older songs (ZIP), then remove them</button>
+      <button id="removeOlder" class="small ghost" type="button">Remove older songs</button>
+    </div>
+  </div>
+  <p id="tidyNote" class="muted small"></p>
+  <div id="songView" class="song-view">
+    <div id="songInner">
+      <ul id="songList"></ul>
+    </div>
+  </div>
+  <p class="pager">
+    <button id="pagePrev" class="small ghost" type="button">Previous page</button>
+    <span id="pageLabel">Page 1 of 1</span>
+    <button id="pageNext" class="small ghost" type="button">Next page</button>
+  </p>
+</section>
+
+<section class="card" id="cleanup">
+  <h2>Clean up</h2>
+  <p>Clears cached model files and weights, temporary audio, failed or empty songs, and duplicate copies. The remote ACE-Step model stays on Hugging Face. This does not delete it.</p>
+  <button id="cleanBtn" class="small" type="button">Clean up</button>
+  <p id="cleanMsg" class="status" hidden role="status" aria-live="polite"></p>
 </section>
 
 <section class="card support">
   <h2>Support Coffeebreak</h2>
+  <p>Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com</p>
   <p>Coffee tip via PayID (Teachers Mutual Bank): <b>darkokaz@gmx.com</b></p>
   <p><a class="btn" href="https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st" target="_blank" rel="noopener">💗 Donate on GoFundMe</a></p>
 </section>
 </main>
 
 <footer>
-  <p class="credit">Powered by open-source <a href="https://github.com/ace-step/ACE-Step-1.5" target="_blank" rel="noopener">ACE-Step</a> by ACE Studio &amp; StepFun, running on free public Hugging Face Spaces (<a href="https://huggingface.co/spaces/victor/ace-step-jam" target="_blank" rel="noopener">ACE-Step Jam</a> and the <a href="https://huggingface.co/spaces/ACE-Step/Ace-Step-v1.5" target="_blank" rel="noopener">official ACE-Step 1.5 demo</a>). Coffeebreak did not make the ACE-Step model and is not affiliated with ACE Studio, StepFun or Hugging Face.</p>
+  <p class="credit">Powered by open-source <a href="https://github.com/ace-step/ACE-Step-1.5" target="_blank" rel="noopener">ACE-Step</a> by ACE Studio &amp; StepFun, running on free public Hugging Face Spaces (<a href="https://huggingface.co/spaces/victor/ace-step-jam" target="_blank" rel="noopener">ACE-Step Jam</a> and the <a href="https://huggingface.co/spaces/ACE-Step/Ace-Step-v1.5" target="_blank" rel="noopener">official ACE-Step 1.5 demo</a>). Coffeebreak did not make the ACE-Step model and is not affiliated with ACE Studio, StepFun or Hugging Face. The in-browser engine is a simple on-device arrangement for when those servers hit their daily limit.</p>
   <p class="disclaimer"><b>Disclaimer:</b> Songs are made by an AI model on free shared servers, so they can be slow, busy or unavailable, and results vary.
   Only use lyrics you wrote or have the right to use, and don't imitate real artists. You are responsible for how you use and share your songs; check the ACE-Step licence before commercial use.
   Coffeebreak gives no guarantee about availability or results. Nothing here is financial, legal or professional advice. You own 100% of the commercial rights to the songs you create here. Use, sell, stream and license them freely.</p>
-  <p><a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla</a> · <a href="https://www.starlink.com" target="_blank" rel="noopener">Starlink</a> · <a href="../../">Coffeebreak hub</a> · <a href="../studio-espresso/">Studio Espresso</a></p>
+  <section id="stream">
+    <h2>Stream my music</h2>
+    <p>
+      <a href="https://open.spotify.com/artist/05R0I9sslP9GnbSg6KzEr7" target="_blank" rel="noopener">Spotify</a>
+      · <a href="https://music.apple.com/au/artist/karen-obrien/535470355" target="_blank" rel="noopener">Apple Music</a>
+      · <a href="https://music.youtube.com/channel/UC-JT9WEOQZ2p7Qr6AfypT5w" target="_blank" rel="noopener">YouTube Music</a>
+    </p>
+    <p><a href="https://www.youtube.com/@coffeebreakTVSERIES?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to @coffeebreakTVSERIES</a></p>
+  </section>
+  <p><a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla</a> · <a href="https://www.starlink.com" target="_blank" rel="noopener">Starlink</a> · <a href="https://www.youtube.com/@coffeebreakTVSERIES" target="_blank" rel="noopener">YouTube</a> · <a href="../../">Coffeebreak hub</a> · <a href="../studio-espresso/">Studio Espresso</a></p>
 </footer>
 <script type="module" src="studio.js"></script>
 <script src="../../shared/clean-vocal.js" data-install></script><script src="../../shared/voice-memo.js" data-cb-voice-memo></script></body>

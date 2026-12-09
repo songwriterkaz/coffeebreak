@@ -10,7 +10,7 @@ export const BACKENDS = [
 ];
 
 export function isQuotaError(msg) {
-  return /zerogpu|quota|runs limit|exceeded/i.test(String(msg || ""));
+  return /zerogpu|quota|runs limit|exceeded|rate limit|too many requests|\b429\b/i.test(String(msg || ""));
 }
 
 function findAudio(x, depth) {
