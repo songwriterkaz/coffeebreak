@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluffy Faux-Fur Animal Ear Headband</title>
+<style>
+  body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;color:#1a1a1a;background:linear-gradient(160deg,#101820,#2b4a6f 55%,#c8902e) fixed}
+  a{color:#2b4a6f}
+  header,main,footer{max-width:720px;margin:0 auto}
+  header{text-align:center;color:#fff;padding:18px 16px 8px}
+  header a{color:#ffc94d}
+  header img{background:#fff;border-radius:12px;padding:4px}
+  h1{margin:.3em 0 .2em;font-size:clamp(1.6rem,4vw,2.2rem)}
+  main{background:#fff;border-radius:18px;padding:16px;margin:8px auto 24px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  main img{width:100%;max-width:420px;display:block;margin:0 auto 12px;border-radius:16px;background:#f6efe4}
+  .price{font-size:1.6rem;font-weight:800;color:#2b4a6f;margin:.2em 0}
+  button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;background:#ffc94d;color:#111;min-height:44px}
+  #added{font-weight:700}
+  footer{color:#fff;padding:8px 16px 28px;font-size:14px}
+  footer img{background:#fff;border-radius:8px;padding:3px}
+  footer a{color:#ffc94d}
+</style>
+</head>
+<body>
+<header>
+  <a href="../"><img src="../../../apps/cb-logo.png" alt="Coffeebreak logo" width="72" height="54"></a>
+  <p><a href="../">Coffeebreak Cosplay</a></p>
+  <h1>Fluffy Faux-Fur Animal Ear Headband</h1>
+</header>
+<main>
+  <img src="ear-headband.jpg" alt="Soft tan-brown fluffy faux-fur animal ears on a thin black headband">
+  <p class="price">US$10</p>
+  <h2>The ears, without the rest of the costume</h2>
+  <p>Soft tan-brown faux-fur ears on a thin black band. Cat, bear, or a creature you have not named yet. Light enough that you forget them, until someone at the servo asks if they are real.</p>
+  <p>Bend them a little if you want them cheeky, or leave them standing like you mean business. One size for most heads. Handy for a con, a party, or a Tuesday that needs a bit of nonsense.</p>
+  <p>US$10, posted within Australia once your PayID lands. Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com.</p>
+  <button type="button" id="add-ear">Add to cart</button>
+  <p id="added" hidden>In your cart. Open the cart to pay by PayID.</p>
+</main>
+<footer id="cb-game-legal">
+  <img src="../../../apps/cb-logo.png" alt="Coffeebreak logo" width="48" height="36">
+  <p>Subject to Australian Consumer Law.</p>
+  <p>Karen claims no ownership of third-party brands.</p>
+  <p>Karen (Coffeebreak) keeps all rights to her products, designs, apps, games, the Coffeebreak name and logo. Buyers may resell physical items they bought from Coffeebreak, but may not copy, reproduce or make their own versions of Coffeebreak products, designs or apps. Third-party trademarks and brand names belong to their respective owners. Coffeebreak is not affiliated with or endorsed by them.</p>
+  <p><a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla</a> <a href="https://www.starlink.com" target="_blank" rel="noopener">Starlink</a></p>
+</footer>
+<section id="cb-game-cart" data-store="apps/cosplay/fluffy-ear-headband" aria-label="Cart">
+<script type="application/json" id="cb-game-cart-data">{"storeId":"apps/cosplay/fluffy-ear-headband","currency":"USD","items":[{"id":"goods-fluffy-ear-headband","name":"Fluffy Faux-Fur Animal Ear Headband","amount":"10.00","currency":"USD","kind":"physical"}]}</script>
+</section>
+<script src="../../../payid-cart/cart.js"></script>
+<script src="../../../apps/cb-static-checkout.js"></script>
+<script src="../../../payid-cart/game-cart.js"></script>
+<script src="../../../payid-cart/game-mount.js"></script>
+<script>
+document.getElementById('add-ear').addEventListener('click', function () {
+  var n = 0;
+  (function go() {
+    if (window.CBGameCart && typeof window.CBGameCart.add === 'function') {
+      window.CBGameCart.add('goods-fluffy-ear-headband');
+      document.getElementById('added').hidden = false;
+      return;
+    }
+    if (n < 50) { n += 1; setTimeout(go, 60); }
+  })();
+});
+</script>
+</body>
+</html>
