@@ -104,4 +104,4 @@ if(M.click){var c=Math.floor((M.x-ox)/z),r=Math.floor((M.y-oy)/z);if(c>=0&&c<8&&
 draw(){var g=this,z=g.Z,ox=176,oy=16;rect('#1d0f2a',0,0,W,H);rect('#2c1a40',ox-6,oy-6,z*8+12,z*8+12);g.b.forEach((v,i)=>{var x=ox+(i%8)*z+z/2,y=oy+Math.floor(i/8)*z+z/2;if(i==g.sel)rect('#fff4',x-z/2,y-z/2,z,z);circ(g.C[v]||'#000',x,y,21);circ('#fff8',x-7,y-7,6);if(CB.skin)circ('#ffd84d',x,y,4)});
 X.strokeStyle='#ffd84d';X.lineWidth=3;X.strokeRect(ox+g.cur[1]*z,oy+g.cur[0]*z,z,z);txt('Level '+g.lv,20,60,22,'#ffd84d');txt('Moves '+g.mv,20,100,20);txt('Target '+fmt(g.tg),20,140,20)},
 hud(){return 'Level '+this.lv+'   Moves '+this.mv+'   Score '+fmt(SC)+' of '+fmt(this.tg)}}
-</script><script src="cbreport.js"></script><script src="cb-plus.js" data-app="Gem Brew" data-url="https://coffeebreaks.itch.io/coffeebreak-gem-brew" data-kind="game" data-howto=""></script></body></html>
+</script><script src="cbreport.js"></script><script src="cb-plus.js" data-app="Gem Brew" data-url="https://songwriterkaz.github.io/coffeebreak/apps/gem-brew/" data-kind="game" data-howto=""></script></body></html>

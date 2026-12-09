@@ -275,7 +275,7 @@ function aboutView(){
   return '<div class="card"><h1>About Coffeebreak Life</h1><p>Coffeebreak Life is an original pink life game starring the Coffeebreak characters: Coffeebreak Girl, Coffeebreak TV Star, Bean, Queen and Espresso. Every character and outfit is Coffeebreak artwork.</p>'+
   '<h2>How to play</h2><ul><li>Keep your five need bars up: hunger, fun, energy, social and hygiene. They drop as time passes.</li><li>Tap furniture at home to eat, sleep, shower, relax and practise.</li><li>Work shifts earn coins. Each job has its own hours, so plan your day around the clock.</li><li>Spend coins in the Shop, then place furniture with Decorate.</li><li>Chat with friends to raise friendship from Stranger to Best Friend.</li><li>Use the speed buttons at the top to pause or speed up time. The game saves itself in this browser.</li></ul>'+
   '<h2>Your save</h2><p class="muted">Saved only in this browser on this device. Started '+new Date(S.created).toLocaleDateString()+'.</p><button class="btn alt" id="newLife">Start a new life</button>'+
-  '<h2>Made by Coffeebreak</h2><p>Coffeebreak is Karen Elizabeth O\'Brien, a songwriter and creator from Newcastle NSW, making apps, games, stores and music. Find more at <a href="https://coffeebreaks.itch.io" target="_blank" rel="noopener">coffeebreaks.itch.io</a>.</p></div>';
+  '<h2>Made by Coffeebreak</h2><p>Coffeebreak is Karen Elizabeth O\'Brien, a songwriter and creator from Newcastle NSW, making apps, games, stores and music. Find more at <a href="https://songwriterkaz.github.io/coffeebreak/" target="_blank" rel="noopener">songwriterkaz.github.io/coffeebreak</a>.</p></div>';
 }
 
 /* ---------- actions ---------- */

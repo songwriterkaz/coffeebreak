@@ -4,7 +4,7 @@ Description:
 Coffeebreak Music Software is a set of six music tools that run in your browser with the Web Audio API: an 8 pad drum pad with keyboard keys, a 16 step beat maker with tempo and random beats, a metronome with tap tempo, a chord finder with 10 chord types and chords in a key, a 16 key piano keyboard, and a simple recorder using MediaRecorder for your microphone or the app sound. Takes stay on your device until you download them.
 No samples, no installs, no paid services, nothing uploaded.
 Coffeebreak, songwriter and creator from Newcastle NSW.
-Itch: https://coffeebreaks.itch.io
+Itch: https://songwriterkaz.github.io/coffeebreak/
 Kind: HTML, playable in browser. Viewport 1000x800, mobile friendly. Price: free, pay what you want (music software, not the $5 app price).
 Tags: music, beat maker, drum machine, metronome, chords, piano, recorder, web audio, coffeebreak
 

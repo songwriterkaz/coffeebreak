@@ -27,7 +27,7 @@ NDIS notice: We are not an NDIS registered provider and we are not NDIS approved
 
 Invoice on request: Invoices are available on request. Tick the invoice box in the order form, or ask in your order email, and tell us who the invoice should be addressed to, for example you or your plan manager. Please check with your plan manager before you buy that they can pay an invoice from us.
 Coffeebreak songwriter and creator from Newcastle NSW.
-Itch: https://coffeebreaks.itch.io
+Itch: https://songwriterkaz.github.io/coffeebreak/
 Kind: HTML, playable in browser. Viewport 1000x800, mobile friendly. Price: free to view (no payments through itch).
 Tags: everyday support, sensory, daily living, easy grip, visual schedule, communication cards, pre-order, store, home, coffeebreak
 

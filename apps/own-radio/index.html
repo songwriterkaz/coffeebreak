@@ -142,7 +142,7 @@ ul.q li .tm{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.8rem
 <div class="panel"><h2>Share card</h2><canvas id="card" width="1080" height="1080"></canvas>
 <div class="ctrls"><button id="dlCard">Download card</button><button class="ghost" id="nShare">Share</button></div></div>
 <div class="panel"><h2>Share text and QR</h2>
-<label>Link for the QR code (your channel page, music link or this app)</label><input id="qLink" value="https://coffeebreaks.itch.io">
+<label>Link for the QR code (your channel page, music link or this app)</label><input id="qLink" value="https://songwriterkaz.github.io/coffeebreak/">
 <label>Share text</label><textarea id="sText" rows="6"></textarea>
 <div class="ctrls"><button class="ghost" id="cpText">Copy text</button></div>
 <p class="note">Print the card or post it with your songs. The QR opens the link above.</p></div>
@@ -152,7 +152,7 @@ ul.q li .tm{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.8rem
 <div class="tip">Free to use. Optional tip: Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com</div>
 <p class="note" style="text-align:center;padding:0 16px">Karen keeps all rights to her products, designs, apps, name and logo. Users must only upload songs they own or have the rights to.</p>
 <footer class="cbfoot">
-<p><a href="https://coffeebreaks.itch.io" target="_blank" rel="noopener">More from Coffeebreak at coffeebreaks.itch.io</a></p>
+<p><a href="https://songwriterkaz.github.io/coffeebreak/" target="_blank" rel="noopener">More from Coffeebreak at songwriterkaz.github.io/coffeebreak</a></p>
 <p>Coffeebreak keeps all rights to its products, designs, apps, name and logo. Buyers may resell the physical products they bought, but may not copy them or make their own versions. Coffeebreak claims no ownership of third-party brands or products named; those trademarks belong to their owners and are used only to describe items.</p>
 </footer>
 <div class="toast" id="toast"></div>
@@ -2606,7 +2606,7 @@ $('impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
 /* ---------- Share ---------- */
 const brand=new Image();brand.src='img/logo.webp';brand.onload=()=>renderShare();
 let chImg=new Image(),chImgSrc='';
-function shareText(){const o=ordered();const tot=o.reduce((a,s)=>a+(s.dur||0),0);return `Tune in to ${cur.name} on Coffeebreak Radio.\n${cur.desc?cur.desc+'\n':''}${o.length} songs, ${fmt(tot)} of music.\n${$('qLink').value}\nMake your own channel at https://coffeebreaks.itch.io`}
+function shareText(){const o=ordered();const tot=o.reduce((a,s)=>a+(s.dur||0),0);return `Tune in to ${cur.name} on Coffeebreak Radio.\n${cur.desc?cur.desc+'\n':''}${o.length} songs, ${fmt(tot)} of music.\n${$('qLink').value}\nMake your own channel at https://songwriterkaz.github.io/coffeebreak/`}
 function wrap(x,t,X,Y,maxW,lh,maxL){const w=t.split(/\s+/);let line='',n=0;for(const k of w){const tt=line?line+' '+k:k;if(x.measureText(tt).width>maxW&&line){x.fillText(line,X,Y+n*lh);n++;line=k;if(n>=maxL)return}else line=tt}if(line&&n<maxL)x.fillText(line,X,Y+n*lh)}
 function renderShare(){if(!cur)return;$('sText').value=shareText();const c=$('card'),x=c.getContext('2d'),W=1080;
  if(cur.logo&&chImgSrc!==cur.logo){chImgSrc=cur.logo;chImg=new Image();chImg.onload=renderShare;chImg.src=cur.logo}
@@ -2617,9 +2617,9 @@ function renderShare(){if(!cur)return;$('sText').value=shareText();const c=$('ca
  x.font='800 76px system-ui';wrap(x,cur.name,410,230,610,84,2);
  x.font='500 40px system-ui';x.fillStyle='#f3eef9';wrap(x,cur.desc||'Your music, your way.',70,470,940,54,4);
  const o=ordered();x.font='700 36px system-ui';x.fillStyle='#fff';x.fillText(`${o.length} songs · ${fmt(o.reduce((a,s)=>a+(s.dur||0),0))} of music`,70,720);
- try{const q=qrcode(0,'M');q.addData($('qLink').value||'https://coffeebreaks.itch.io');q.make();const n=q.getModuleCount(),size=260,cs=size/n,X=W-70-size-20,Y=640;x.fillStyle='#fff';rr(x,X-20,Y-20,size+40,size+40,20);x.fill();x.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(X+k*cs,Y+r*cs,Math.ceil(cs),Math.ceil(cs))}catch(e){}
+ try{const q=qrcode(0,'M');q.addData($('qLink').value||'https://songwriterkaz.github.io/coffeebreak/');q.make();const n=q.getModuleCount(),size=260,cs=size/n,X=W-70-size-20,Y=640;x.fillStyle='#fff';rr(x,X-20,Y-20,size+40,size+40,20);x.fill();x.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(X+k*cs,Y+r*cs,Math.ceil(cs),Math.ceil(cs))}catch(e){}
  if(brand.complete&&brand.naturalWidth){x.save();x.beginPath();x.arc(140,W-75,50,0,7);x.clip();x.drawImage(brand,90,W-125,100,100);x.restore()}
- x.fillStyle='#fff';x.font='800 40px system-ui';x.fillText('Coffeebreak Radio',215,W-82);x.font='500 28px system-ui';x.fillStyle='#e7dcf7';x.fillText('Make your own channel at coffeebreaks.itch.io',215,W-42)}
+ x.fillStyle='#fff';x.font='800 40px system-ui';x.fillText('Coffeebreak Radio',215,W-82);x.font='500 28px system-ui';x.fillStyle='#e7dcf7';x.fillText('Make your own channel at songwriterkaz.github.io/coffeebreak',215,W-42)}
 function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 $('qLink').oninput=()=>{set('qlink',$('qLink').value);renderShare()};if(S.qlink)$('qLink').value=S.qlink;
 $('dlCard').onclick=()=>{const a=document.createElement('a');a.href=$('card').toDataURL('image/png');a.download=(cur.name.replace(/[^\w-]+/g,'-')||'channel')+'-share-card.png';document.body.appendChild(a);a.click();a.remove()};

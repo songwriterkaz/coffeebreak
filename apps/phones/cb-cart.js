@@ -34,7 +34,7 @@ function render(co){
  var L=d.querySelector("#cbc-items"),F=d.querySelector("#cbc-f");
  if(!cart.length){L.innerHTML='<p style="text-align:center;margin-top:30px">Your cart is empty.</p>';F.innerHTML='<div class="t">Total $0.00 AUD</div>';return}
  L.innerHTML=cart.map(function(i,k){return '<div class="cbc-i"><b>'+esc(i.name)+'</b><div>'+m(i.price)+' AUD each</div><div class="r"><button data-k="'+k+'" data-a="-1" aria-label="Less">−</button><span class="q">'+i.qty+'</span><button data-k="'+k+'" data-a="1" aria-label="More">+</button><button class="rm" data-k="'+k+'" data-a="rm">Remove</button></div></div>'}).join("");
- F.innerHTML='<div class="t">Total '+m(total())+' AUD</div><button class="cbc-b" id="cbc-go" type="button">Checkout</button><div id="cbc-co"></div>'+(cart.some(function(i){return i.itch})?'<div class="cbc-note">Card payments happen on itch.io. This shop never sees your card.</div>':'');
+ F.innerHTML='<div class="t">Total '+m(total())+' AUD</div><button class="cbc-b" id="cbc-go" type="button">Checkout</button><div id="cbc-co"></div>'+(cart.some(function(i){return i.itch})?'<div class="cbc-note">Card payments happen. This shop never sees your card.</div>':'');
  F.querySelector("#cbc-go").onclick=checkout;
 }
 d.addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b)return;var k=+b.dataset.k,a=b.dataset.a;
@@ -42,7 +42,7 @@ d.addEventListener("click",function(e){var b=e.target.closest("button[data-a]");
 function checkout(){
  var n=PREFIX+"-"+Date.now().toString(36).toUpperCase().slice(-6)+Math.floor(Math.random()*90+10),t=m(total())+" AUD";
  var lines=cart.map(function(i){return i.qty+" x "+i.name+" @ "+m(i.price)+" = "+m(i.price*i.qty)});
- var body="Order "+n+"\n\n"+lines.join("\n")+"\n\nTotal: "+t+"\n\nName:\nPostal address:\nPhone or email:\nPaid by: PayID / card on itch (delete one)\n";
+ var body="Order "+n+"\n\n"+lines.join("\n")+"\n\nTotal: "+t+"\n\nName:\nPostal address:\nPhone or email:\nPaid by: PayID / card (delete one)\n";
  var href="mailto:"+MAIL+"?subject="+encodeURIComponent("Coffeebreak order "+n)+"&body="+encodeURIComponent(body);
  var cards=cart.filter(function(i){return i.itch}).map(function(i){return '<a class="cbc-b alt" target="_blank" rel="noopener" href="'+esc(i.itch)+'">Pay by card: '+esc(i.name)+'</a>'}).join("");
  d.querySelector("#cbc-co").innerHTML='<p>Order number <span class="on">'+n+'</span></p><p>Total to pay: <b>'+t+'</b><br>Pay by PayID (Teachers Mutual Bank): <b>'+PAYID+'</b> and put <b>'+n+'</b> as the reference.</p><a class="cbc-b" id="cbc-mail" href="'+href+'">Email my order</a>'+cards;

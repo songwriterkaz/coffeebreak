@@ -9,7 +9,7 @@ const nameOf=n=>(contacts.find(c=>c.num===n)||{}).name||n;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tfmt=t=>{const d=new Date(t);return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):d.toLocaleDateString([],{day:'numeric',month:'short'})+' '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
 $('#myn').textContent=me;$('#myn2').textContent=me;
-new QRCode($('#qr'),{text:((location.protocol.startsWith('http')&&!/itch\.zone|hwcdn|itch\.io|localhost/.test(location.host))?location.origin+location.pathname:'https://coffeebreaks.itch.io/coffeebreak-wifiphone')+'?add='+me,width:180,height:180,colorDark:'#3b2417'});
+new QRCode($('#qr'),{text:((location.protocol.startsWith('http')&&!/itch\.zone|hwcdn|itch\.io|localhost/.test(location.host))?location.origin+location.pathname:'https://songwriterkaz.github.io/coffeebreak/apps/wifiphone/')+'?add='+me,width:180,height:180,colorDark:'#3b2417'});
 // tabs
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('act',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('act',s.id==='t-'+b.dataset.t));render()});
 document.querySelectorAll('#t-phone .sub button[data-p]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#t-phone .sub button[data-p]').forEach(x=>x.classList.toggle('act',x===b));document.querySelectorAll('.pp').forEach(p=>p.style.display=p.id==='p-'+b.dataset.p?'':'none');render()});
@@ -112,7 +112,7 @@ const b64u=t=>btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/
 $('#rlmsg').onclick=async()=>{const t=await cbAsk('Your message','text');if(!t)return;const url=`${base()}#msg=${me.replace(/-/g,'')}&t=${b64u(t)}`;window.__lastLink=url;shareLink('You have a Coffeebreak message:',url)};
 $('#rlmail').onclick=async()=>{const to=(await cbAsk('Their email address','text'))||'';location.href=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent('Message from Coffeebreak')}&body=${encodeURIComponent('Reply or call me free here: '+base()+'#msg='+me.replace(/-/g,'')+'&t='+b64u('Hi from Coffeebreak'))}`};
 // phone contacts import (stored on this phone only)
-const APPURL='https://coffeebreaks.itch.io/coffeebreak-wifiphone';
+const APPURL='https://songwriterkaz.github.io/coffeebreak/apps/wifiphone/';
 function inviteHref(num){return 'sms:'+encodeURIComponent(num)+'?&body='+encodeURIComponent(`Call and text me free on Coffeebreak WifiPhone: ${APPURL} My number is ${me}`)}
 function cleanTel(t){return String(t||'').replace(/[^\d+]/g,'')}
 function addImported(list){let n=0;list.forEach(c=>{const name=(c.name||'').trim();(c.tels.length?c.tels:['']).forEach((t,i)=>{let num=cleanTel(t);const cb=c.cb&&norm(c.cb);if(!num&&!cb)return;
@@ -159,7 +159,7 @@ $('#gownwifi').onclick=()=>{document.querySelector('nav button[data-t=me]').clic
  $('#hsgo').onclick=()=>{$('#ownwifi').scrollIntoView({behavior:'smooth'});$('#lmA').click()};
  $('#ghot').onclick=()=>{document.querySelector('nav button[data-t=me]').click();setTimeout(()=>$('#hotspot').scrollIntoView({behavior:'smooth'}),50)}})();
 // family share list
-const APPLINK='https://coffeebreaks.itch.io/coffeebreak-wifiphone';
+const APPLINK='https://songwriterkaz.github.io/coffeebreak/apps/wifiphone/';
 const famInfo=()=>{const h=LS.get('hotspot',{});return {type:'info',num:me,link:APPLINK,hs:LS.get('famhs',false)&&h.n?{n:h.n,p:h.p||''}:null}};
 function famSend(n){const c=contacts.find(x=>x.num===n&&x.fam);const cn=conns[n];if(!c||!cn||!cn.open)return;const i=famInfo(),k=JSON.stringify(i);const sent=LS.get('famsent',{});if(sent[n]===k)return;cn.send(i);sent[n]=k;LS.set('famsent',sent)}
 function famSync(){if(!ready)return;contacts.filter(c=>c.fam&&c.num.startsWith('CB-')).forEach(c=>{const sent=LS.get('famsent',{});if(sent[c.num]===JSON.stringify(famInfo()))return;
@@ -183,7 +183,7 @@ $('#adcard').onclick=()=>{const v=`BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Coffeebreak 
  const f=new File([v],'coffeebreak-'+me+'.vcf',{type:'text/vcard'});airShare({title:'My Coffeebreak card',files:[f],text:famText()},famText(),null)};
 $('#adhs').onclick=async()=>{if(!window.__wifiQR){$('#hsqr').click();if(!window.__wifiQR)return}const f=await qrFile('#hsqrbox','hotspot-join.png');airShare({title:'Join my hotspot',files:f?[f]:undefined,text:'Scan to join my hotspot'},window.__wifiQR,'#hsqrbox')};
 // SIM card
-const APP_URL=(location.protocol.startsWith('http')&&!/itch\.zone|hwcdn|itch\.io|localhost/.test(location.host))?location.origin+location.pathname:'https://coffeebreaks.itch.io/coffeebreak-wifiphone';
+const APP_URL=(location.protocol.startsWith('http')&&!/itch\.zone|hwcdn|itch\.io|localhost/.test(location.host))?location.origin+location.pathname:'https://songwriterkaz.github.io/coffeebreak/apps/wifiphone/';
 const ADD_BASE=()=>/itch\.zone|hwcdn|localhost/.test(location.host)?location.href.split(/[?#]/)[0]:APP_URL;const addUrl=()=>ADD_BASE()+'?add='+me;
 let simMode='app';const logoImg=new Image();logoImg.src='logo.png';
 function simText(){return simMode==='hs'&&window.__wifiQR?window.__wifiQR:addUrl()}
@@ -305,4 +305,4 @@ render();setReady();startPeer();if(IN_FRAME){showFull()}$('#fulla').href=locatio
 window.__cb={setPin,pinKey,sendRaw:(num,obj)=>{const n=norm(num.replace(/^CB-?/,''))||norm(num);if(!n)return false;const c=conns[n];if(c&&c.open){c.send(obj);return true}const nc=peer.connect(pid(n),{reliable:true,serialization:'json'});conns[n]=nc;wire(nc);nc.on('open',()=>nc.send(obj));return true},helloTo,codeConnect,openConnect,myCode:()=>myCode,syncNow,setName:n=>LS.set('myname',n),parseVCF,addImported,contacts:()=>contacts,linkCall,me,sendMsg,threads:()=>threads,startCall,state:()=>({ready,cur:!!cur}),};
 
 ;try{const q=$('#qr');if(q)CBQL.after(q,addUrl(),{label:'QR not working? Tap this link instead',text:'Tap here to open my phone'})}catch(e){}
-try{const g=document.querySelector('img[src="getapp-qr.png"]');if(g&&g.parentNode)CBQL.after(g.parentNode,'https://coffeebreaks.itch.io/coffeebreak-wifiphone-esim-edition',{label:'Get the app. QR not working? Tap this link instead',text:'Tap here to get the app'})}catch(e){}
+try{const g=document.querySelector('img[src="getapp-qr.png"]');if(g&&g.parentNode)CBQL.after(g.parentNode,'https://songwriterkaz.github.io/coffeebreak/apps/wifiphone-esim-edition/',{label:'Get the app. QR not working? Tap this link instead',text:'Tap here to get the app'})}catch(e){}

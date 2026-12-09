@@ -155,7 +155,7 @@ showPot();renderBook();draw(0);
 var MODE="paid",APP=(document.title||location.pathname).slice(0,60),KEY="cb2back:"+location.pathname;
 var $=function(i){return document.getElementById(i)};
 $("cb2b-sub").textContent=MODE==="paid"?"Bought the app? Get $2 back":"Support Coffeebreak & unlock extras — get $2 back";
-$("cb2b-how").textContent=MODE==="paid"?"Bought this app on itch.io? Enter your PayID below and $2 comes back to you.":"Everything in this app stays free. If you'd like to support Coffeebreak and unlock extras, buy the app on itch.io, then claim $2 back here.";
+$("cb2b-how").textContent=MODE==="paid"?"Bought this app? Enter your PayID below and $2 comes back to you.":"Everything in this app stays free. If you'd like to support Coffeebreak and unlock extras, buy the app, then claim $2 back here.";
 function show(c){$("cb2b-form").style.display="none";$("cb2b-done").style.display="block";$("cb2b-refout").textContent=c.ref;$("cb2b-donetxt").textContent="$2 back to "+c.payid+" — status: waiting for Karen to confirm your payment.";}
 var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
 if(saved&&saved.ref)show(saved);
@@ -193,7 +193,7 @@ function hexrgb(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),1
 function brewIt(s){try{tcol=hexrgb(s.c);for(var k=0;k<160;k++)sparks.push({x:310,y:300,vx:(Math.random()-.5)*9,vy:-Math.random()*11,l:1,c:s.c});if(typeof poof==='function')poof()}catch(e){}
  var sp=$('spell');sp.innerHTML='<h3>✨ Your spell</h3>'+card(s)+'<p class="note">Playful fun only 💗</p>';try{cv.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}
 function code(s){return btoa(unescape(encodeURIComponent(JSON.stringify({n:s.n,ings:s.ings,e:s.e,w:s.w,c:s.c}))))}
-function link(s){var d=code(s);var base='https://coffeebreaks.itch.io/coffeebreak-spell-cauldron';return base+'#spell='+encodeURIComponent(d)}
+function link(s){var d=code(s);var base='https://songwriterkaz.github.io/coffeebreak/apps/spell-cauldron/';return base+'#spell='+encodeURIComponent(d)}
 function share(s){var url=link(s),txt=s.n+' — a Coffeebreak spell. Ingredients: '+s.ings.join(', ')+(s.e?'. Effect: '+s.e:'')+'. Open the Spell Cauldron and paste this spell code into “Open shared spell”: CBSPELL:'+code(s);
  if(navigator.share){navigator.share({title:s.n,text:txt,url:url}).catch(function(){});return}
  var full=txt+' '+url;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(full):Promise.reject()).then(function(){msg('Spell link copied. Paste it to share 🔗')},function(){window.prompt('Copy this spell link',full)})}
@@ -220,7 +220,7 @@ function fromHash(){var m=/[#&]spell=([^&]+)/.exec(location.hash);if(!m)return;t
  var s={n:clean(o.n,60)||'Shared spell',ings:(o.ings||[]).slice(0,20).map(function(t){return clean(t,40)}).filter(Boolean),e:clean(o.e,160),w:clean(o.w,300),c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c:'#ff3d7f'};
  fill(s);brewIt(s);var nt=document.createElement('p');nt.className='note';nt.textContent='A friend shared this spell with you. Press Save spell to keep it 💗';$('spell').appendChild(nt)}catch(e){}}
 chips();prev();list();fromHash();
-})();</script><script src="cbreport.js"></script><script src="cb-plus.js" data-app="Coffeebreak Spell Cauldron" data-url="https://coffeebreaks.itch.io/coffeebreak-spell-cauldron" data-kind="app" data-howto=""></script><footer id="cb-foot" style="max-width:900px;margin:24px auto 90px;padding:14px 16px;border-top:1px solid rgba(255,255,255,.25);font:14px/1.5 system-ui,sans-serif;color:inherit;opacity:.92;text-align:center">
+})();</script><script src="cbreport.js"></script><script src="cb-plus.js" data-app="Coffeebreak Spell Cauldron" data-url="https://songwriterkaz.github.io/coffeebreak/apps/spell-cauldron/" data-kind="app" data-howto=""></script><footer id="cb-foot" style="max-width:900px;margin:24px auto 90px;padding:14px 16px;border-top:1px solid rgba(255,255,255,.25);font:14px/1.5 system-ui,sans-serif;color:inherit;opacity:.92;text-align:center">
 <p style="margin:0 0 8px"><b>Disclaimer:</b> &copy; Karen O'Brien (Coffeebreak). Karen O'Brien keeps all rights to her products, designs, apps, name and logo. Buyers and fans may resell the physical items they bought, but may not copy them or make their own versions. Karen claims no copyright or ownership of any third-party brands or products named here; those trademarks belong to their owners and are used only to describe the items.</p>
 <p style="margin:0 0 8px">Payments: <b>Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com</b></p>
 <p style="margin:0"><a href="https://www.tesla.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;margin:0 8px">Tesla</a> &middot; <a href="https://www.starlink.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;margin:0 8px">Starlink</a></p>

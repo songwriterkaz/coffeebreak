@@ -51,7 +51,7 @@ function act(k){const s=ST[k];if(G.busy)return;startMusic();
  G.walk={k,x0:G.kaz.x,y0:G.kaz.y,t:0};}
 function finish(k){const s=ST[k],q=Math.round(K.creativity);
  if(k==='studio'){K.creativity-=25;K.energy-=15;const qual=1+q/25;K.songs.push(qual);K.fans+=Math.round(5+K.fans*.03*qual);const np=($('np').textContent||'').replace('Now playing: ','');log('🎙️ Recorded a new song'+(np?' (vibe: '+np+')':'')+'! '+K.songs.length+' songs out.')}
- if(k==='pc'){K.creativity-=30;K.energy-=25;K.games++;K.fans+=Math.round(10+K.fans*.05);earn(20*K.games);log('💻 Shipped game #'+K.games+' on itch.io!')}
+ if(k==='pc'){K.creativity-=30;K.energy-=25;K.games++;K.fans+=Math.round(10+K.fans*.05);earn(20*K.games);log('💻 Shipped game #'+K.games+'!')}
  if(k==='sew'){K.creativity-=20;K.energy-=10;K.fun=clamp(K.fun+5);K.designs++;earn(15*K.designs);log('🧵 New Coffee Break: No Inside Out design! ('+K.designs+' total)')}
  if(k==='phone'){K.energy-=5;K.fun=clamp(K.fun+5);K.creativity=clamp(K.creativity+5);K.posts++;const g=Math.round(8+K.fans*(.06+.01*(K.songs.length+K.games+K.designs))*(K.fun/70));K.fans+=g;log('📱 Posted to @kobcountrymusic: +'+g+' fans')}
  if(k==='coffee'){K.money-=5;K.coffee=clamp(K.coffee+50);K.energy=clamp(K.energy+15);log('☕ Mmm, a Coffee Break.')}

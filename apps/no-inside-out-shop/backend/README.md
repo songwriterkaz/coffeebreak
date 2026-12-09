@@ -12,7 +12,7 @@ Nothing here is deployed yet. This folder is NOT part of itch-upload.zip.
 PayID payments can't be detected by an app, so step 3 needs one tap.
 
 ## Karen needs (all free)
-- A Printful account (free), a billing method in Printful, and the 3 design PNGs from `designs/` hosted at a public URL (for example uploaded to the same itch page or Printful's file library; set DESIGN_BASE_URL).
+- A Printful account (free), a billing method in Printful, and the 3 design PNGs from `designs/` hosted at a public URL (for example uploaded to the same page or Printful's file library; set DESIGN_BASE_URL).
 - A Printful private token (Developer Portal: https://developers.printful.com/) with Orders access. It expires, so renew it when Printful says.
 - The Printful catalog variant id for each product, size and colour, filled into `PRODUCTS` in worker.js (from https://api.printful.com/products/{id}). Orders with a missing variant id show an error instead of sending.
 - A free Cloudflare account.

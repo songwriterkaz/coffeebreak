@@ -105,7 +105,7 @@ function rehearse(mode,spd){let i=0,hits=0;G.state='rehearse';
   $('nx').onclick=()=>{if(comp)return;const f=(Date.now()-t0)/dur;if(f>=0.6&&f<=1.6)hits++;i++;show()}}
  show()}
 function scriptText(){const L=[`COFFEEBREAK DUET SCRIPT STUDIO`,`${G.genre.name.replace(/^\S+\s/,'')} — ${G.setting}`,'',`CHARACTERS`,`  ${G.a.name.toUpperCase()} — ${G.a.p}`,`  ${G.b.name.toUpperCase()} — ${G.b.p}`,'',`SETTING: ${G.setting}.`,''];
- G.lines.forEach(l=>{L.push((l.who?G.b.name:G.a.name).toUpperCase()+(l.emo?' ['+l.emo.replace(/^\S+\s/,'')+']':''));if(l.dir)L.push('    '+l.dir);L.push('    '+l.text,'')});L.push('THE END','',`Creativity score: ${calc().total}`,'Made with Coffeebreak Duet Script Studio — coffeebreaks.itch.io');return L.join('\n')}
+ G.lines.forEach(l=>{L.push((l.who?G.b.name:G.a.name).toUpperCase()+(l.emo?' ['+l.emo.replace(/^\S+\s/,'')+']':''));if(l.dir)L.push('    '+l.dir);L.push('    '+l.text,'')});L.push('THE END','',`Creativity score: ${calc().total}`,'Made with Coffeebreak Duet Script Studio — songwriterkaz.github.io/coffeebreak');return L.join('\n')}
 function exportS(){const t=scriptText();G.state='over';S.innerHTML=`<div class="scr"><h2>📜 Your script</h2><textarea id="tx" style="width:100%;height:45vh;font:14px 'Courier New';background:#fff8ee;color:#2a1018;border-radius:10px">${esc(t)}</textarea>
 <div class="row"><button id="dl">⬇ Download .txt</button><button id="cp">📋 Copy</button><button id="pr">🖨 Print</button><button id="bk">⬅ Back</button><span id="msg"></span></div></div>`;
  $('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=(G.a.name+'-and-'+G.b.name+'-script.txt').replace(/[^\w.-]+/g,'_');a.click()};

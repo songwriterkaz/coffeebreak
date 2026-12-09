@@ -34,4 +34,4 @@ DETECTION IN PLAIN WORDS
 
 COPY RULES
   No exclamation marks, no glucose/diabetes features, strong disclaimer in top banner, intro and footer,
-  rights disclaimer and https://coffeebreaks.itch.io in footer.
+  rights disclaimer and https://songwriterkaz.github.io/coffeebreak/ in footer.

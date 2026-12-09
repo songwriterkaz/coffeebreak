@@ -46,8 +46,8 @@ NETLIFY_LIVE = {
 }
 # Exact dead-store URLs that map to a page already on GitHub.
 EXACT_RETARGET = {
-    "https://coffeebreaks.itch.io/coffeebreak-radio-pitch-builder": SITE + "radio-pitch-builder/",
-    "https://coffeebreaks.itch.io/coffeebreak-makeup-range": SITE + "makeup-range/",
+    "https://songwriterkaz.github.io/coffeebreak/radio-pitch-builder/": SITE + "radio-pitch-builder/",
+    "https://songwriterkaz.github.io/coffeebreak/makeup-range/": SITE + "makeup-range/",
 }
 
 # Full song files stay off this public repo until payment is actually checked.
@@ -201,8 +201,8 @@ def canonical_url(slug: str) -> str | None:
 
 def itch_urls_for(slug: str) -> set[str]:
     return {
-        f"https://coffeebreaks.itch.io/coffeebreak-{slug}",
-        f"https://coffeebreaks.itch.io/{slug}",
+        f"https://songwriterkaz.github.io/coffeebreak/}",
+        f"https://songwriterkaz.github.io/coffeebreak/}",
     }
 
 
@@ -306,7 +306,7 @@ def apply_catalogue(slugs, notes):
     if marker not in rest:
         rest = ";\n" + YP_RENDER + "\n</script>\n</body></html>\n"
     path.write_text(text[: i + len("var DATA=")] + blob + rest, encoding="utf-8")
-    notes.append(f"yellow-pages retargeted {len(changed)} itch links; added {len(added)}")
+    notes.append(f"yellow-pages retargeted {len(changed)} page links; added {len(added)}")
 
     jpath, jdata = load_yp_json()
     jchanged = retarget_items(jdata["items"], url_map)

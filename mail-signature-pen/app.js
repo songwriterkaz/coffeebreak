@@ -5,15 +5,15 @@ import { CBMailRoute, createLiveClient, LOCAL_NOTE_FOLDER } from './mail-routing
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='cbmail_v3', GB=1073741824, FREE_Q=1*GB, PRO_Q=10*GB, SALT='|coffeebreak-mail-pro-2026';
-const PAYID=''; /* no in-app payments: one price on itch */
+const PAYID=''; /* no in-app payments: one price */
 const fmtB=window.CB_fmtBytes;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h}
 function codeFor(ref){let a=fnv(ref.toUpperCase()+SALT),b=fnv(SALT+ref.toUpperCase()+a);const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<6;i++){const v=i<3?a:b;o+=al[(v>>> (i%3*8))%al.length]}return o}
 function genRef(){const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=new Uint32Array(6);crypto.getRandomValues(a);return 'CBM-'+Array.from(a,x=>al[x%al.length]).join('')}
 function def(){return{accounts:[],cur:null,mail:{},custom:[],labels:[{name:'Orders',color:'#ff2e93'},{name:'Music',color:'#a54cff'},{name:'Ideas',color:'#ff8a00'},{name:'Important',color:'#e0002a'}],
- signatures:[{name:'Simple',text:'Warm regards,\n{name}\nSent with Coffeebreak Mail'},{name:'Coffeebreak fan',text:'Cheers,\n{name}\n☕ Coffeebreak Mail | https://coffeebreaks.itch.io'}],
- templates:[{name:'Thank you',subj:'Thank you',body:'Hi,\n\nThank you so much for your help. It really made my day.\n\n'},{name:'Order enquiry',subj:'Order enquiry',body:'Hello,\n\nI would like to ask about ordering. Could you please send prices, delivery times and the minimum order.\n\nThank you.\n'},{name:'Follow up',subj:'Following up',body:'Hi,\n\nI am just following up on my last email. Please let me know when you have a moment.\n\n'},{name:'Music pitch',subj:'New song for you to hear',body:'Hello,\n\nI have a new song I think you will enjoy. You can hear more at https://coffeebreaks.itch.io\n\n'},{name:'Complaint',subj:'Problem with my order',body:'Hello,\n\nI am writing about a problem with my order. Here are the details:\n\nCould you please help me sort this out.\n\n'}],
+ signatures:[{name:'Simple',text:'Warm regards,\n{name}\nSent with Coffeebreak Mail'},{name:'Coffeebreak fan',text:'Cheers,\n{name}\n☕ Coffeebreak Mail | https://songwriterkaz.github.io/coffeebreak/'}],
+ templates:[{name:'Thank you',subj:'Thank you',body:'Hi,\n\nThank you so much for your help. It really made my day.\n\n'},{name:'Order enquiry',subj:'Order enquiry',body:'Hello,\n\nI would like to ask about ordering. Could you please send prices, delivery times and the minimum order.\n\nThank you.\n'},{name:'Follow up',subj:'Following up',body:'Hi,\n\nI am just following up on my last email. Please let me know when you have a moment.\n\n'},{name:'Music pitch',subj:'New song for you to hear',body:'Hello,\n\nI have a new song I think you will enjoy. You can hear more at https://songwriterkaz.github.io/coffeebreak/\n\n'},{name:'Complaint',subj:'Problem with my order',body:'Hello,\n\nI am writing about a problem with my order. Here are the details:\n\nCould you please help me sort this out.\n\n'}],
  contacts:[],notes:'',todos:[],settings:{theme:'bubblegum',big:false,sort:'new',spin:true},admin:{pin:null,register:[]},driveFolders:{}}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return def();if(d.mail)Object.keys(d.mail).forEach(k=>{d.mail[k]=CBMailRoute.rehomeDeviceNotes(d.mail[k])});return Object.assign(def(),d)}catch(e){return def()}}
 let S=load();

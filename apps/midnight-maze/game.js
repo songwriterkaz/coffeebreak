@@ -60,7 +60,7 @@ const fl=Math.random()<.06?.35:1;mallow(315,215,170,0);const g=x.createRadialGra
 for(let i=0;i<5;i++)rose(110+i*125,500,14);x.textAlign='center';x.fillStyle=fl<1?'#400':'#c0182a';x.shadowColor='#f00';x.shadowBlur=18;x.font='bold 40px Georgia';
 x.fillText(state=='title'?'Coffeebreak: Midnight Maze':'You Were Caught',315,355);x.shadowBlur=0;x.fillStyle='#bbb';x.font='18px Georgia';
 if(state=='over')x.fillText('Score '+score+'   Best '+best,315,392);else x.fillText('The lights are out. Something is in the thorns.',315,392);
-x.fillText('Tap / press any arrow to '+(state=='title'?'enter the dark':'try again'),315,425);x.fillStyle='#888';x.font='italic 15px Georgia';x.fillText('Free to play · Enjoyed it? Tip Coffeebreak ♥ coffeebreaks.itch.io',315,460);return}
+x.fillText('Tap / press any arrow to '+(state=='title'?'enter the dark':'try again'),315,425);x.fillStyle='#888';x.font='italic 15px Georgia';x.fillText('Free to play · Enjoyed it? Tip Coffeebreak ♥ songwriterkaz.github.io/coffeebreak',315,460);return}
 const h=cs/2,W=c.width,H=c.height,on=(gx,gy)=>gx*cs+cs>cam.x&&gx*cs<cam.x+W&&gy*cs+cs>cam.y&&gy*cs<cam.y+H;
 x.save();x.translate(-Math.round(cam.x),-Math.round(cam.y));
 if(on(exit.x,exit.y)){x.fillStyle='#5a0a12';x.fillRect(exit.x*cs+4,exit.y*cs+4,cs-8,cs-8);x.fillStyle='#000';x.font=(cs*.5|0)+'px Georgia';x.textAlign='center';x.fillText('⛩',exit.x*cs+h,exit.y*cs+h*1.35)}

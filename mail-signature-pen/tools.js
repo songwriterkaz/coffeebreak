@@ -83,7 +83,7 @@ add('Codes','Web address maker','Turn a title into a web address slug',s=>s.toLo
 add('Codes','Tidy JSON','Format data neatly',s=>JSON.stringify(JSON.parse(s),null,2),null,'{"app":"Coffeebreak Mail","pink":true}');
 // Finders
 add('Finders','Find email addresses','Pull out every email address',s=>(s.match(/[\w.+-]+@[\w-]+\.[\w.-]+/g)||[]).join('\n')||'None found',null,'Write to hello@example.com or shop@example.org');
-add('Finders','Find web links','Pull out every link',s=>(s.match(/https?:\/\/[^\s)]+/g)||[]).join('\n')||'None found',null,'See https://coffeebreaks.itch.io for more');
+add('Finders','Find web links','Pull out every link',s=>(s.match(/https?:\/\/[^\s)]+/g)||[]).join('\n')||'None found',null,'See https://songwriterkaz.github.io/coffeebreak/ for more');
 add('Finders','Find phone numbers','Pull out phone numbers',s=>(s.match(/(?:\+?61|0)[\d ()-]{8,13}\d/g)||[]).join('\n')||'None found',null,'Call 0400 123 456 or 02 4900 0000');
 add('Finders','Find numbers','Pull out every number',s=>nums(s).join('\n')||'None found',null,'3 coffees, 2 cakes and 12.5 dollars');
 // Money and maths

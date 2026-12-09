@@ -140,4 +140,4 @@ if(inFrame)showFull();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.__kids={pinKey,setPin,saveMum,me:()=>me,ready:()=>ready,sirenOn,sirenOff,siren:()=>sir,msgs:()=>msgs,toMum};
 
-;try{const g=document.querySelector('img[src="getapp-qr.png"]');if(g&&g.parentNode)CBQL.after(g.parentNode,'https://coffeebreaks.itch.io/coffeebreak-wifiphone-kids-apple',{label:'Get the app. QR not working? Tap this link instead',text:'Tap here to get the app'})}catch(e){}
+;try{const g=document.querySelector('img[src="getapp-qr.png"]');if(g&&g.parentNode)CBQL.after(g.parentNode,'https://songwriterkaz.github.io/coffeebreak/apps/wifiphone-kids-apple/',{label:'Get the app. QR not working? Tap this link instead',text:'Tap here to get the app'})}catch(e){}

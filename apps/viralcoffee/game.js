@@ -1,5 +1,5 @@
 (()=>{const c=document.getElementById('c'),x=c.getContext('2d'),W=540,H=960,$=i=>document.getElementById(i);
-const LINK='https://coffeebreaks.itch.io/coffee-rush';const logo=new Image();logo.src=window.CBLOGO||'cb-logo.jpg';
+const LINK='https://songwriterkaz.github.io/coffeebreak/apps/coffee-rush/';const logo=new Image();logo.src=window.CBLOGO||'cb-logo.jpg';
 const day=new Date().toISOString().slice(0,10);let seed0=[...day].reduce((a,ch)=>a*31+ch.charCodeAt(0)>>>0,7);
 let rs;const rnd=()=>{rs^=rs<<13;rs>>>=0;rs^=rs>>17;rs^=rs<<5;rs>>>=0;return rs/4294967296};
 $('daily').textContent='Daily challenge '+day+' – everyone gets the same level today';
@@ -26,7 +26,7 @@ function card(){const k=document.createElement('canvas');k.width=1080;k.height=1
 if(logo.complete&&logo.width){const w=420,hh=w*logo.height/logo.width;g.drawImage(logo,540-w/2,140,w,hh)}g.textAlign='center';g.fillStyle='#f3efe6';g.font='bold 70px sans-serif';g.fillText('COFFEE RUSH',540,760);
 g.fillStyle='#f4b43c';g.font='bold 260px sans-serif';g.fillText(score,540,1060);g.fillStyle='#f3efe6';g.font='bold 60px sans-serif';g.fillText('I am a…',540,1210);g.fillStyle='#f4b43c';g.font='bold 74px sans-serif';
 const t=title(score);t.length>20?(g.fillText(t.slice(0,t.lastIndexOf(' ',20)),540,1320),g.fillText(t.slice(t.lastIndexOf(' ',20)+1),540,1410)):g.fillText(t,540,1330);
-g.fillStyle='#f3efe6';g.font='48px sans-serif';g.fillText('Best combo '+best+' · Daily '+day,540,1560);g.fillText('Beat me 👉 coffeebreaks.itch.io',540,1700);return k}
+g.fillStyle='#f3efe6';g.font='48px sans-serif';g.fillText('Best combo '+best+' · Daily '+day,540,1560);g.fillText('Beat me 👉 songwriterkaz.github.io/coffeebreak',540,1700);return k}
 let cardBlob;function end(){run=false;if(rec&&rec.state=='recording')rec.stop();snd(300,.4);const k=card();$('card').src=k.toDataURL();k.toBlob(b=>cardBlob=b);
 const fr=h&&+h[1];$('res').innerHTML='<h2 style="margin:4px;color:#f4b43c">'+score+'</h2><b>'+title(score)+'</b>'+(fr?'<p>'+(score>fr?'You beat your friend! 🎉':'Your friend still wins 😅')+'</p>':'');$('end').style.display='flex';$('clip').style.display=(window.MediaRecorder&&c.captureStream)?'':'none'}
 async function share(blob,name,text){try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:text+' '+LINK});return}}catch(e){if(e.name=='AbortError')return}

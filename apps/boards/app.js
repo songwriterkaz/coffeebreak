@@ -171,7 +171,7 @@ function renderSide(){
       el('button',{class:'btn',onclick:()=>$('#importFile').click()},'Import JSON'),
       el('button',{class:'btn',id:'themeBtn',onclick:()=>{S.theme=S.theme==='dark'?'light':'dark';save();render()}},S.theme==='dark'?'Light theme':'Dark theme'),
       el('button',{class:'btn',onclick:openHelp},'Help'),
-      el('a',{href:'https://coffeebreaks.itch.io',target:'_blank',rel:'noopener',class:'muted',style:'font-size:12px;padding:4px 2px'},'coffeebreaks.itch.io'))
+      el('a',{href:'https://songwriterkaz.github.io/coffeebreak/',target:'_blank',rel:'noopener',class:'muted',style:'font-size:12px;padding:4px 2px'},'songwriterkaz.github.io/coffeebreak'))
   );
 }
 function renderTop(){

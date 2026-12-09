@@ -35,7 +35,7 @@ const A=[
 {k:'email',n:'Email',l:'@',c:'#8a5a3b',web:'',app:'mailto:',prof:h=>'mailto:'+String(h).trim(),ph:'email',sh:(t,u)=>'mailto:?body='+U((t+' '+(u||'')).trim())},
 {k:'itch',n:'itch.io',l:'it',c:'#e0505a',web:'https://itch.io/',app:'',prof:h=>/^https?:/.test(h)?h:'https://'+U(clean(h))+'.itch.io/',ph:'creator name'}
 ];
-const MINE={youtube:'https://www.youtube.com/@coffeebreakTVSERIES',tiktok:'https://www.tiktok.com/@kobcountrymusic',x:'https://x.com/kobcountrymusic',itch:'https://coffeebreaks.itch.io'};
+const MINE={youtube:'https://www.youtube.com/@coffeebreakTVSERIES',tiktok:'https://www.tiktok.com/@kobcountrymusic',x:'https://x.com/kobcountrymusic',itch:'https://songwriterkaz.github.io/coffeebreak/'};
 const byK=k=>A.find(a=>a.k===k);
 const LSg=(k,d)=>{try{return JSON.parse(localStorage.getItem('cb_'+k))??d}catch(e){return d}},LSs=(k,v)=>localStorage.setItem('cb_'+k,JSON.stringify(v));
 const favs=()=>LSg('socialfavs',['whatsapp','telegram','messenger','facebook','instagram','tiktok','youtube','x','gmail','gchat','zoom','spotify']).filter(byK);

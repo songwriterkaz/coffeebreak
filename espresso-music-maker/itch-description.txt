@@ -2,7 +2,7 @@ TITLE
 Coffeebreak Espresso Music Maker
 
 PROJECT URL (suggested)
-https://coffeebreaks.itch.io/coffeebreak-espresso-music-maker
+https://songwriterkaz.github.io/coffeebreak/espresso-music-maker/
 
 SHORT DESCRIPTION
 A whole music studio in one cup of espresso.
@@ -29,7 +29,7 @@ What is inside:
 - A built in Song Maker: type lyrics, pick a style and mood, and it builds a backing track and melody into your studio
 Projects save on your device. Works offline once loaded.
 
-About Coffeebreak: Coffeebreak is Karen O'Brien, a songwriter and creator from Newcastle NSW. She makes apps, games, stores, tattoo flash and music under the Coffeebreak name. More at https://coffeebreaks.itch.io
+About Coffeebreak: Coffeebreak is Karen O'Brien, a songwriter and creator from Newcastle NSW. She makes apps, games, stores, tattoo flash and music under the Coffeebreak name. More at https://songwriterkaz.github.io/coffeebreak/
 
 Rights: © Karen (Coffeebreak). Karen keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical products they bought, but may not copy them or make their own versions. Karen claims no ownership of any third-party brands named here, which belong to their owners.
 

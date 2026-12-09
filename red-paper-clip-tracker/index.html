@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><script src="cb-demo.js" data-url="https://coffeebreaks.itch.io/coffeebreak-red-paper-clip-tracker" data-mode="app" data-nosave="1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><script src="cb-demo.js" data-url="https://songwriterkaz.github.io/coffeebreak/red-paper-clip-tracker/" data-mode="app" data-nosave="1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coffeebreak Red Paper Clip Trade-Up Tracker (Free Demo)</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#2b1a12;color:#fbeee0}
@@ -45,4 +45,4 @@ function shrink(f){return new Promise(r=>{if(!f)return r("");const rd=new FileRe
 $("add").onclick=async()=>{const item=$("item").value.trim();if(!item)return alert("Add the item name first.");
 T.push({item,photo:await shrink($("photo").files[0]),date:$("date").value,value:+$("value").value||0,who:$("who").value.trim()||"-"});
 $("item").value=$("value").value=$("who").value="";$("photo").value="";save()};render();
-</script><script src="cbreport.js"></script><script src="cb-plus.js" data-app="Coffeebreak Redclip" data-url="https://coffeebreaks.itch.io" data-kind="app" data-howto=""></script><div style="max-width:760px;margin:20px auto;padding:16px 20px;background:#fff0f6;border:2px solid #ff4f9a;border-radius:18px;font-family:system-ui,sans-serif;color:#4a1030;text-align:center"><b>Free for now.</b> Enjoying this app? &#9749; Send Karen a coffee tip by PayID <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.</div></body></html>
+</script><script src="cbreport.js"></script><script src="cb-plus.js" data-app="Coffeebreak Redclip" data-url="https://songwriterkaz.github.io/coffeebreak/" data-kind="app" data-howto=""></script><div style="max-width:760px;margin:20px auto;padding:16px 20px;background:#fff0f6;border:2px solid #ff4f9a;border-radius:18px;font-family:system-ui,sans-serif;color:#4a1030;text-align:center"><b>Free for now.</b> Enjoying this app? &#9749; Send Karen a coffee tip by PayID <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.</div></body></html>

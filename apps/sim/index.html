@@ -120,7 +120,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <button type="button" id="getappbtn" style="font-size:18px;padding:12px 16px;border-radius:10px;border:0;background:#4a2c1a;color:#fff;cursor:pointer;width:100%">📲 Get the Android app</button>
 <div style="display:flex;gap:10px;align-items:center;justify-content:center;margin-top:8px"><img src="getapp-qr.png" alt="QR code to download the app" style="width:120px;height:120px;background:#fff;border-radius:8px"><span style="font-size:13px;text-align:left">Scan with another phone to get the app</span></div>
 <div id="getappios" style="display:none;font-size:14px;text-align:left;margin-top:8px"><b>iPhone and iPad:</b> open this page in Safari, tap the Share button, then tap Add to Home Screen, then tap Add.</div>
-<script>(function(){var u="https://coffeebreaks.itch.io/coffeebreak-wifiphone",g=document.getElementById("getapp"),ua=navigator.userAgent;
+<script>(function(){var u="https://songwriterkaz.github.io/coffeebreak/apps/wifiphone/",g=document.getElementById("getapp"),ua=navigator.userAgent;
 if(/CoffeebreakApp/.test(ua)){g.style.display="none";return}
 var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 document.getElementById("getappbtn").onclick=function(){if(ios){document.getElementById("getappios").style.display="block"}else{window.open(u,"_blank")}};

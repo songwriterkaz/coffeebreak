@@ -122,7 +122,7 @@ function exportImg(x){const cv=document.createElement('canvas');cv.width=1080;cv
  g.fillStyle='#d6336c';g.font='bold 54px Georgia';g.textAlign='center';g.fillText('💗 Confession',540,130);g.font='34px Georgia';g.fillText((MOODS.find(m=>m[0]==x.mood)||MOODS[3])[1],540,190);
  g.fillStyle='#5a1f3a';g.font='40px Georgia';const words=x.text.split(/\s+/);let line='',y=300;const L=[];for(const w of words){if(g.measureText(line+w).width>900){L.push(line);line=''}line+=w+' '}L.push(line);
  const lh=Math.min(56,620/L.length);g.font=Math.min(40,lh*.75)+'px Georgia';L.forEach(l=>{g.fillText(l.trim(),540,y);y+=lh});
- g.font='28px Georgia';g.fillStyle='#d6336c';g.fillText('Coffeebreak Confessions · coffeebreaks.itch.io',540,1030);
+ g.font='28px Georgia';g.fillStyle='#d6336c';g.fillText('Coffeebreak Confessions · songwriterkaz.github.io/coffeebreak',540,1030);
  const a=document.createElement('a');a.download='confession.png';a.href=cv.toDataURL('image/png');a.click();say('Image saved 🖼️')}
 function wire(){R.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
  R.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mood=b.dataset.m;render()});

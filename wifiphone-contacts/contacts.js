@@ -82,7 +82,7 @@ function edit(i){const c=i==null?{name:'',num:'',fav:false}:P()[i];let photo=c.p
   const L=P();if(i==null){const d=L.findIndex(x=>x.num===n.num);if(d>=0)L.splice(d,1);L.push(n)}else L[i]=n;save();render();show(L.indexOf(n))}
  pv.classList.add('show')}
 
-function mine(){const m=myP();const link=((location.protocol.startsWith('http')&&!/itch\.zone|hwcdn|itch\.io|localhost/.test(location.host))?location.origin+location.pathname:'https://coffeebreaks.itch.io/coffeebreak-wifiphone')+'?add='+me;
+function mine(){const m=myP();const link=((location.protocol.startsWith('http')&&!/itch\.zone|hwcdn|itch\.io|localhost/.test(location.host))?location.origin+location.pathname:'https://songwriterkaz.github.io/coffeebreak/apps/wifiphone/')+'?add='+me;
  pv.innerHTML=`<div class="top"><button class="btn" id="cbb">‹ Back</button><h3>My profile</h3></div><div style="text-align:center"><img src="logo.png" alt="Coffeebreak" style="height:40px"></div>
  <div id="cbph">${av(m,'big')}</div><button class="btn pb" id="cbpu">📷 Change my photo</button><p>My name<input id="fn" value="${esc(m.name||'')}"></p>
  <div class="inf" style="text-align:center;font-size:22px"><span>My Coffeebreak WiFi number</span><b>${esc(me)}</b></div>

@@ -198,7 +198,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#ff9ad5;box-sh
     <div class="card"><div class="payid" id="payLabel">Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com</div><p class="muted small">Use the reference below in your PayID payment so Karen can match it. Promo spots go on air once the payment arrives.</p><div class="out" id="payOut">No reference made yet.</div><div class="row"><button id="copyPay">Copy PayID</button></div><h2>Your bookings</h2><div class="list" id="payLog"></div></div>
   </section>
   <section class="view" id="v-vr"></section>
-  <section class="view" id="v-apps"><h1>Coffeebreak Music Apps</h1><p class="muted">Coffeebreak Radio plays the songs from Karen's music apps. All of them are free on itch.</p><div class="grid" id="appGrid"></div></section>
+  <section class="view" id="v-apps"><h1>Coffeebreak Music Apps</h1><p class="muted">Coffeebreak Radio plays the songs from Karen's music apps. All of them are free.</p><div class="grid" id="appGrid"></div></section>
   <div id="footMount"></div>
 </main>
 </div>
@@ -234,7 +234,7 @@ CB.hue = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt
 CB.grad = s => { const h = CB.hue(s); return `linear-gradient(135deg,hsl(${h} 55% 42%),hsl(${(h + 40) % 360} 60% 22%))`; };
 CB.logoSVG = (size) => `<svg width="${size||34}" height="${size||34}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#d9a35b"/><path d="M17 26h26v10a12 12 0 0 1-12 12h-2a12 12 0 0 1-12-12z" fill="#2a1a10"/><path d="M43 29h4a5 5 0 0 1 0 10h-5" stroke="#2a1a10" stroke-width="3.5" fill="none"/><path d="M24 14c-2 3 2 5 0 8M31 12c-2 3 2 5 0 8M38 14c-2 3 2 5 0 8" stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
 CB.footer = (appName, extraMarks) => `<div class="foot">
-<p><b>${CB.esc(appName)}</b> by Coffeebreak (Karen), songwriter from Newcastle NSW. <a href="https://coffeebreaks.itch.io" target="_blank" rel="noopener">coffeebreaks.itch.io</a></p>
+<p><b>${CB.esc(appName)}</b> by Coffeebreak (Karen), songwriter from Newcastle NSW. <a href="https://songwriterkaz.github.io/coffeebreak/" target="_blank" rel="noopener">songwriterkaz.github.io/coffeebreak</a></p>
 <p><b>Disclaimer.</b> Karen (Coffeebreak) keeps all rights to this app, its designs, the Coffeebreak name and the Coffeebreak logo. Buyers and users may not copy, resell or make their own versions of this app or its designs. ${CB.esc(extraMarks || 'Spotify, Apple, Apple Music, iTunes and YouTube')} are trademarks of their respective owners. They are named only to describe what this app does. Coffeebreak is not affiliated with, endorsed by or sponsored by them. All other third-party names and trademarks belong to their owners. Your files and data stay on your own device.</p>
 <p class="links"><a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla</a><a href="https://www.starlink.com" target="_blank" rel="noopener">Starlink</a></p></div>`;
 
@@ -305,7 +305,7 @@ CB.tools = (function () {
   const eqBase = {Country: [2, 2, 1, 0, -1, 0, 2, 3, 2, 1], Pop: [3, 2, 1, 0, -1, 0, 1, 2, 3, 3], Acoustic: [1, 1, 2, 1, 0, 0, 1, 2, 2, 1], Rock: [4, 3, 1, 0, -1, 0, 2, 3, 3, 2], Ballad: [1, 2, 2, 1, 0, -1, 0, 1, 2, 2], Gospel: [2, 2, 2, 1, 0, 1, 2, 2, 1, 1], Folk: [0, 1, 2, 2, 1, 0, 1, 2, 1, 0], Dance: [6, 5, 3, 0, -1, -1, 1, 2, 3, 4], Blues: [3, 3, 2, 1, 0, 0, 1, 1, 0, -1], 'Lo-fi': [3, 3, 2, 1, 0, -1, -2, -3, -4, -5]};
   const styleTweak = [0, 1.5, 0.5, -0.5, 0, 0.5, 1, 0.5, 0, -1];
   function run(t, inp) {
-    const title = (inp.title || 'My New Song').trim(), artist = (inp.artist || 'Coffeebreak').trim(), link = (inp.link || 'https://coffeebreaks.itch.io').trim(), date = inp.date || new Date().toISOString().slice(0, 10);
+    const title = (inp.title || 'My New Song').trim(), artist = (inp.artist || 'Coffeebreak').trim(), link = (String(inp.link||'https://songwriterkaz.github.io/coffeebreak/').replace(/coffeebreaks\.itch\.io\/?/gi,'https://songwriterkaz.github.io/coffeebreak/')).trim(), date = inp.date || new Date().toISOString().slice(0, 10);
     const C = ctx[t.x], M = moods[t.m], S = styles[t.s]; const tagM = M.toLowerCase().replace(/[^a-z]/g, ''); const k = t.i;
     const hooks = ['Grab a coffee and press play', 'Written on a coffee break in Newcastle NSW', 'A new one from the heart', 'This song is for anyone who needs it today', 'Turn it up and sing along', 'Here is the story behind the words', 'Brewed slow, served warm', 'From my notebook to your playlist', 'Real words, real feelings', 'One more song for the road'];
     const out = {tool: t, text: ''};
@@ -320,8 +320,8 @@ CB.tools = (function () {
         out.text = base.concat(plat, extra.slice(t.s % 5, t.s % 5 + 4 + (t.s % 3))).join(' '); break; }
       case 'checklist': { const items = ['Master the final mix and check it on phone speakers', 'Cover art 3000 x 3000 px, no blurry text', 'Lyrics typed and checked', 'Songwriter and producer credits written down', 'ISRC code from your distributor', 'Pick the release date at least 3 weeks out', 'Upload to your distributor', 'Pitch to editorial playlists from your artist dashboard', 'Make a smart link page', 'Write 3 captions and pick hashtags', 'Film 3 short clips for ' + C, 'Email your fan list', 'Tell community radio stations', 'Update your bio and website', 'Plan a live stream for release week', 'Thank your listeners after release'];
         out.text = `${S} ${M} release checklist for "${title}" (${C} focus)\n\n` + items.slice(0, 10 + (t.s % 7)).map(x => '[ ] ' + x).join('\n'); break; }
-      case 'pitch': out.text = `Subject: ${M} song for your playlist: "${title}" by ${artist}\n\nHi,\n\nI am ${artist}, a songwriter from Newcastle NSW. I think "${title}" would suit your ${M.toLowerCase()} playlist. ${pick(['It is a warm, honest song with a strong chorus.', 'It tells a real story in under four minutes.', 'It has a slow build and a big, singable hook.', 'It sits well next to the songs you already feature.'], k)}\n\nListen: ${link}\nGenre: ${M}\nRelease date: ${date}\n\n${pick(['Thank you for your time and for supporting independent artists.', 'Thanks for listening, I really appreciate it.', 'No pressure at all, thanks for considering it.'], t.s)}\n\n${artist}\nhttps://coffeebreaks.itch.io`; break;
-      case 'fanemail': out.text = `Subject: ${pick(['My new song is here', 'Something new for your coffee break', '"' + title + '" is out now', 'A song I wrote for you'], t.s)}\n\nHi there,\n\n${pick(hooks, k + 3)}. My new ${M.toLowerCase()} song "${title}" is out ${date === new Date().toISOString().slice(0, 10) ? 'today' : 'on ' + date}.\n\nListen here: ${link}\n\n${pick(['If it means something to you, please share it with a friend.', 'Reply and tell me your favourite line, I read every message.', 'Adding it to your playlist helps more than you know.'], t.m)}\n\nThank you for listening,\n${artist}\nhttps://coffeebreaks.itch.io\n\nYou are getting this email because you joined my mailing list. Reply "unsubscribe" to stop.`; break;
+      case 'pitch': out.text = `Subject: ${M} song for your playlist: "${title}" by ${artist}\n\nHi,\n\nI am ${artist}, a songwriter from Newcastle NSW. I think "${title}" would suit your ${M.toLowerCase()} playlist. ${pick(['It is a warm, honest song with a strong chorus.', 'It tells a real story in under four minutes.', 'It has a slow build and a big, singable hook.', 'It sits well next to the songs you already feature.'], k)}\n\nListen: ${link}\nGenre: ${M}\nRelease date: ${date}\n\n${pick(['Thank you for your time and for supporting independent artists.', 'Thanks for listening, I really appreciate it.', 'No pressure at all, thanks for considering it.'], t.s)}\n\n${artist}`; break;
+      case 'fanemail': out.text = `Subject: ${pick(['My new song is here', 'Something new for your coffee break', '"' + title + '" is out now', 'A song I wrote for you'], t.s)}\n\nHi there,\n\n${pick(hooks, k + 3)}. My new ${M.toLowerCase()} song "${title}" is out ${date === new Date().toISOString().slice(0, 10) ? 'today' : 'on ' + date}.\n\nListen here: ${link}\n\n${pick(['If it means something to you, please share it with a friend.', 'Reply and tell me your favourite line, I read every message.', 'Adding it to your playlist helps more than you know.'], t.m)}\n\nThank you for listening,\n${artist}\n\nYou are getting this email because you joined my mailing list. Reply "unsubscribe" to stop.`; break;
       case 'schedule': { const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']; const times = ['7:30 AM', '12:15 PM', '5:30 PM', '7:00 PM', '8:30 PM']; const ideas = ['teaser clip', 'lyric card', 'story behind the song', 'acoustic snippet', 'fan question', 'studio photo', 'sing-along clip', 'thank you post', 'live Q and A', 'cover art reveal'];
         out.text = `${S} ${M} posting schedule for "${title}" on ${C} (Sydney time)\n\n` + days.map((d, j) => `${d} ${pick(times, j + t.s)}: ${pick(ideas, j + k)}`).join('\n') + `\n\nPost consistently, reply to comments, and always link ${link}`; break; }
       case 'lyric': { const im = {Country: ['dusty road', 'porch light', 'old guitar'], Pop: ['neon night', 'heartbeat', 'golden hour'], Acoustic: ['open window', 'quiet room', 'paper heart'], Rock: ['thunder', 'broken chains', 'loud town'], Ballad: ['empty chair', 'last dance', 'held breath'], Gospel: ['morning light', 'grace', 'higher ground'], Folk: ['river stone', 'harbour wind', 'old letters'], Dance: ['strobe light', 'midnight floor', 'pulse'], Blues: ['rain on tin', 'midnight train', 'whisky glass'], 'Lo-fi': ['rainy cafe', 'tape hiss', 'slow Sunday']}[M];
@@ -333,6 +333,7 @@ CB.tools = (function () {
         const pal = [['#2a1a10', '#d9a35b'], ['#0d1b2a', '#f0c27b'], ['#3a0d0d', '#ffd6a5'], ['#10291e', '#c8f7c5'], ['#1e1030', '#f5c2e7'], ['#0f0f0f', '#ffffff'], ['#33240f', '#ffe08a'], ['#102030', '#9ad1ff'], ['#2b1430', '#ffb3c6'], ['#14261f', '#ffd27f']][(t.m + t.s) % 10];
         out.thumb = {layout: t.s, bg: pal[0], fg: pal[1], title, artist, label: C}; out.text = `Thumbnail layout: ${layouts[t.s]}\nColours: ${pal[0]} background, ${pal[1]} text\nFor: ${C} (${M})\nTitle: ${title}`; break; }
     }
+    if(t.cat==='pitch'||t.cat==='fanemail') out.text=(function(text){var n=0;return String(text).replace(/https:\/\/songwriterkaz\.github\.io\/coffeebreak(?!\/[\w.-])\/?/g,function(m){n++;return n===1?m:''})})(out.text);
     return out;
   }
   function drawThumb(cv, th) {
@@ -355,18 +356,18 @@ CB.tools = (function () {
 /* Creator Tools UI. opts: {mount, onApplyEQ, onApplyThumb, defaults:()=>({title,link}), songs:()=>[titles]} */
 CB.mountTools = function (opts) {
   const T = CB.tools, el = opts.mount; let page = 60, filtered = T.list, cat = 'all';
-  const st = CB.load('tools', {title: '', artist: 'Coffeebreak', link: 'https://coffeebreaks.itch.io', date: '', fav: [], q: ''});
+  const st = CB.load('tools', {title: '', artist: 'Coffeebreak', link: 'https://songwriterkaz.github.io/coffeebreak/', date: '', fav: [], q: ''}); if(/coffeebreaks\.itch\.io/i.test(st.link||'')) st.link='https://songwriterkaz.github.io/coffeebreak/';
   el.innerHTML = `<div class="hero"><h1>Creator Tools</h1><p class="muted">${T.TOTAL.toLocaleString('en-AU')} tools for real promotion: promo planners, captions, hashtags, release checklists, playlist pitches, fan emails, posting schedules, lyric helpers, EQ presets and thumbnail layouts.</p>
   <div class="notice">Real promotion only. These tools never create fake streams, plays, views or followers. Buying fake streams breaks the rules of every streaming service.</div></div>
   <div class="two"><div class="card"><h3>Your song</h3><label>Song title</label><input id="tlTitle" list="tlSongs" placeholder="Song title"><datalist id="tlSongs"></datalist>
-  <div class="two"><div><label>Artist</label><input id="tlArtist"></div><div><label>Release date</label><input id="tlDate" type="date"></div></div><label>Link (smart link or itch page)</label><input id="tlLink"></div>
+  <div class="two"><div><label>Artist</label><input id="tlArtist"></div><div><label>Release date</label><input id="tlDate" type="date"></div></div><label>Link (smart link or page)</label><input id="tlLink"></div>
   <div class="card"><h3>Result</h3><div id="tlOut" class="out muted">Pick a tool and press its button. The result shows here.</div><canvas id="tlCanvas" width="1280" height="720" style="width:100%;display:none;border-radius:10px;margin-top:8px"></canvas>
   <div class="row" style="margin-top:8px"><button id="tlCopy">Copy result</button><button id="tlFavBtn">Save to My Toolkit</button><button id="tlPng" style="display:none">Download thumbnail PNG</button></div></div></div>
   <h2>Find a tool</h2><input id="tlSearch" placeholder="Search 12,000 tools, for example: country caption tiktok">
   <div class="chips" id="tlChips"></div><p class="small muted" id="tlCount"></p><div class="tools-list card" id="tlList" style="padding:0"></div>
   <div class="row" style="margin-top:10px"><button id="tlMore">Show more</button></div><h2>My Toolkit</h2><div id="tlFav" class="list"></div>`;
   const $ = s => CB.$(s, el); let last = null;
-  $('#tlTitle').value = st.title || (opts.defaults ? opts.defaults().title : ''); $('#tlArtist').value = st.artist || 'Coffeebreak'; $('#tlLink').value = st.link || 'https://coffeebreaks.itch.io'; $('#tlDate').value = st.date || ''; $('#tlSearch').value = st.q || '';
+  $('#tlTitle').value = st.title || (opts.defaults ? opts.defaults().title : ''); $('#tlArtist').value = st.artist || 'Coffeebreak'; $('#tlLink').value = st.link || 'https://songwriterkaz.github.io/coffeebreak/'; $('#tlDate').value = st.date || ''; $('#tlSearch').value = st.q || '';
   const persist = () => { st.title = $('#tlTitle').value; st.artist = $('#tlArtist').value; st.link = $('#tlLink').value; st.date = $('#tlDate').value; st.q = $('#tlSearch').value; CB.save('tools', st); };
   ['#tlTitle', '#tlArtist', '#tlLink', '#tlDate'].forEach(s => $(s).addEventListener('change', persist));
   $('#tlChips').innerHTML = `<button data-c="all" class="on">All</button>` + T.cats.map(c => `<button data-c="${c.id}">${c.name}s</button>`).join('');
@@ -420,10 +421,10 @@ const SHOWS = [
  {name: 'Drive Time Engine', from: 17, to: 20, host: 'DJ Coffeebreak', albums: ['Restless Engine', 'Coffeebreak Sessions', 'After Dark'], blurb: 'Fast songs for the drive home. Windows down.'},
  {name: 'After Dark', from: 20, to: 24, host: 'DJ Coffeebreak', albums: ['After Dark', 'Coffeebreak Sessions'], blurb: 'Late-night songs with a bit of heat.'}];
 const APPS = [
- ['Coffeebreak Music Hub', 'https://coffeebreaks.itch.io/coffeebreak-music-hub', 'Stream, Music Store and TV together in one app.'],
- ['Coffeebreak Stream', 'https://coffeebreaks.itch.io/coffeebreak-stream', 'Free music player with playlists, lyrics, equalizer and a VR lounge.'],
- ['Coffeebreak Music Store', 'https://coffeebreaks.itch.io/coffeebreak-music-store-2', 'Hear and buy Coffeebreak songs and albums by PayID.'],
- ['Coffeebreak TV', 'https://coffeebreaks.itch.io/coffeebreak-tv', 'Free video channel with Coffeebreak music videos and a VR cinema.']];
+ ['Coffeebreak Music Hub', 'https://songwriterkaz.github.io/coffeebreak/', 'Stream, Music Store and TV together in one app.'],
+ ['Coffeebreak Stream', 'https://songwriterkaz.github.io/coffeebreak/', 'Free music player with playlists, lyrics, equalizer and a VR lounge.'],
+ ['Coffeebreak Music Store', 'https://songwriterkaz.github.io/coffeebreak/', 'Hear and buy Coffeebreak songs and albums by PayID.'],
+ ['Coffeebreak TV', 'https://songwriterkaz.github.io/coffeebreak/', 'Free video channel with Coffeebreak music videos and a VR cinema.']];
 const PAY = 'Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com';
 const PROMOS = [['spot30', '30-second promo spot, played 5 times', 15], ['day', 'Sponsor a full day of shows', 40], ['show', 'Sponsor one show for a week', 60]];
 const au = $('#au');
@@ -529,7 +530,7 @@ function renderPay() { const log = CB.load('pay', []); $('#payLog').innerHTML = 
 $('#tipBtn').onclick = () => payRef('tip', tipAmt, 'Tip for Coffeebreak Radio' + ($('#tipName').value.trim() ? ' from ' + $('#tipName').value.trim() : ''));
 $('#promoBtn').onclick = () => { const n = $('#promoName').value.trim(); if (!n) return CB.toast('Add your business or artist name'); const p = PROMOS.find(x => x[0] === promo); payRef('promo', p[2], p[1] + ' for ' + n + ($('#promoMsg').value.trim() ? ': ' + $('#promoMsg').value.trim() : '')); };
 $('#copyPay').onclick = () => CB.copy('darkokaz@gmx.com');
-$('#appGrid').innerHTML = APPS.map(a => `<div class="card"><div class="cover" style="background:${CB.grad(a[0])};height:90px;border-radius:16px"></div><h3>${esc(a[0])}</h3><p class="muted small">${esc(a[2])}</p><a href="${a[1]}" target="_blank" rel="noopener"><button class="primary">Open on itch</button></a></div>`).join('');
+$('#appGrid').innerHTML = APPS.map(a => `<div class="card"><div class="cover" style="background:${CB.grad(a[0])};height:90px;border-radius:16px"></div><h3>${esc(a[0])}</h3><p class="muted small">${esc(a[2])}</p><a href="${a[1]}" target="_blank" rel="noopener"><button class="primary">Open</button></a></div>`).join('');
 /* controls */
 function tune() { audioGraph(); S.on = true; $('#tuneIn').textContent = 'On Air'; if (!S.cur || au.ended) next(); else au.play(); }
 $('#tuneIn').onclick = tune;
@@ -606,7 +607,7 @@ CB.vr = (function () {
 })();
 
 const FOOT = `<div class="foot">
-<p><b>Coffeebreak Radio</b> by Coffeebreak (Karen), songwriter from Newcastle NSW, writing catchy pop, country, R&amp;B and rock songs. More apps and music: <a href="https://coffeebreaks.itch.io" target="_blank" rel="noopener">coffeebreaks.itch.io</a></p>
+<p><b>Coffeebreak Radio</b> by Coffeebreak (Karen), songwriter from Newcastle NSW, writing catchy pop, country, R&amp;B and rock songs. More apps and music: <a href="https://songwriterkaz.github.io/coffeebreak/" target="_blank" rel="noopener">songwriterkaz.github.io/coffeebreak</a></p>
 <p id="disclaimer">Disclaimer: Karen keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical items they bought but may not copy or make their own versions. Third-party brands named belong to their owners and are used only to describe items.</p>
 <p class="small muted">Spotify, Apple, Apple Music, iTunes, YouTube, Teachers Mutual Bank, PayID, Tesla and Starlink are trademarks of their respective owners. They are named only to describe what this app does. Coffeebreak is not affiliated with, endorsed by or sponsored by them. three.js is MIT licensed and the Baloo 2 font is SIL OFL.</p>
 <p class="links"><a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla</a><a href="https://www.starlink.com" target="_blank" rel="noopener">Starlink</a></p></div>`;

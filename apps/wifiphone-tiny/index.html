@@ -29,7 +29,7 @@ small{font-size:11px;display:block;margin:8px 0;opacity:.85}h3{margin:6px 0}
 <section class="s" id="s3"><select id="to"></select><div id="log"></div><textarea id="tx" rows="2" placeholder="Message"></textarea><button class="b" id="snd">Send</button></section>
 <section class="s" id="s4"><h3>Social</h3><div class="soc" id="soc"></div></section>
 <section class="s" id="s5"><h3>Me</h3><input id="myn" placeholder="My name"><div style="text-align:center">My number <b id="mn2"></b></div><canvas id="qr"></canvas>
-<p><a href="https://coffeebreaks.itch.io" target="_blank" rel="noopener">Real Coffeebreak phones available</a></p>
+<p><a href="https://songwriterkaz.github.io/coffeebreak/" target="_blank" rel="noopener">Real Coffeebreak phones available</a></p>
 <small><b>Disclaimer.</b> Coffeebreak WiFi Phone Tiny is an app that needs WiFi or internet. It is not a mobile SIM and has no real phone number. It cannot call 000 or any emergency service, so always keep a real phone for emergencies. Calls go device to device and may not connect on some networks. Social buttons just open those apps, which belong to their owners.</small>
 <small><b>Rights.</b> &copy; Coffeebreak. Coffeebreak keeps all rights to this product, its designs, app, name and logo. Buyers and fans may resell the items they bought, but may not copy the designs or the app, or make or sell their own versions.</small></section>
 </main>
@@ -74,7 +74,7 @@ let ht,held=0;const one=$('one');
 one.onpointerdown=()=>{held=0;ht=setTimeout(async()=>{held=1;if(cur)return;one.className='big talk';one.textContent='Talking';await call($('fav').value,0,1)},500)};
 one.onpointerup=one.onpointercancel=()=>{clearTimeout(ht);if(held){held=0;end();return}};
 one.onclick=()=>{if(held)return;cur?end():call($('fav').value,0)};
-$('soc').innerHTML=[['Telegram','https://t.me'],['TikTok','https://www.tiktok.com'],['YouTube','https://www.youtube.com/@coffeebreakTVSERIES'],['Google Chat','https://chat.google.com'],['WhatsApp','https://wa.me'],['Messenger','https://m.me'],['Instagram','https://instagram.com'],['X','https://x.com'],['Snapchat','https://snapchat.com'],['Discord','https://discord.com/app'],['Facebook','https://facebook.com'],['itch','https://coffeebreaks.itch.io']].map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
+$('soc').innerHTML=[['Telegram','https://t.me'],['TikTok','https://www.tiktok.com'],['YouTube','https://www.youtube.com/@coffeebreakTVSERIES'],['Google Chat','https://chat.google.com'],['WhatsApp','https://wa.me'],['Messenger','https://m.me'],['Instagram','https://instagram.com'],['X','https://x.com'],['Snapchat','https://snapchat.com'],['Discord','https://discord.com/app'],['Facebook','https://facebook.com'],['itch','https://songwriterkaz.github.io/coffeebreak/']].map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
 /* tiny QR: byte mode, ECC L, versions 1-5, mask 0 */
 function qr(t){const d=[...new TextEncoder().encode(t)],V=[[19,7],[34,10],[55,15],[80,20],[108,26]];let v=V.findIndex(x=>x[0]>=d.length+2);const [D,E]=V[v];v++;const N=17+4*v;
 let b=[];const p=(x,n)=>{for(let i=n;i--;)b.push(x>>i&1)};p(4,4);p(d.length,8);d.forEach(x=>p(x,8));p(0,Math.min(4,D*8-b.length));while(b.length%8)b.push(0);

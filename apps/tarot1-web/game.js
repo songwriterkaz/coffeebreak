@@ -108,7 +108,7 @@ moon:{n:'Moon Phases',d:'Six cards following the moon’s cycle.',p:[['New Moon:
 const M=$('main');let cur=null;
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('sel',x===b));view(b.dataset.v)});
 function view(v){G.state=v;({home,deck:deckView,journal}[v])()}
-function lockMsg_old(){alert('This spread is in the full Coffeebreak Mystic Tarot ($4.99): all 78 cards, Love, Career, Yes/No, Celtic Cross and Moon spreads, plus PNG saving. Get it at coffeebreaks.itch.io/coffeebreak-mystic-tarot')}
+function lockMsg_old(){alert('This spread is in the full Coffeebreak Mystic Tarot ($4.99): all 78 cards, Love, Career, Yes/No, Celtic Cross and Moon spreads, plus PNG saving. Get it at https://songwriterkaz.github.io/coffeebreak/apps/mystic-tarot/')}
 
 const today=()=>new Date().toISOString().slice(0,10);
 function payBox(k){const o=document.createElement('div');o.id='payBox';o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center';
@@ -164,7 +164,7 @@ async function png(r){if(DEMO){lockMsg();return}const sp=SPREADS[r.k],s=summariz
  x.fillStyle=GOLD;x.textAlign='center';x.font='38px Georgia';x.fillText('Coffeebreak Tarot $1 Readings · '+sp.n,W/2,58);x.font='italic 20px Georgia';x.fillStyle='#f3e6c8';x.fillText((r.q?'“'+r.q+'”  ·  ':'')+new Date(r.date).toLocaleDateString('en-AU'),W/2,92);
  const x0=(W-n*(cw+14)+14)/2;for(let i=0;i<n;i++){const c=byId(r.cards[i].id),im=await img(cardSVG(c));const cx=x0+i*(cw+14);x.save();if(r.cards[i].rev){x.translate(cx+cw/2,120+ch/2);x.rotate(Math.PI);x.translate(-(cx+cw/2),-(120+ch/2))}if(im)x.drawImage(im,cx,120,cw,ch);x.restore()}
  x.textAlign='left';let y=150+ch;L.forEach(([t,hd])=>{x.font=hd?'bold 21px Georgia':'20px Georgia';x.fillStyle=hd?GOLD:'#f3e6c8';x.fillText(t,50,y);y+=28});
- x.font='14px Georgia';x.fillStyle='#cbb8e0';x.textAlign='center';x.fillText('For entertainment and reflection only · coffeebreaks.itch.io',W/2,cv.height-24);
+ x.font='14px Georgia';x.fillStyle='#cbb8e0';x.textAlign='center';x.fillText('For entertainment and reflection only · songwriterkaz.github.io/coffeebreak',W/2,cv.height-24);
  const a=document.createElement('a');a.download='tarot1-'+r.k+'.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();window.LAST_PNG=a.href.length}
 function deckView(){const p=pool();M.innerHTML=`<h2>The Deck (${p.length} cards)</h2>${DEMO?'<p style="color:#cbb8e0">Demo shows the 22 Major Arcana. The full app has all 78.</p>':''}<div class="grid">${p.map(c=>`<div class="mini" data-id="${c.id}">${cardSVG(c)}<div>${c.n}</div></div>`).join('')}</div>`;
  M.querySelectorAll('.mini').forEach(e=>e.onclick=()=>{const c=byId(e.dataset.id),m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box">${cardSVG(c)}<div style="flex:1;min-width:220px"><h2>${c.n}</h2><p><b style="color:${GOLD}">Upright:</b> ${c.up}</p><p><b style="color:${GOLD}">Reversed:</b> ${c.rv}</p><button>Close</button></div></div>`;m.onclick=ev=>{if(ev.target===m||ev.target.tagName==='BUTTON')m.remove()};document.body.appendChild(m)})}

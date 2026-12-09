@@ -27,9 +27,9 @@ footer{max-width:1100px;margin:auto;padding:16px;font-size:12px;opacity:.85}
 <p>My name is Karen and I write and release music as Coffeebreak, a songwriter and creator from Newcastle NSW. I would love to write a song just for you.</p>
 <p>Tell me the names, the occasion and the story, and I will turn it into a personalised country or pop song. Birthdays, weddings, anniversaries, apologies (the "I ate your last Tim Tam" kind), retirements, and yes, songs about your dog who thinks he is a person. I am an APRA AMCOS member, and every song comes with a proper audio file and lyric sheet.</p>
 <p>Then make your own film clip for it right here with the free Film Clip Generator below.</p>
-<p>You can find more of my work at <a href="https://coffeebreaks.itch.io">https://coffeebreaks.itch.io</a>, and hear my songs below.</p>
+<p>You can find more of my work at <a href="https://songwriterkaz.github.io/coffeebreak/">https://songwriterkaz.github.io/coffeebreak/</a>, and hear my songs below.</p>
 <p>Thank you for listening.</p>
-<p>Karen<br>Coffeebreak songwriter and creator from Newcastle NSW<br>songwriterkaz@gmail.com<br><a href="https://coffeebreaks.itch.io">https://coffeebreaks.itch.io</a></p>
+<p>Karen<br>Coffeebreak songwriter and creator from Newcastle NSW<br>songwriterkaz@gmail.com<br><a href="https://songwriterkaz.github.io/coffeebreak/">https://songwriterkaz.github.io/coffeebreak/</a></p>
 </div></section>
 
 <section><h2>Pick your cup size</h2><div class="tiers">
@@ -78,7 +78,7 @@ footer{max-width:1100px;margin:auto;padding:16px;font-size:12px;opacity:.85}
 
 <section><h2>The fine print</h2><p>Karen (Coffeebreak) keeps all rights to every song she writes. Buyers get personal use: play it, share it with family and friends, post it on your socials and use it in your own film clip. No resale of the recording and no making your own versions unless agreed with Karen in writing.</p></section>
 </main>
-<footer>Coffeebreak songwriter and creator from Newcastle NSW. <a href="https://coffeebreaks.itch.io" style="color:#e8b37a">https://coffeebreaks.itch.io</a> · songwriterkaz@gmail.com</footer>
+<footer>Coffeebreak songwriter and creator from Newcastle NSW. <a href="https://songwriterkaz.github.io/coffeebreak/" style="color:#e8b37a">https://songwriterkaz.github.io/coffeebreak/</a> · songwriterkaz@gmail.com</footer>
 <script>
 const $=id=>document.getElementById(id);
 function order(){const s=`Subject: Custom song order, ${$('o_occ').value} for ${$('o_for').value}
@@ -132,7 +132,7 @@ function frame(t,dur,level){const W=cv.width,H=cv.height,st=$('f_style').value;
   if(st==='karaoke'){cx.save();cx.beginPath();cx.rect(W*.05,y-fs*1.2,W*.9*p,fs*1.6);cx.clip();wrapFill(ln,W/2,y,W*.9,fs,'#e8b37a');cx.restore();if(next){cx.font=`${fs*.6}px system-ui`;cx.fillStyle='rgba(255,255,255,.6)';cx.fillText(next,W/2,y+fs*1.1)}}
   cx.textAlign='left'}
  const ls=Math.min(W,H)*.1;if(logo.complete&&logo.naturalWidth){cx.globalAlpha=.8;cx.drawImage(logo,W-ls-16,H-ls-16,ls,ls*logo.naturalHeight/logo.naturalWidth);cx.globalAlpha=1}
- cx.font=`${Math.round(ls*.22)}px system-ui`;cx.fillStyle='rgba(255,255,255,.8)';cx.fillText('coffeebreaks.itch.io',16,H-16)}
+ cx.font=`${Math.round(ls*.22)}px system-ui`;cx.fillStyle='rgba(255,255,255,.8)';cx.fillText('songwriterkaz.github.io/coffeebreak',16,H-16)}
 function wrapFill(s,x,y,mw,fs,col){cx.fillStyle=col;cx.lineWidth=fs*.08;cx.strokeStyle='#000';if(cx.measureText(s).width<=mw){cx.strokeText(s,x,y);cx.fillText(s,x,y);return}const w=s.split(' '),h=Math.ceil(w.length/2),a=w.slice(0,h).join(' '),b=w.slice(h).join(' ');cx.strokeText(a,x,y-fs*.5);cx.fillText(a,x,y-fs*.5);cx.strokeText(b,x,y+fs*.5);cx.fillText(b,x,y+fs*.5)}
 async function render(){if(running)return;const a=getAudio();if(!a){alert('Load a song first');return}
  if(!window.testOverride)await loadMedia();else media=window.testOverride.media;

@@ -1,5 +1,5 @@
 Coffeebreak Boards
-by Karen at Coffeebreak - https://coffeebreaks.itch.io
+by Karen at Coffeebreak - https://songwriterkaz.github.io/coffeebreak/
 
 A work board app that runs in your browser and works offline.
 Open index.html to start. Your boards save in this browser only.

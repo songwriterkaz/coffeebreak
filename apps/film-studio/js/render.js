@@ -206,8 +206,8 @@
       const logo = CB.logoImg;
       let x = W - m;
       ctx.globalAlpha = 0.8; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = px * 0.3;
-      ctx.fillStyle = '#ffd6e6'; ctx.fillText('coffeebreaks.itch.io', x, H - m);
-      if (logo && logo.complete && logo.naturalWidth) { const w = ctx.measureText('coffeebreaks.itch.io').width; ctx.drawImage(logo, x - w - px * 1.5, H - m - px * 1.2, px * 1.2, px * 1.2); }
+      ctx.fillStyle = '#ffd6e6'; ctx.fillText('songwriterkaz.github.io/coffeebreak', x, H - m);
+      if (logo && logo.complete && logo.naturalWidth) { const w = ctx.measureText('songwriterkaz.github.io/coffeebreak').width; ctx.drawImage(logo, x - w - px * 1.5, H - m - px * 1.2, px * 1.2, px * 1.2); }
     }
     ctx.restore();
   };

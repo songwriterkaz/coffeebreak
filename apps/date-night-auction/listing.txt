@@ -23,13 +23,13 @@ Please read this first, it is an honest description of what the app is
 - The countdown on a guest's screen uses that device's own clock. The organiser decides which bids count, using the closing time in the organiser's setup.
 - Nobody's profile or photo is collected. Guests use a nickname. No contact details are collected from guests.
 - Some links are marked with an asterisk. Those sites block automatic checking, or could only be confirmed by web search on 23 October 2026. They are real sites. If a page does not open, go to the home page and search from there.
-- On itch.io the page runs inside a frame, so a share link must use the address of the frame itself. The organiser should open the link on another device to test it before sharing. There is an advanced field in Setup for this.
+- the page runs inside a frame, so a share link must use the address of the frame itself. The organiser should open the link on another device to test it before sharing. There is an advanced field in Setup for this.
 
 Unofficial. Not affiliated with, endorsed by or sponsored by the ACNC, NSW Fair Trading or any charity, venue or business named in the examples. All businesses, experiences and names in the starter examples are made up.
 
 Karen O'Brien (Coffeebreak) keeps all rights to the app, design, name and logo. People may use the app to run their own fundraiser but may not copy it or make their own versions of the app.
 
-More from Coffeebreak: https://coffeebreaks.itch.io
+More from Coffeebreak: https://songwriterkaz.github.io/coffeebreak/
 
 TAGS
 auction, charity, fundraiser, date night, pledge, certificate, australia, nsw, no-ads, offline, accessible

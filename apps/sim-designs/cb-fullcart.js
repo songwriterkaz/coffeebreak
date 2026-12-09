@@ -36,7 +36,7 @@ function render(co){
  var L=d.querySelector("#cbc-items"),F=d.querySelector("#cbc-f");
  if(!cart.length){L.innerHTML='<p style="text-align:center;margin-top:30px">Your cart is empty.</p>';F.innerHTML='<div class="t">Total $0.00 AUD</div>';return}
  L.innerHTML=cart.map(function(i,k){return '<div class="cbc-i"><b>'+esc(i.name)+'</b>'+(i.opt?'<div>'+esc(i.opt)+'</div>':'')+'<div>'+m(i.price)+' AUD each</div><div class="r"><button data-k="'+k+'" data-a="-1" aria-label="Less">−</button><span class="q">'+i.qty+'</span><button data-k="'+k+'" data-a="1" aria-label="More">+</button><button class="rm" data-k="'+k+'" data-a="rm">Remove</button></div></div>'}).join("");
- F.innerHTML='<div>Items '+m(total())+'<br>Shipping (Australia) '+m(ship())+'</div><div class="t">Total '+m(total()+ship())+' AUD</div><button class="cbc-b" id="cbc-go" type="button">Checkout</button><div id="cbc-co"></div>'+(cart.some(function(i){return i.itch})?'<div class="cbc-note">Card payments happen on itch.io. This shop never sees your card.</div>':'');
+ F.innerHTML='<div>Items '+m(total())+'<br>Shipping (Australia) '+m(ship())+'</div><div class="t">Total '+m(total()+ship())+' AUD</div><button class="cbc-b" id="cbc-go" type="button">Checkout</button><div id="cbc-co"></div>'+(cart.some(function(i){return i.itch})?'<div class="cbc-note">Card payments happen. This shop never sees your card.</div>':'');
  F.querySelector("#cbc-go").onclick=checkout;
 }
 d.addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b)return;var k=+b.dataset.k,a=b.dataset.a;

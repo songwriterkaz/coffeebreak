@@ -61,7 +61,7 @@ async function record(){ if(T.rec)return stopRec(); const c=AC(); await ensureWo
  if(T.playing)stop(); const items=[];
  try{ for(const t of armed.filter(t=>t.kind==='audio')){ const st=await getStream(t.input); const src=c.createMediaStreamSource(st); const node=new AudioWorkletNode(c,'cbx-rec'); const z=c.createGain(); z.gain.value=0; src.connect(node); node.connect(z); z.connect(c.destination);
    const it={t,node,src,chunks:[[],[]]}; node.port.onmessage=e=>{it.chunks[0].push(e.data[0]);it.chunks[1].push(e.data[1])}; if(t.mon){const mg=c.createGain();mg.gain.value=0.9;src.connect(mg);mg.connect(c.destination);it.mon=mg} items.push(it); } }
- catch(e){ return toast('Microphone not available: '+e.message+'. Inside itch, tap Rec again after allowing the microphone.',5000); }
+ catch(e){ return toast('Microphone not available: '+e.message+'. Tap Rec again after allowing the microphone.',5000); }
  if(P.punch&&P.loop.on&&T.pos>P.loop.s)T.pos=Math.max(0,P.loop.s-P.sig);
  T.rec={items,recT:c.currentTime,midi:[],held:{},midiTracks:armed.filter(t=>t.kind==='midi')}; $('#bRec').classList.add('on'); renderHeads(); await play({count:prefs.count}); }
 async function stopRec(){ const R=T.rec; if(!R)return; const endB=curBeat(); T.rec=null; stop(); $('#bRec').classList.remove('on'); const c=ctx,sr=c.sampleRate;

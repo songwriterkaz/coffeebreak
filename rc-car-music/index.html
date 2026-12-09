@@ -9,13 +9,13 @@ footer{background:#ffb6d9;padding:12px;font-size:13px}
 input,textarea,select{width:95%;padding:6px;margin:4px 0;border:1px solid #f8a;border-radius:6px}
 canvas{display:block;margin:auto;max-width:100%;background:#fff0f7;border-radius:12px;touch-action:none}.pad{text-align:center}.pad button{width:70px;height:50px;font-size:20px}</style><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<header><img src="cb-logo.png" alt="Coffeebreak logo"><h1>Coffeebreak RC Car Music</h1></header><div class="banner">Full version $5. Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com | <a href="https://coffeebreaks.itch.io">https://coffeebreaks.itch.io</a></div>
+<header><img src="cb-logo.png" alt="Coffeebreak logo"><h1>Coffeebreak RC Car Music</h1></header><div class="banner">Full version $5. Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com | <a href="https://songwriterkaz.github.io/coffeebreak/">https://songwriterkaz.github.io/coffeebreak/</a></div>
 <div class="card" style="text-align:center">Track: <select id="trk" style="width:auto"><option value="0">Pink Pop</option><option value="1">Coffee Funk</option><option value="2">Night Drive</option></select>
 <button id="start" onclick="start()">Start</button> Score: <b id="sc">0</b> | Laps: <b id="lp">0</b> | Beat layers: <b id="bl">0</b></div>
 <canvas id="c" width="640" height="420"></canvas>
 <div class="pad"><button data-k="ArrowUp">&#9650;</button><br><button data-k="ArrowLeft">&#9664;</button><button data-k="ArrowDown">&#9660;</button><button data-k="ArrowRight">&#9654;</button></div>
 <p class="card">Arrow keys or WASD to drive, or use the touch pad. Collect music notes. Each lap through the finish line adds a beat layer.</p>
-<footer><p><b>Disclaimer:</b> Karen O&#39;Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical items they bought but may not copy them. No ownership is claimed of any third-party brands named.</p><p><a href="https://www.tesla.com">Tesla</a> | <a href="https://www.starlink.com">Starlink</a> | <a href="https://coffeebreaks.itch.io">coffeebreaks.itch.io</a></p></footer>
+<footer><p><b>Disclaimer:</b> Karen O&#39;Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical items they bought but may not copy them. No ownership is claimed of any third-party brands named.</p><p><a href="https://www.tesla.com">Tesla</a> | <a href="https://www.starlink.com">Starlink</a> | <a href="https://songwriterkaz.github.io/coffeebreak/">songwriterkaz.github.io/coffeebreak</a></p></footer>
 <script>
 const cv=c,x=cv.getContext('2d'),W=640,H=420,cx=320,cy=210,RX=230,RY=140,TW=70;
 const T=[{n:[261.6,329.6,392,523.3],bpm:110,w:'triangle'},{n:[196,246.9,293.7,392],bpm:96,w:'square'},{n:[220,261.6,329.6,440],bpm:124,w:'sawtooth'}];

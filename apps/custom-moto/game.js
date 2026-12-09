@@ -103,7 +103,7 @@ function sheetCanvas(){const cv=document.createElement('canvas');cv.width=1600;c
  g.fillStyle='#e75480';g.font='bold 42px Georgia';g.fillText('Coffeebreak Custom Moto — Spec Sheet',40,64);const b=document.createElement('canvas');b.width=1020;b.height=630;bike(b.getContext('2d'),1020,630);g.drawImage(b,30,100);
  g.fillStyle='#222';g.font='20px Georgia';let y=130;summary().split('\n').slice(1,15).forEach(l=>{g.fillText(l.slice(0,48),1080,y);y+=34});
  g.fillStyle='#6d1f33';g.font='italic 18px Georgia';['Concept only. Final design, parts, price and timeline are set by the builder\'s written quote.','The builder builds, arranges certification/registration (ADR / VSCCS where needed) and delivers.','Coffeebreak passes your request on and does not sell or deliver motorcycles itself.'].forEach((l,i)=>g.fillText(l,40,800+i*34));
- g.fillStyle='#888';g.font='14px Georgia';g.fillText('Created '+new Date().toLocaleDateString()+' · coffeebreaks.itch.io',40,970);return cv}
+ g.fillStyle='#888';g.font='14px Georgia';g.fillText('Created '+new Date().toLocaleDateString()+' · songwriterkaz.github.io/coffeebreak',40,970);return cv}
 function exportSheet(){if(D){window.demoEnd&&window.demoEnd('The spec sheet PNG is in the full <b>Coffeebreak Custom Moto</b>.');return}const a=document.createElement('a');a.download='coffeebreak-custom-moto-spec.png';a.href=sheetCanvas().toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();say('Spec sheet saved')}
 function locked(k,v){return D&&DEMO_OK[k]&&!DEMO_OK[k].includes(v)}
 function draw(){const s=d();

@@ -117,7 +117,7 @@ var HELP = {
 
 function demoNote(){return '<p class="muted" style="font-size:.78rem">Concept demo by Coffeebreak - not a government service, not affiliated with myGov, Services Australia, Medicare, NDIA or Centrelink. Sample data only.</p>';}
 function back(href,label){return '<a class="btn ghost" href="'+href+'" style="width:auto">← '+(label||'Back')+'</a>';}
-function lockedCard(name){return '<div class="card locked"><h2>🔒 '+name+' is in the full version</h2><p>This free sample shows Home, Centrelink, Messages and Easy settings. The full Coffeebreak Easy Services demo includes every Medicare and NDIS screen.</p><a class="btn" href="https://coffeebreaks.itch.io" target="_blank" rel="noopener">Get the full version on itch</a></div>';}
+function lockedCard(name){return '<div class="card locked"><h2>🔒 '+name+' is in the full version</h2><p>This free sample shows Home, Centrelink, Messages and Easy settings. The full Coffeebreak Easy Services demo includes every Medicare and NDIS screen.</p><a class="btn" href="https://songwriterkaz.github.io/coffeebreak/" target="_blank" rel="noopener">Get the full version</a></div>';}
 function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('show');},2600);}
 
 var V = {};

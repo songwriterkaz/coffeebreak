@@ -151,7 +151,7 @@ function render(){cx.fillStyle='#24101a';cx.fillRect(0,0,cv.width,cv.height);var
   var ids=Object.keys(ph.outfit).sort(function(a,b){return LAYER[byId(a).c]-LAYER[byId(b).c]});ids.forEach(function(id){try{drawItem(byId(id),ph.outfit[id],ph)}catch(e){console.warn(e)}});
   if($('showPts').checked&&!G.exporting&&photos.indexOf(ph)==cur){PT.forEach(function(k){var p=ph.pts[k];cx.beginPath();cx.arc(p[0],p[1],9,0,7);cx.fillStyle='rgba(232,160,176,.85)';cx.fill();cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke()})}
   if(n>1){cx.fillStyle='#e8a0b0';cx.font='bold 26px Georgia';cx.fillText(photos.indexOf(ph)?'B':'A',i*cv.width/n+14,36)}});
- if(G.exporting){cx.fillStyle='rgba(18,6,12,.6)';cx.fillRect(0,cv.height-34,cv.width,34);cx.fillStyle='#ffe9c7';cx.font='18px Georgia';cx.fillText('👗 Made with Coffeebreak Fashion Swap · coffeebreaks.itch.io',12,cv.height-11)}}
+ if(G.exporting){cx.fillStyle='rgba(18,6,12,.6)';cx.fillRect(0,cv.height-34,cv.width,34);cx.fillStyle='#ffe9c7';cx.font='18px Georgia';cx.fillText('👗 Made with Coffeebreak Fashion Swap · songwriterkaz.github.io/coffeebreak',12,cv.height-11)}}
 // ---- point dragging ----
 var drag=null;function cpos(e){var b=cv.getBoundingClientRect();return [(e.clientX-b.left)*cv.width/b.width,(e.clientY-b.top)*cv.height/b.height]}
 cv.addEventListener('pointerdown',function(e){var p=cpos(e),ph=photos[cur];if(!ph||!ph.pts||!ph.rect)return;var best=null,bd=30;PT.forEach(function(k){var d=Math.hypot(ph.pts[k][0]-p[0],ph.pts[k][1]-p[1]);if(d<bd){bd=d;best=k}});if(best){drag=best;cv.setPointerCapture(e.pointerId)}});

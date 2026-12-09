@@ -9,4 +9,4 @@ A mindset and motivation tool. It doesn't guarantee money. Your actions make the
 
 Karen O'Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell the physical products they bought, but may not copy them or make their own versions. Third-party trademarks belong to their owners.
 AI disclosure: made with the help of AI tools.
-More: https://coffeebreaks.itch.io | Tesla: https://www.tesla.com | Starlink: https://www.starlink.com
+More: https://songwriterkaz.github.io/coffeebreak/ | Tesla: https://www.tesla.com | Starlink: https://www.starlink.com

@@ -54,7 +54,7 @@ BRANDING AND RIGHTS
 Coffeebreak logo (logo.png). Coffeebreak keeps all rights to its products,
 designs, apps, name and logo. Fans may not copy this app or make their own
 versions of it. Uber Eats is a trademark of its owner and is not affiliated with
-Coffeebreak. More from Coffeebreak: https://coffeebreaks.itch.io
+Coffeebreak. More from Coffeebreak: https://songwriterkaz.github.io/coffeebreak/
 
 FILES
 index.html   the whole app (plain HTML, CSS and JS, works offline)

@@ -79,8 +79,8 @@ function makeBoard(){const cv=document.createElement('canvas');cv.width=1200;cv.
  let y=650;c.font='bold 22px Georgia';c.fillText('My affirmations',90,y);y+=32;c.font='italic 20px Georgia';
  [...W.aff.map(i=>AFF[i]),W.own.trim()].filter(Boolean).slice(0,4).forEach(a=>{y=wrap(c,'✨ '+a,90,y,500,26)});
  y=650;c.font='bold 22px Georgia';c.fillText('I am grateful…',640,y);y+=32;c.font='italic 20px Georgia';W.grat.filter(s=>s.trim()).forEach(a=>{y=wrap(c,'🙏 '+a.trim(),640,y,480,26)});
- c.textAlign='center';c.font='16px Georgia';c.fillStyle=th[1];c.fillText('Made with Coffeebreak Dream Wedding · coffeebreaks.itch.io',600,862);
- if(DEMO){c.save();c.translate(600,450);c.rotate(-.5);c.globalAlpha=.28;c.fillStyle='#000';c.font='bold 90px Georgia';c.fillText('COFFEEBREAK DEMO',0,0);c.font='bold 40px Georgia';c.fillText('get the full game on itch.io',0,70);c.restore()}
+ c.textAlign='center';c.font='16px Georgia';c.fillStyle=th[1];c.fillText('Made with Coffeebreak Dream Wedding · songwriterkaz.github.io/coffeebreak',600,862);
+ if(DEMO){c.save();c.translate(600,450);c.rotate(-.5);c.globalAlpha=.28;c.fillStyle='#000';c.font='bold 90px Georgia';c.fillText('COFFEEBREAK DEMO',0,0);c.font='bold 40px Georgia';c.fillText('get the full game',0,70);c.restore()}
  return cv}
 function board(){W.score=mp();const n=+localStorage.wedBoards||0;if(!W.counted){W.counted=1;localStorage.wedBoards=W.level=n+1;localStorage.wedBest=Math.max(+localStorage.wedBest||0,W.score)}
  const cv=makeBoard(),url=cv.toDataURL('image/png');

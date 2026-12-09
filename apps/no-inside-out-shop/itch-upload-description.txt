@@ -1,5 +1,5 @@
 Title: No Inside Out Shop
-URL: https://coffeebreaks.itch.io
+URL: https://songwriterkaz.github.io/coffeebreak/
 Price: Free (tips welcome)
 Kind: HTML (play in browser) - works on phone, tablet and computer
 

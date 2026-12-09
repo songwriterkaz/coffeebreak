@@ -186,7 +186,7 @@ function sheetCanvas(){const W2=1600,H2=1100,cv=document.createElement('canvas')
  g.fillStyle='#6d1f33';g.font='bold 40px Georgia';g.fillText('Coffeebreak Scrubs Studio — Design Sheet',40,60);g.save();g.translate(30,90);g.scale(1.45,1.45);g.fillStyle='#f6efe9';g.fillRect(0,0,640,600);drawOutfit(g,170,false,'Front');drawOutfit(g,470,true,'Back');g.restore();
  const s=d();if(s.print!=='none'){g.fillStyle='#333';g.font='bold 20px Georgia';g.fillText('Print tile (repeat):',1010,110);const tl=tile(s.print,s.col,s.pcol,3);g.drawImage(tl,1010,125,192,192);g.strokeRect(1010,125,192,192)}
  g.fillStyle='#222';g.font='18px Georgia';let y=360;summary().split('\n').slice(1).forEach(l=>{y=(function(){const w=l.split(' ');let line='';for(const z of w){if(g.measureText(line+z).width>560&&line){g.fillText(line,1000,y);y+=26;line=''}line+=z+' '}g.fillText(line,1000,y);return y+30})()});
- g.fillStyle='#888';g.font='14px Georgia';g.fillText('Created '+new Date().toLocaleDateString()+' · coffeebreaks.itch.io · Original Coffeebreak patterns',40,H2-20);return cv}
+ g.fillStyle='#888';g.font='14px Georgia';g.fillText('Created '+new Date().toLocaleDateString()+' · songwriterkaz.github.io/coffeebreak · Original Coffeebreak patterns',40,H2-20);return cv}
 function exportSheet(){if(D){window.demoEnd&&window.demoEnd('The print-ready design sheet is in the full <b>Coffeebreak Scrubs Studio</b>.');return}const cv=sheetCanvas();const a=document.createElement('a');a.download='coffeebreak-scrubs-design.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();say('Design sheet saved')}
 window.SC={get S(){return S},draw,summary,orderLink,sheetCanvas,setTab(t){tab=t;draw()}};
 setUpImg();save();draw();

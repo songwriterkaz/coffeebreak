@@ -11,6 +11,6 @@ Comments are off by default. Turn them on per video if you want them.
 
 Local demo: everything is saved on your device until a free backend is connected. Use Export to back up your channel and Import to bring it back.
 
-More apps: https://coffeebreaks.itch.io
+More apps: https://songwriterkaz.github.io/coffeebreak/
 
 Karen keeps all rights to her products, designs, apps, name and logo. You may resell physical items you buy, but you may not copy them or make your own versions.

@@ -106,7 +106,7 @@ function build(){
  var inp=el('input');inp.placeholder=CFG.prefix+'-XXXX-XXXX';inp.autocapitalize='characters';inp.autocomplete='off';inp.spellcheck=false;o.appendChild(inp);
  var ok=el('button','','Unlock');o.appendChild(ok);
  var msg=el('div','msg');o.appendChild(msg);
- var buy=el('button','alt','Buy on itch');buy.onclick=function(){window.open('https://coffeebreaks.itch.io/'+CFG.itch,'_blank','noopener')};o.appendChild(buy);
+ var buy=el('button','alt','Buy');buy.onclick=function(){window.open('https://songwriterkaz.github.io/coffeebreak/apps/instant-sim/','_blank','noopener')};o.appendChild(buy);
  var pay=el('div','pay','Or pay by PayID darkokaz@gmx.com and email songwriterkaz@gmail.com for your code');o.appendChild(pay);
  if(!locked){var back=el('button','alt','Back to the free preview');back.onclick=function(){if(ov){ov.remove();ov=null}};o.appendChild(back)}
  o.appendChild(el('div','fine',CFG.fine));

@@ -1,6 +1,6 @@
 'use strict';
 const $=i=>document.getElementById(i);
-const PFX='coffeebreak-dsim-v1-',ITCH_PAGE='https://coffeebreaks.itch.io/coffeebreak-oneapp-phone',APP='Coffeebreak One App Phone';
+const PFX='coffeebreak-dsim-v1-',ITCH_PAGE='https://songwriterkaz.github.io/coffeebreak/oneapp-phone/',APP='Coffeebreak One App Phone';
 /* ---------- storage (falls back to memory if blocked) ---------- */
 const mem={};
 const L={g(k,d){try{const v=localStorage.getItem('cbo_'+k);return v==null?d:JSON.parse(v)}catch(e){return k in mem?mem[k]:d}},
@@ -160,7 +160,7 @@ function osNote(){let t='';
  if(isIOS)t='iPhone: a web page cannot start AirDrop by itself. The Share button opens the iPhone share sheet, and AirDrop is in that sheet. Tap AirDrop, then the other phone.';
  else if(isAnd)t='Android: the Share button opens the Android share sheet, which includes Nearby Share (Quick Share). Pick the other phone there.';
  else t='iPhone: a web page cannot start AirDrop by itself, but the iPhone share sheet that Share opens includes AirDrop. Android: the share sheet includes Nearby Share (Quick Share).';
- if(onItch())t+=' On itch the page cannot pass the number into the game, so after the link opens, use the pairing code or Scan a QR code inside the app.';
+ if(onItch())t+=' the page cannot pass the number into the game, so after the link opens, use the pairing code or Scan a QR code inside the app.';
  return t}
 $('oslab').textContent=osNote();
 $('sharenote').textContent='Real AirDrop cannot be controlled by a web app. Share uses your phone share sheet, which has AirDrop on iPhone and Nearby Share on Android.';
@@ -230,7 +230,7 @@ function scanStop(){clearTimeout(scanLoop);$('scan').style.display='none';scanSt
 $('scanb').onclick=scanStart;$('scx').onclick=scanStop;
 $('addn').onclick=()=>{tab(6)};$('wgo').onclick=()=>{$('welcome').hidden=true;L.s('welcomed',1);tab(6)};$('wx').onclick=()=>{$('welcome').hidden=true;L.s('welcomed',1)};
 /* ---------- social ---------- */
-$('soc').innerHTML=[['Telegram','https://t.me'],['TikTok','https://www.tiktok.com'],['YouTube','https://www.youtube.com/@coffeebreakTVSERIES'],['Google Chat','https://chat.google.com'],['WhatsApp','https://wa.me'],['Messenger','https://m.me'],['Instagram','https://instagram.com'],['X','https://x.com'],['Snapchat','https://snapchat.com'],['Discord','https://discord.com/app'],['Facebook','https://facebook.com'],['itch','https://coffeebreaks.itch.io']].map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+n+'</a>').join('');
+$('soc').innerHTML=[['Telegram','https://t.me'],['TikTok','https://www.tiktok.com'],['YouTube','https://www.youtube.com/@coffeebreakTVSERIES'],['Google Chat','https://chat.google.com'],['WhatsApp','https://wa.me'],['Messenger','https://m.me'],['Instagram','https://instagram.com'],['X','https://x.com'],['Snapchat','https://snapchat.com'],['Discord','https://discord.com/app'],['Facebook','https://facebook.com'],['itch','https://songwriterkaz.github.io/coffeebreak/']].map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+n+'</a>').join('');
 /* ---------- go ---------- */
 draw();ui();refreshLink();renderNet();
 if(!L.g('welcomed',0)&&!/add=/.test(location.hash))$('welcome').hidden=false;

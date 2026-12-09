@@ -15,7 +15,8 @@ const q=s=>document.querySelector(s), esc=s=>String(s||'').replace(/[&<>"]/g,c=>
 const F=['artist','song','genre','mood','bio','spotify','youtube','itch'];
 function val(){const o={};F.forEach(k=>o[k]=(q('#rp_'+k).value||'').trim().replace(/!/g,'.'));return o}
 function picked(){return ST.filter(s=>{const c=q('#rp_s_'+s.id);return c&&c.checked})}
-function links(v){return [['Spotify',v.spotify],['YouTube',v.youtube],['itch',v.itch]].filter(x=>x[1])}
+function cleanLink(u){return String(u||'').replace(/https?:\/\/coffeebreaks\.itch\.io\/?/gi,'https://songwriterkaz.github.io/coffeebreak/')}
+function links(v){var rows=[['Spotify',v.spotify],['YouTube',v.youtube],['Page',cleanLink(v.itch)]].filter(x=>x[1]);var seen={};return rows.filter(function(x){var k=x[1].replace(/\/$/,'');if(seen[k])return false;seen[k]=1;return true})}
 function pitch(v,s){
  const subj=`Music submission: ${v.artist||'Artist'} - ${v.song||'New single'}${v.genre?' ('+v.genre+')':''}`;
  const L=links(v).map(x=>`${x[0]}: ${x[1]}`).join('\n');
@@ -71,7 +72,7 @@ function build(){
  const sec=document.createElement('section'); sec.className='tab'; sec.id='t-radio';
  sec.innerHTML=`<div class="panel"><div class="row"><img src="logo.jpg" alt="Coffeebreak" style="height:40px;border-radius:8px"><h3 style="margin:0">Radio Pitch</h3><span class="hint">Write a professional pitch and one-sheet, then send it yourself. Nothing is sent automatically.</span></div>
  ${DEMO?`<div class="banner" style="border-radius:10px">Demo: pick up to ${MAXD} stations, one-sheets carry a watermark. The full version removes both limits.</div>`:''}
- <div class="grid">${[['artist','Artist name'],['song','Song title'],['genre','Genre'],['mood','Mood'],['spotify','Spotify link'],['youtube','YouTube link'],['itch','itch link']].map(([k,n])=>`<label>${n}<input type="text" id="rp_${k}"></label>`).join('')}</div>
+ <div class="grid">${[['artist','Artist name'],['song','Song title'],['genre','Genre'],['mood','Mood'],['spotify','Spotify link'],['youtube','YouTube link'],['itch','Page link']].map(([k,n])=>`<label>${n}<input type="text" id="rp_${k}"></label>`).join('')}</div>
  <label class="hint">Short bio</label><textarea id="rp_bio" style="min-height:80px"></textarea></div>
  <div class="panel"><h3>Stations</h3><div class="grid">${ST.map(s=>`<label style="flex-direction:row;gap:6px;align-items:flex-start"><input type="checkbox" id="rp_s_${s.id}"><span><b>${esc(s.n)}</b><br>${esc(s.r)}, ${esc(s.t)}</span></label>`).join('')}</div>
  <p class="hint">All routes are free. Links checked 21 Oct 2026. Read each station's own guidelines before you send.</p></div>

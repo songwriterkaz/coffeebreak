@@ -16,7 +16,7 @@ function show(){const a=R.a;$('reveal').style.display='none';const r=$('reading'
  const sec=[['Era and place',`${a[1]} . ${a[2]}`],['Who you were',`${R.nm}, in that life you may have been known as ${R.pname}, ${a[0].replace(/^The /,'the ')}. ${a[4]}`],['The lesson you carried here',a[5]],['Your gifts from that life',a[6]],['A karmic connection',a[7]+` You may also feel an echo of another life as ${R.echo[0].replace(/^The /,'the ')} in ${R.echo[2]}.`],['Your healing affirmation',`<div class="aff">${a[8]}</div>`]];
  r.innerHTML=`<h2>${a[0]}</h2><div class="sub">${R.nm} . born ${R.dob} in ${R.bp}</div>`+sec.map((s,i)=>`<section style="animation-delay:${i*0.45}s"><h3>${s[0]}</h3>${s[1]}</section>`).join('')+
  `<div style="text-align:center;margin-top:14px"><button class="btn" id="card">Download reading card</button><button class="btn g" id="print">Print</button><button class="btn g" id="share">Share</button><button class="btn g" id="again">Start again</button></div><textarea id="st" readonly></textarea><img id="cardimg" alt="Your past life reading card">`;
- $('st').value=`My Coffeebreak Past Life Reading: I was ${a[0].replace(/^The /,"the ")}, ${a[1]}, ${a[2]}. My affirmation: ${a[8]} Find yours at coffeebreaks.itch.io`;
+ $('st').value=`My Coffeebreak Past Life Reading: I was ${a[0].replace(/^The /,"the ")}, ${a[1]}, ${a[2]}. My affirmation: ${a[8]} Find yours at songwriterkaz.github.io/coffeebreak`;
  $('card').onclick=()=>card(c=>{c.toBlob(b=>{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='coffeebreak_past_life_'+R.nm.replace(/\W+/g,'_')+'.png';l.click()})});
  $('print').onclick=()=>card(c=>{const w=open('');w.document.write(`<img src="${c.toDataURL()}" style="width:100%" onload="print()">`)});
  $('share').onclick=async()=>{try{if(navigator.share)await navigator.share({text:$('st').value});else{await navigator.clipboard.writeText($('st').value);$('share').textContent='Copied'}}catch(e){}};
@@ -32,5 +32,5 @@ async function card(done){const a=R.a,[logo,girl,bg]=await Promise.all([ld('logo
  blk('Lesson',a[5]);blk('Gifts',a[6]);blk('Karmic connection',a[7]);
  if(girl){const gh=520,gw=gh*girl.width/girl.height;x.drawImage(girl,1000-gw,1140-gh,gw,gh)}
  x.textAlign='center';x.fillStyle='#ffe1ee';x.beginPath();x.roundRect(110,1150,860,90,30);x.fill();x.font='italic 30px Georgia';x.fillStyle='#a3134f';wrapT(x,a[8],540,1188,820,34);
- x.font='20px Georgia';x.fillStyle='#8a1d55';x.fillText('For reflection and entertainment . coffeebreaks.itch.io',540,1280);done(c)}
+ x.font='20px Georgia';x.fillStyle='#8a1d55';x.fillText('For reflection and entertainment . songwriterkaz.github.io/coffeebreak',540,1280);done(c)}
 function wrapT(x,t,cx,y,mw,lh){const ws=t.split(' ');let l='';for(const w of ws){const s=l?l+' '+w:w;if(x.measureText(s).width>mw&&l){x.fillText(l,cx,y);y+=lh;l=w}else l=s}x.fillText(l,cx,y);return y}

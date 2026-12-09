@@ -15,6 +15,6 @@ Calls go to other WifiPhone users only. 000 works through the phone's built-in e
 
 The AU$149 phone balance is paid by PayID only if the production run goes ahead. If it does not go ahead you pay nothing more, and any balance paid is refunded in full. The AU$10 kit is not refunded. Phone brand and model may vary. Images are concept renders.
 
-Free app: https://coffeebreaks.itch.io/coffeebreak-wifiphone
+Free app: https://songwriterkaz.github.io/coffeebreak/apps/wifiphone/
 
-Free digital version: try it now at https://coffeebreaks.itch.io/coffeebreak-wifiphone
+Free digital version: try it now at https://songwriterkaz.github.io/coffeebreak/apps/wifiphone/

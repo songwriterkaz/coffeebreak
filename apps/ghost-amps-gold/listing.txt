@@ -8,7 +8,7 @@ Ghost Amps Gold brings the haunted amps from the Coffeebreak game Ghost Amps int
 - Ghost Amps Gold Collector's Edition (numbered, matte gold finish, gift box) AU$799
 - Gold Amps digital skin code AU$3
 Payment: PayID to darkokaz@gmx.com. Orders are emailed to songwriterkaz@gmail.com.
-Play Ghost Amps free: https://coffeebreaks.itch.io/ghost-amps
+Play Ghost Amps free: https://songwriterkaz.github.io/coffeebreak/apps/ghost-amps/
 Kind: HTML, playable in browser. Pricing: free to view.
 Tags: speakers, bluetooth, gold, ghost, amp, coffeebreak, pre-order
 

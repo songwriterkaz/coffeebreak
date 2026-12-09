@@ -13,7 +13,7 @@ function toast(m){if(H&&H.toast)return H.toast(m);let t=S('#cbn-toast');if(!t){t
 const myNum=()=>dash(H.getNumber());
 const mineName=()=>String((H.getName&&H.getName())||'').slice(0,40);
 function baseLink(){const s=LS.g('applink','')||(typeof H.appLink=='function'?H.appLink():H.appLink);if(s)return s;
- const itch=/itch\.zone|itch\.io|hwcdn/.test(location.hostname);if(/^https?:$/.test(location.protocol)&&!itch)return location.origin+location.pathname;return H.itchPage||'https://coffeebreaks.itch.io'}
+ const itch=/itch\.zone|itch\.io|hwcdn/.test(location.hostname);if(/^https?:$/.test(location.protocol)&&!itch)return location.origin+location.pathname;return H.itchPage||'https://songwriterkaz.github.io/coffeebreak/'}
 const addLink=w=>{const n=mineName();return baseLink().split('#')[0].split('?')[0]+'#add='+myNum()+(w&&n&&n!='Coffeebreak friend'?'&n='+encodeURIComponent(n):'')};
 const shareText=()=>'Add me on '+H.appName+'. My number is '+myNum()+'. Open the link on your phone and I will be added to your contacts automatically.';
 const markInvite=()=>LS.s('inv',Date.now()),inviteOn=()=>Date.now()-LS.g('inv',0)<864e5;

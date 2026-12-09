@@ -34,4 +34,4 @@ DETECTION IN PLAIN WORDS
   Lamps, windows and glossy plastic can also score high. Images are never sent or stored.
 
 COPY RULES
-  No exclamation marks, no medical claims, rights disclaimer and https://coffeebreaks.itch.io in footer.
+  No exclamation marks, no medical claims, rights disclaimer and https://songwriterkaz.github.io/coffeebreak/ in footer.

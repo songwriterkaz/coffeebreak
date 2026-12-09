@@ -1,7 +1,7 @@
 /* Coffeebreak free demo limits. The full version is $10 USD. */
 (function(){
 if(window.__cbdemo)return;window.__cbdemo=1;window.CB_DEMO=true;
-var me=document.currentScript,ds=(me&&me.dataset)||{},URL_=ds.url||'https://coffeebreaks.itch.io',MODE=ds.mode||'app',PLAYS=+ds.plays||3,MINS=+ds.minutes||0;
+var me=document.currentScript,ds=(me&&me.dataset)||{},URL_=ds.url||'https://songwriterkaz.github.io/coffeebreak/',MODE=ds.mode||'app',PLAYS=+ds.plays||3,MINS=+ds.minutes||0;
 var NOTE='Free demo. Full version $10 USD';var BARTXT=ds.nosave==='1'?'Free demo: nothing is kept after you leave. Full version $10 USD':NOTE;
 /* 1. Nothing is kept: storage lives in memory for this visit only */
 if(ds.nosave==='1'){try{var mem={},M={getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem:function(k,v){mem[String(k)]=String(v)},removeItem:function(k){delete mem[String(k)]},clear:function(){mem={}},key:function(i){return Object.keys(mem)[i]||null}};Object.defineProperty(M,'length',{get:function(){return Object.keys(mem).length}});Object.defineProperty(window,'localStorage',{configurable:true,get:function(){return M}})}catch(e){}}

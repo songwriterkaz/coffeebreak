@@ -164,7 +164,7 @@ window.update=update;window.draw=draw;
 // ---------- AI Kaz chat (offline canned replies) ----------
 const REP=[[/song|lyric|write|music/i,['Right now I\'m chasing a chorus. Want to help me find a rhyme? Click the ✍️ task!','Songs start in my notebook, usually with a coffee next to it.']],
  [/suno|record/i,['Recording day! The 🎙️ task lets you tap the beat for the take.']],
- [/itch|game|app/i,['I make games and apps on itch.io under Coffeebreak. Bugs beware 🐞']],
+ [/itch|game|app/i,['I make games and apps under Coffeebreak. Bugs beware 🐞']],
  [/cloth|no inside|sensory|satin|fashion|karen elizabeth/i,['No Inside Out is all soft seams and no scratchy tags. Karen Elizabeth is the satin side. Pick some colours with me!']],
  [/radio/i,['Coffeebreak Radio plays my songs around the clock. Help me line up the queue!']],
  [/order|ship|supplier/i,['Orders go straight to the supplier, who ships them to the customer. Sort them with me in the 📦 task.']],

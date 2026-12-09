@@ -209,7 +209,7 @@ a{color:inherit}
   <h2>Share</h2>
   <button id="bNear" type="button" style="width:100%">Add phone nearby</button>
   <div id="story" aria-live="polite"></div>
-  <p class="links">More from Coffeebreak: <a href="https://coffeebreaks.itch.io" target="_blank" rel="noopener">coffeebreaks.itch.io</a></p>
+  <p class="links">More from Coffeebreak: <a href="https://songwriterkaz.github.io/coffeebreak/" target="_blank" rel="noopener">songwriterkaz.github.io/coffeebreak</a></p>
   <p class="rights">Coffeebreak keeps all rights to its products, designs, apps, name and logo. Buyers and fans may resell the physical products and phones they bought, but may not copy them or make their own versions.</p>
   <p class="rights">No ads, no tracking, nothing to pay. Works offline once opened.</p>
 </main>
@@ -452,7 +452,7 @@ document.querySelector('#dress').addEventListener('click',function(e){
 renderDress();
 
 /* ---------- add phone nearby (Web Share API) ---------- */
-var ITCH='https://coffeebreaks.itch.io/coffeebreak-teddy';
+var ITCH='https://songwriterkaz.github.io/coffeebreak/';
 function shareUrl(){ var h=location.hostname||''; if(/^https?:$/.test(location.protocol)&&!/itch\.(io|zone)$/.test(h)&&h&&h!=='localhost'&&h!=='127.0.0.1')return location.href.split('#')[0]; return ITCH; }
 $('#bNear').addEventListener('click',function(){ $('#shLink').value=shareUrl(); $('#sheet').classList.add('show'); $('#shShare').focus(); });
 $('#shClose').addEventListener('click',function(){ $('#sheet').classList.remove('show'); });
