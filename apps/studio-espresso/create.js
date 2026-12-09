@@ -170,7 +170,8 @@
       const vocalTrack = addTrack('audio', null, 'Vocals');
       if (!vocalTrack) throw new Error('The vocal track could not be added. Nothing was saved.');
       audioClip(vocalTrack, vocal, 0, 'Vocals');
-      vocalTrack.vol = input.vocalLevel > 0 ? Math.min(1.5, +input.vocalLevel) : 1.05;
+      vocalTrack.vol = input.vocalLevel > 0 ? Math.min(1.5, +input.vocalLevel) : 1.28;
+      P.tracks.forEach(t => { if (t !== vocalTrack && typeof t.vol === 'number' && !(input.bandLevel > 0)) t.vol = t.vol * 0.82; });
       vocalTrack.sendA = 0.06;
       if (input.bandLevel > 0 && input.bandLevel < 1) {
         P.tracks.forEach(t => { if (t !== vocalTrack && typeof t.vol === 'number') t.vol = t.vol * input.bandLevel; });

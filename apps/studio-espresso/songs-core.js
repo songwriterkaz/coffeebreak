@@ -121,23 +121,35 @@
     if (words.length < 2) throw new Error('Write at least two words to sing.');
     const beat = 60 / Math.max(72, Math.min(140, bpm || 110));
     const seq = (notes || []).filter(n => n && n.l > 0.05);
+    const span = seq.reduce((m, n) => Math.max(m, (n.s != null ? +n.s : 0) + (+n.l || 1)), 1);
     const out = [];
-    let t = 0;
     const cap = 22;
     let wi = 0;
-    for (let g = 0; g < groups.length && t < cap - 0.2; g++) {
-      if (g > 0 && t + 0.45 < cap) {
-        out.push({ text: ' ', pitch: 50, duration: 0.28, rest: true });
-        t += 0.28;
+    let cursor = 0;
+    for (let g = 0; g < groups.length; g++) {
+      if (g > 0 && cursor + 0.2 < cap) {
+        out.push({ text: ' ', pitch: 50, duration: 0.28, rest: true, t: +cursor.toFixed(3) });
+        cursor += 0.28;
       }
       for (const word of groups[g]) {
-        if (t >= cap - 0.18) break;
-        const src = seq.length ? seq[wi % seq.length] : { p: 64, l: 0.5 };
-        let dur = Math.max(0.24, Math.min(0.85, (src.l || 0.5) * beat));
-        if (t + dur > cap) dur = Math.max(0.24, +(cap - t).toFixed(3));
-        const pitch = Math.max(50, Math.min(79, src.p | 0));
-        out.push({ text: word, pitch: pitch, duration: +dur.toFixed(3), rest: false });
-        t += dur;
+        const src = seq.length ? seq[wi % seq.length] : { p: 64, l: 1, s: wi };
+        const cycle = seq.length ? Math.floor(wi / seq.length) : 0;
+        const startBeat = (src.s != null ? +src.s : wi) + cycle * span;
+        let t0 = src.s != null ? startBeat * beat : cursor;
+        let dur = Math.max(0.2, (src.l || 1) * beat);
+        if (src.s != null && seq.length) {
+          const nxt = seq[(wi + 1) % seq.length];
+          const nxtCycle = Math.floor((wi + 1) / seq.length);
+          const nxtBeat = (nxt && nxt.s != null ? +nxt.s : startBeat + (src.l || 1)) + nxtCycle * span;
+          const gap = (nxtBeat - startBeat) * beat;
+          if (gap > 0.18) dur = Math.min(dur, Math.max(0.2, gap * 0.92));
+          t0 = startBeat * beat;
+        }
+        if (t0 >= cap - 0.12) break;
+        if (t0 + dur > cap) dur = Math.max(0.2, cap - t0);
+        const pitch = Math.max(50, Math.min(79, (src.p == null ? 64 : src.p) | 0));
+        out.push({ text: word, pitch: pitch, duration: +dur.toFixed(3), rest: false, t: +t0.toFixed(3) });
+        cursor = t0 + dur;
         wi++;
       }
     }
@@ -146,7 +158,7 @@
     return {
       notes: out,
       text: out.map(n => n.text + '|' + n.pitch + '|' + n.duration).join('\n'),
-      seconds: +t.toFixed(3),
+      seconds: +cursor.toFixed(3),
       words: sung.length,
     };
   }
@@ -215,14 +227,38 @@
     const notes = (opts.notes && opts.notes.length) ? opts.notes : defaultNotes(wordsOf(text).length, opts.seed, opts.key);
     const score = buildScore(text, notes, bpm);
     if (opts.seconds && score.seconds > 0.2) {
-      const target = Math.max(4, Math.min(120, +opts.seconds));
-      const k = target / score.seconds;
-      score.notes.forEach(function (n) {
-        if (n.duration != null) n.duration *= k;
-        if (n.d != null) n.d *= k;
-        if (n.t != null) n.t *= k;
-      });
-      score.seconds = target;
+      const limit = Math.max(1.2, Math.min(120, +opts.seconds));
+      const beat = 60 / bpm;
+      if (score.seconds > limit + 0.05) {
+        const kept = score.notes.filter(function (n) {
+          const start = n.t != null ? +n.t : 0;
+          return !!n.rest || start < limit - 0.05;
+        });
+        const sungLeft = kept.filter(function (n) { return !n.rest; });
+        if (sungLeft.length >= 2) {
+          score.notes = kept;
+          const last = kept[kept.length - 1];
+          score.seconds = +((last.t || 0) + (last.duration || last.d || 0.3)).toFixed(3);
+          score.words = sungLeft.length;
+        }
+      } else if (score.seconds < limit - 0.4) {
+        const bars = Math.max(1, Math.ceil(score.seconds / (beat * 4)));
+        const cycle = bars * beat * 4;
+        const base = score.notes.map(function (n) { return Object.assign({}, n); });
+        const out = [];
+        for (let shift = 0; shift < limit - 0.2; shift += cycle) {
+          base.forEach(function (n) {
+            const t = +((n.t || 0) + shift).toFixed(3);
+            if (t < limit - 0.05) out.push(Object.assign({}, n, { t: t }));
+          });
+        }
+        if (out.filter(function (n) { return !n.rest; }).length >= 2) {
+          score.notes = out;
+          const last = out[out.length - 1];
+          score.seconds = +((last.t || 0) + (last.duration || last.d || 0.3)).toFixed(3);
+          score.words = out.filter(function (n) { return !n.rest; }).length;
+        }
+      }
     }
     const g = (typeof globalThis !== 'undefined') ? globalThis : {};
     if (g.CBVocals && typeof g.CBVocals.prepareScore === 'function') g.CBVocals.prepareScore(score, opts.vocalPreset);

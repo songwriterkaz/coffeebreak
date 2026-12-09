@@ -11,6 +11,7 @@
   if (typeof document !== 'undefined' && document.currentScript && document.currentScript.hasAttribute('data-install')) {
     api.install();
     api.mountToggle();
+    api.loadVocalSound();
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
@@ -457,8 +458,24 @@
     head.connect(hp);
     hp.connect(hp2);
     hp2.connect(mud);
+    const lowShelf = ctx.createBiquadFilter();
+    lowShelf.type = 'lowshelf';
+    lowShelf.frequency.value = 220;
+    lowShelf.gain.value = 0;
+    const air = ctx.createBiquadFilter();
+    air.type = 'peaking';
+    air.frequency.value = 3500;
+    air.Q.value = 0.8;
+    air.gain.value = 0;
+    const toneNow = (typeof globalThis !== 'undefined' && globalThis.CBVocalSound && globalThis.CBVocalSound.tone) ? globalThis.CBVocalSound.tone() : null;
+    if (toneNow) {
+      lowShelf.gain.value = toneNow.lowDb || 0;
+      air.gain.value = toneNow.presenceDb || 0;
+    }
     mud.connect(presence);
-    de.inputSplit(presence);
+    presence.connect(lowShelf);
+    lowShelf.connect(air);
+    de.inputSplit(air);
     de.low.connect(de.sum);
     de.high.connect(de.comp);
     de.comp.connect(de.highGain);
@@ -474,7 +491,7 @@
       wetIn.gain.setTargetAtTime(on ? 1 : 0, t, 0.015);
     }
     setEnabled(isOn());
-    const chain = { input: input, output: output, setEnabled: setEnabled };
+    const chain = { input: input, output: output, setEnabled: setEnabled, lowShelf: lowShelf, air: air };
     chains.push(chain);
     return chain;
   }
@@ -546,6 +563,41 @@
     return true;
   }
 
+  function applySound(tone) {
+    const low = tone && tone.lowDb ? +tone.lowDb : 0;
+    const pres = tone && tone.presenceDb ? +tone.presenceDb : 0;
+    chains.forEach(function (c) {
+      if (!c.lowShelf || !c.air) return;
+      const ctx = c.lowShelf.context;
+      const t = ctx && ctx.currentTime ? ctx.currentTime : 0;
+      try {
+        c.lowShelf.gain.setTargetAtTime(low, t, 0.02);
+        c.air.gain.setTargetAtTime(pres, t, 0.02);
+      } catch (e) {
+        c.lowShelf.gain.value = low;
+        c.air.gain.value = pres;
+      }
+    });
+  }
+
+  function loadVocalSound() {
+    if (typeof document === 'undefined') return false;
+    if (document.querySelector('script[src*="vocal-sound.js"]')) {
+      if (typeof globalThis !== 'undefined' && globalThis.CBVocalSound && globalThis.CBVocalSound.mount) globalThis.CBVocalSound.mount();
+      return true;
+    }
+    const cur = document.currentScript;
+    if (!cur || !cur.src || !/clean-vocal\.js/.test(cur.src)) return false;
+    const src = cur.src.replace(/clean-vocal\.js(\?.*)?$/, 'vocal-sound.js$1');
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = false;
+    s.setAttribute('data-install', '');
+    if (cur.parentNode) cur.parentNode.insertBefore(s, cur.nextSibling);
+    else document.head.appendChild(s);
+    return true;
+  }
+
   function mountToggle() {
     if (typeof document === 'undefined') return null;
     const existing = document.getElementById('cb-clean-vocal');
@@ -598,6 +650,8 @@
     wrapStream: wrapStream,
     install: install,
     mountToggle: mountToggle,
+    applySound: applySound,
+    loadVocalSound: loadVocalSound,
     polishSongBlob: polishSongBlob,
     CEIL: CEIL
   };

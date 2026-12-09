@@ -121,17 +121,17 @@
     const seed = input.seed == null ? 1 : (input.seed | 0) || 1;
     const rng = mulberry(seed);
     const scale = feel.minor ? MINOR : MAJOR;
-    const intro = 0.32;
-    const gap = 0.04;
-    const lineGap = 0.14;
-    let extra = 0;
-    syllables.forEach(function (s) { if (s.lineStart) extra += lineGap; });
-    const usable = Math.max(syllables.length * 0.18, seconds - intro - 0.45 - extra);
-    const dur = Math.max(0.18, Math.min(0.7, (usable - gap * Math.max(0, syllables.length - 1)) / syllables.length));
+    const beat = 60 / feel.bpm;
+    const step = beat / 2;
+    const lineGapSteps = 1;
     let degree = 4;
-    let t = intro;
+    let t = step;
+    const slot = Math.max(step * 2, (seconds * 0.72) / Math.max(1, syllables.length));
+    const stepsEach = Math.max(2, Math.round(slot / step));
+    const dur = +(stepsEach * step * 0.88).toFixed(4);
     const notes = syllables.map(function (syl) {
-      if (syl.lineStart) t += lineGap;
+      if (syl.lineStart) t += lineGapSteps * step;
+      t = Math.round(t / step) * step;
       degree = Math.max(0, Math.min(11, degree + Math.floor(rng() * 5) - 2));
       let midi = scalePitch(feel.key, scale, degree, 60);
       midi = Math.max(57, Math.min(76, midi));
@@ -142,9 +142,9 @@
         midi: midi,
         hz: +midiHz(midi).toFixed(2),
         start: +t.toFixed(4),
-        dur: +dur.toFixed(4),
+        dur: dur,
       };
-      t += dur + gap;
+      t += stepsEach * step;
       return note;
     });
     const length = Math.max(seconds, t + 0.35);
@@ -370,25 +370,94 @@
     return { hz: sr / bestLag, corr: energy > 1e-8 ? best / (energy * 0.5) : 0 };
   }
 
+  function coffeebreakVoice() {
+    const g = typeof globalThis !== 'undefined' ? globalThis : null;
+    if (g && g.CBVoice && typeof g.CBVoice.sing === 'function' && typeof g.CBVoice.decodeMono === 'function') return g.CBVoice;
+    if (typeof require === 'function') {
+      try { return require('../cb-voice/voice.js'); } catch (e) { return null; }
+    }
+    return null;
+  }
+
+  function softStyle() {
+    const base = { formant: 0.98, vibrato: 0.95, breath: 1.12, scoop: 1.05, rd: -0.03, oq: 0.02 };
+    const g = typeof globalThis !== 'undefined' ? globalThis : null;
+    const vocals = g && g.CBVocals;
+    if (vocals && typeof vocals.voiceStyle === 'function') {
+      const preset = vocals.getSelected ? vocals.getSelected() : null;
+      const styled = vocals.voiceStyle(preset);
+      if (styled && styled.formant) return styled;
+    }
+    return base;
+  }
+
+  function softVocal(score) {
+    const voice = coffeebreakVoice();
+    if (!voice) return null;
+    try {
+      const cb = {
+        seconds: score.seconds,
+        notes: score.notes.map(function (n) {
+          return { w: n.text, text: n.text, p: n.midi, t: n.start, d: Math.max(0.2, n.dur) };
+        }),
+      };
+      const wav = voice.sing(cb, { seed: score.seed, sampleRate: RATE, style: softStyle() });
+      const dec = voice.decodeMono(wav);
+      if (!dec || !dec.samples || dec.samples.length < 100) return null;
+      if (dec.sampleRate === RATE) return dec.samples;
+      const out = new Float32Array(Math.ceil(dec.samples.length * RATE / dec.sampleRate));
+      for (let i = 0; i < out.length; i++) {
+        const pos = i * dec.sampleRate / RATE;
+        const a = pos | 0;
+        const f = pos - a;
+        const s0 = dec.samples[a] || 0;
+        const s1 = dec.samples[Math.min(dec.samples.length - 1, a + 1)] || 0;
+        out[i] = s0 * (1 - f) + s1 * f;
+      }
+      return out;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function softClip(x) {
+    const ax = x < 0 ? -x : x;
+    if (ax <= 0.72) return x;
+    const sign = x < 0 ? -1 : 1;
+    let y = 0.72 + 0.16 * Math.tanh((ax - 0.72) / 0.16);
+    if (y > 0.89) y = 0.89;
+    return sign * y;
+  }
+
   function sing(input) {
     const score = plan(input);
-    const n = Math.ceil(score.seconds * RATE);
-    const left = new Float32Array(n);
-    const right = new Float32Array(n);
-    const vocal = new Float32Array(n);
     const noiseState = { v: (score.seed * 9973 + 17) >>> 0 };
     function noise() {
       noiseState.v = (Math.imul(1664525, noiseState.v) + 1013904223) >>> 0;
       return noiseState.v / 4294967296 * 2 - 1;
     }
-    addVocal(vocal, score, RATE, noise);
-    for (let i = 0; i < n; i++) { left[i] = vocal[i]; right[i] = vocal[i]; }
-    addBacking(left, right, score, RATE, noise);
-    const peak = Math.max(peakOf(left), peakOf(right), 1e-8);
-    const g = 0.89 / peak;
-    scaleBuf(left, g);
-    scaleBuf(right, g);
-    scaleBuf(vocal, g);
+    let vocal = softVocal(score);
+    const n0 = Math.ceil(score.seconds * RATE);
+    if (!vocal) {
+      vocal = new Float32Array(n0);
+      addVocal(vocal, score, RATE, noise);
+    }
+    const n = vocal.length;
+    const left = new Float32Array(n);
+    const right = new Float32Array(n);
+    const backL = new Float32Array(n);
+    const backR = new Float32Array(n);
+    addBacking(backL, backR, score, RATE, noise);
+    const vPeak = peakOf(vocal) || 1;
+    scaleBuf(vocal, 0.74 / vPeak);
+    const bPeak = Math.max(peakOf(backL), peakOf(backR), 1e-8);
+    const bGain = 0.4 / bPeak;
+    scaleBuf(backL, bGain);
+    scaleBuf(backR, bGain);
+    for (let i = 0; i < n; i++) {
+      left[i] = softClip(vocal[i] + backL[i]);
+      right[i] = softClip(vocal[i] + backR[i]);
+    }
     const bytes = encodeWav(left, right, RATE);
     return {
       bytes: bytes,

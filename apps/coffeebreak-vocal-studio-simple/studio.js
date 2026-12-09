@@ -122,10 +122,15 @@
       t += dur;
     }
     var score = { notes: out, seconds: t, words: words.length };
-    if (seconds && t > 0.2) {
-      var k = Math.max(4, Math.min(120, seconds)) / t;
-      out.forEach(function (n) { n.t *= k; n.d *= k; n.duration = n.d; });
-      score.seconds = Math.max(4, Math.min(120, seconds));
+    if (seconds && t > seconds + 0.05) {
+      var limit = Math.max(1.2, Math.min(120, seconds));
+      var kept = out.filter(function (n) { return n.t < limit - 0.05; });
+      if (kept.length >= 2) {
+        score.notes = kept;
+        var last = kept[kept.length - 1];
+        score.seconds = last.t + last.d;
+        score.words = kept.length;
+      }
     }
     return score;
   }
@@ -182,6 +187,7 @@
     if (usesBacking(vid) && style.backing == null) style.backing = backingOn();
     if (vid === 'bariwarm' && style.flavor == null) style.flavor = 'warm';
     if (vid === 'baricountry' && style.flavor == null) style.flavor = 'country';
+    if (window.CBVocalSound && typeof window.CBVocalSound.style === 'function') style = window.CBVocalSound.style(style);
     var wav = voice.sing(score, { seed: opts.seed == null ? state.seed : opts.seed, bpm: bpm, style: style });
     var dec = voice.decodeMono(wav);
     if (voice.peakOf(dec.samples) < 0.02) throw new Error('The Coffeebreak voice returned silence.');

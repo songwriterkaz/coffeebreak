@@ -615,4 +615,4 @@ CB.go = CB.nav(['air', 'schedule', 'request', 'submit', 'tips', 'vr', 'apps'], v
 loadSubs().then(() => { fill(); render(); renderPay(); });
 CB.go('air');
 setInterval(() => { const n = showAt().name; if (n !== S.showName && S.on) { S.queue = S.queue.filter(q => q.req); fill(); djSay(`It is time for ${n} here on Coffeebreak Radio.`); } render(); }, 60000);
-</script><script src="../shared/voice-memo.js" data-cb-voice-memo></script></body></html>
+</script><script src="../shared/voice-memo.js" data-cb-voice-memo></script><script src="../shared/clean-vocal.js" data-install></script></body></html>
