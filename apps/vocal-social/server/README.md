@@ -12,6 +12,8 @@ Text walls (a post on someone's wall, also listed in the channel newsfeed) are i
 
 `DELETE /api/walls/:id` removes that wall post and its comments. The signed-in author, the person whose wall it is, or a handle listed in `ADMIN_HANDLES` or `OWNER_HANDLES` can delete it.
 
+`PATCH /api/walls/:id` with `{ "text": "..." }` changes that post. The same people can edit it, and the request must send the owner token.
+
 From the repo root, after `npx wrangler login` and with the existing `DB` and `AUDIO` bindings:
 
 ```

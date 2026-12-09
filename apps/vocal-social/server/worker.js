@@ -140,6 +140,20 @@ async function wallRoute(req, env, me, ip, seg, p, m) {
     const row = await env.DB.prepare(`SELECT ${WALL_COLS} ${WALL_FROM} WHERE w.id = ?`).bind(id).first();
     return json({ post: shapeWall(row, me, env), shared: true });
   }
+  if (seg[1] === 'walls' && seg[2] && seg[2] !== 'feed' && seg[2] !== 'capabilities' && !seg[3] && m === 'PATCH') {
+    if (!me) return fail('Not signed in.', 401);
+    const row = await env.DB.prepare('SELECT user_id, wall_id FROM wall_posts WHERE id = ?').bind(seg[2]).first();
+    if (!row) return fail('That post is not here.', 404);
+    if (row.user_id !== me.id && row.wall_id !== me.id && !isWallAdmin(me, env)) return fail('You can only edit your own posts.', 403);
+    const b = await req.json().catch(() => ({}));
+    const text = clean(b.text, 500);
+    if (!text) return fail('Write something first.');
+    const bad = policy([['Post', text, true]]);
+    if (bad) return fail(bad);
+    await env.DB.prepare('UPDATE wall_posts SET text = ? WHERE id = ?').bind(text, seg[2]).run();
+    const fresh = await env.DB.prepare(`SELECT ${WALL_COLS} ${WALL_FROM} WHERE w.id = ?`).bind(seg[2]).first();
+    return json({ ok: true, post: shapeWall(fresh, me, env) });
+  }
   if (seg[1] === 'walls' && seg[2] && seg[2] !== 'feed' && seg[2] !== 'capabilities' && !seg[3] && m === 'DELETE') {
     if (!me) return fail('Not signed in.', 401);
     const row = await env.DB.prepare('SELECT user_id, wall_id FROM wall_posts WHERE id = ?').bind(seg[2]).first();

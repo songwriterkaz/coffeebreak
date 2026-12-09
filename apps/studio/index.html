@@ -287,7 +287,7 @@ function defPattern(){var p=DR.map(function(){return new Array(16).fill(0)});[0,
 var S={bpm:96,pattern:defPattern(),keys:{wave:'sawtooth',cut:4200,att:10,rel:400,oct:4},gtr:{strum:'down',sus:995},bass:{tone:'finger',bright:900},
  amp:{preset:'crunch',drive:35,tone:4000,vol:80,g:true,b:true},fx:{dt:320,fb:30,dm:15,rv:20},mic:{mon:false,amp:false,gain:100},
  mix:{},tracks:[0,1,2,3].map(function(i){return{name:'Track '+(i+1),vol:90,mute:false}}),armed:0,recBeat:false};
-CH.forEach(function(c){S.mix[c]={vol:c==='backing'?70:85,pan:0,mute:false,solo:false}});S.mix.master={vol:85};
+CH.forEach(function(c){S.mix[c]={vol:c==='mic'?100:(c==='backing'?58:78),pan:0,mute:false,solo:false}});S.mix.master={vol:85};
 var A=null; // audio
 var takes=[null,null,null,null];
 function status(id,t){var e=$(id);if(e)e.textContent=t}
@@ -543,7 +543,7 @@ idbLoad().then(function(bl){var any=bl.some(Boolean);if(!any)return;var a=initAu
 <p><small><b>Disclaimer:</b> Provided as is for personal and entertainment use; not professional, medical, legal or financial advice. Coffeebreak and app names are trademarks of Karen O'Brien. Other brands belong to their owners.</small></p>
 <p><small>Supporting the future with <a href="https://www.tesla.com">Tesla</a> and <a href="https://www.starlink.com">Starlink</a></small></p></div>
 <script src="../../payid-cart/cart.js"></script>
-<script src="../../cb-songgen/builtin-singer.js"></script>
+<script src="../../cb-voice/voice.js"></script><script src="../vocal-social/vocals.js"></script><script src="../../cb-songgen/builtin-singer.js"></script>
 <script src="../../cb-songgen/songgen.js"></script>
 <script src="../../cb-songgen/panel.js"></script>
 <script src="../../cb-songgen/cbreport.js" data-app="Coffeebreak Virtual Music Studio" data-version="sung1"></script>

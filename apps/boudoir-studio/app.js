@@ -3,13 +3,13 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS=localStorage;
 // ---------- nav ----------
 $$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.s));
-function show(s){$$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===s));$$('main section').forEach(x=>x.classList.toggle('on',x.id===s));if(s==='gal')loadGal();if(s==='ed'&&!base)demo()}
+function show(s){$$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===s));$$('main section').forEach(x=>x.classList.toggle('on',x.id===s));if(s==='gal')loadGal();if(s==='ed'&&!base)demo();if(s==='outfits'&&window.CBOutfitStage)window.CBOutfitStage.fit()}
 if(!LS.cbAge)$('#ageM').style.display='flex';$('#ageOk').onclick=()=>{LS.cbAge=1;$('#ageM').style.display='none'};
 // quick hide
 $('#qh').onclick=()=>{$('#hide').style.display='flex';stopCam()};let ht=0;$('#hide').onclick=()=>{if(Date.now()-ht<500){$('#hide').style.display='none';if(LS.cbPin)lock()}ht=Date.now()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#qh').click()});
 // ---------- camera ----------
-let stream=null,facing='user',mirror=true;const vid=$('#vid');
+let stream=null,facing='user',mirror=true,lastFrame=null;const vid=$('#vid');
 const LIVE={none:'',soft:'brightness(1.08) contrast(.9) blur(.6px)',warm:'sepia(.25) saturate(1.1) hue-rotate(-8deg)',cool:'saturate(.95) hue-rotate(12deg) brightness(1.02)'};
 async function startCam(){stopCam();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:3840},height:{ideal:2160}},audio:false});vid.srcObject=stream;$('#camMsg').style.display='none';applyCam()}catch(e){$('#camMsg').textContent='Camera not available: '+e.message}}
 function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
@@ -26,7 +26,7 @@ const POSES={stand:'M50 8a8 8 0 1 1 0 .1M44 20q-8 4-6 24l4 18q-6 14-4 34l4 22h6l
 $('#pose').onchange=e=>{const p=POSES[e.target.value];$('#poseOv').innerHTML=p?`<svg viewBox="0 0 100 130" style="height:85%"><path d="${p}" fill="none" stroke="#e8b4b8" stroke-width="1.2" stroke-dasharray="3 2" opacity=".85"/></svg>`:''};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 $('#shoot').onclick=async()=>{if(!stream)return startCam();let t=+$('#timer').value;while(t>0){$('#count').textContent=t--;await sleep(1000)}$('#count').textContent='';
- for(let n=+$('#burst').value;n>0;n--){const c=grabFrame();const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));await dbPut(blob);flash();if(n>1)await sleep(350)}
+ for(let n=+$('#burst').value;n>0;n--){lastFrame=grabFrame();const blob=await new Promise(r=>lastFrame.toBlob(r,'image/jpeg',.95));await dbPut(blob);flash();if(n>1)await sleep(350)}
  $('#count').textContent='Saved';setTimeout(()=>$('#count').textContent='',800)};
 function grabFrame(){const w=vid.videoWidth,h=vid.videoHeight,r=CB.aspectCrop(w,h,$('#ar').value),c=document.createElement('canvas');c.width=r.w;c.height=r.h;const x=c.getContext('2d');
  if(mirror){x.translate(r.w,0);x.scale(-1,1)}x.filter=LIVE[$('#live').value]||'none';x.drawImage(vid,r.x,r.y,r.w,r.h,0,0,r.w,r.h);return c}
@@ -112,5 +112,9 @@ $('#cPng').onclick=()=>exportForm(false);$('#cPdf').onclick=()=>exportForm(true)
 // ---------- pro ----------
 function proUi(){if(LS.cbPro)$('#proMsg').textContent='Pro looks are unlocked on this device. Thank you.'}proUi();
 $('#unlock').onclick=async()=>{if(await CB.checkCode($('#code').value,window.CB_HASHES)){LS.cbPro=1;proUi()}else $('#proMsg').textContent='That code did not match. Please check it and try again.'};
+window.CBOutfitBridge={
+ cameraFrame(){try{if(stream)lastFrame=grabFrame()}catch(e){}return lastFrame},
+ editorFrame(){try{return base?process(base,1):null}catch(e){return null}}
+};
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.CBApp={show,demo,params:()=>params,setParams:p=>{params={...CB.DEF,...p};syncSl();render()},formData,formCanvas};

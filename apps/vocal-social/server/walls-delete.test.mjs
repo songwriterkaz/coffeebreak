@@ -149,6 +149,21 @@ ok(byOwner.status === 200, 'wall owner can delete a post on their wall');
 let ownerFeed = await call('/api/walls/hostwall?channel=vocal');
 ok(!(await ownerFeed.json()).posts.some(p => p.id === id3), 'owner delete removes the post from the wall');
 
+posted = await call('/api/walls', { method: 'POST', token: authorTok, body: { text: 'Edit me', channel: 'vocal' } });
+postBody = await posted.json();
+const editId = postBody.post.id;
+let strangerEdit = await call('/api/walls/' + editId, { method: 'PATCH', token: otherTok, body: { text: 'Nope' } });
+let strangerEditBody = await strangerEdit.json();
+ok(strangerEdit.status === 403 && strangerEditBody.error === 'You can only edit your own posts.', 'another person cannot edit the post');
+ok(!/!/.test(strangerEditBody.error || ''), 'edit refusal has no exclamation');
+let authorEdit = await call('/api/walls/' + editId, { method: 'PATCH', token: authorTok, body: { text: 'Edited on the server' } });
+let authorEditBody = await authorEdit.json();
+ok(authorEdit.status === 200 && authorEditBody.ok === true && authorEditBody.post.text === 'Edited on the server', 'author edit updates the text');
+let editedFeed = await call('/api/walls/feed?channel=vocal', { token: authorTok });
+ok((await editedFeed.json()).posts.some(p => p.id === editId && p.text === 'Edited on the server'), 'edited text is in the shared feed');
+let signedOutEdit = await call('/api/walls/' + editId, { method: 'PATCH', body: { text: 'No token' } });
+ok(signedOutEdit.status === 401, 'edit without a token is refused');
+
 let missing = await call('/api/walls/w-missing', { method: 'DELETE', token: authorTok });
 let missingBody = await missing.json();
 ok(missing.status === 404 && missingBody.error === 'That post is not here.', 'missing post delete is 404: ' + missing.status + ' ' + (missingBody.error || ''));
