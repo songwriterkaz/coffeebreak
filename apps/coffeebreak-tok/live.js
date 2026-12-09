@@ -517,7 +517,19 @@
         gain.connect(dest);
         osc.start();
         var stream = dest.stream;
-        stream.__cbSilence = { ctx: ctx, osc: osc };
+        /* The offer has to include video or the host camera has no path back. */
+        var canvas = root.document && root.document.createElement('canvas');
+        var videoTrack = null;
+        if (canvas && canvas.captureStream) {
+          canvas.width = 16;
+          canvas.height = 16;
+          var g = canvas.getContext('2d');
+          if (g) { g.fillStyle = '#111'; g.fillRect(0, 0, 16, 16); }
+          var captured = canvas.captureStream(5);
+          videoTrack = captured.getVideoTracks()[0] || null;
+          if (videoTrack) stream.addTrack(videoTrack);
+        }
+        stream.__cbSilence = { ctx: ctx, osc: osc, canvas: canvas, videoTrack: videoTrack };
         return stream;
       } catch (e) { return null; }
     }

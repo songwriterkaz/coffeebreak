@@ -22,3 +22,5 @@ npx wrangler deploy apps/vocal-social/server/worker.js --name cb-vocal-social
 ```
 
 Until that deploy is done, the live API does not accept text posts. The pages keep those notes in the browser and label them "On this device for now".
+
+The `tok` channel is the Coffeebreak live list. A host posts a title and peer id, viewers comment on that post, and a wall report uses `POST /api/report` with `{ "type": "wall" }`. Three reports hide the listing. `worker.js` accepts this channel. The worker already hosted at https://cb-vocal-social.coffeebreaks.workers.dev does not, until someone who can run `npx wrangler login` deploys `worker.js`. This repo has no Cloudflare API token, so the hosted worker is not updated from here.
