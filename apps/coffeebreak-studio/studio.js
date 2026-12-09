@@ -1,39 +1,36 @@
-import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client@2.8.0/dist/index.min.js";
-import { makeSong } from "./studio-core.js";
+import { makeSong, isQuotaError } from "./studio-core.js";
 import { mixToWavBlob, wavFilename, wavProgressText, WAV_DONE_TEXT, WAV_FAIL_TEXT, WAV_EMPTY_TEXT } from "./wav-export.mjs";
+import {
+  DAILY_TARGET, ENGINE_RATES, KEEP_DEFAULT, MAX_BATCH, PAGE_SIZE, REMOTE_LIMIT_COPY, ROW_HEIGHT,
+  cleanLibrary, clampBatchCount, createMemoryStore, describeStorage, encodeWav, engineLabel,
+  exportAndDrop, formatBytes, memoryStorage, migrateLegacy, pageSlice, planTidy,
+  requestPersistentStorage, todayKey, unpackAudio, visibleRows,
+} from "./studio-storage.mjs";
+import { commitSong, runBatch, seedBatch, shownToday } from "./studio-batch.mjs";
+import { renderSong } from "./browser-engine.mjs";
+import { openStudioStore } from "./studio-idb.mjs";
 
 const $ = (id) => document.getElementById(id);
-const LIST_KEY = "cbStudioSongs.v1";
 const TOKEN_KEY = "cbStudioHfToken";
 const CHIPS = ["pop", "female vocal", "male vocal", "country", "rock", "R&B", "soul", "gospel", "hip hop", "EDM", "lofi", "ballad", "piano", "acoustic guitar", "strings", "sad", "happy", "romantic", "energetic", "120 BPM"];
+const CBTEST = new URLSearchParams(location.search).get("cbtest") === "1";
 
-// ---------- tiny IndexedDB store for the audio itself ----------
-function db() {
-  return new Promise((res, rej) => {
-    const r = indexedDB.open("cbStudio", 1);
-    r.onupgradeneeded = () => r.result.createObjectStore("audio");
-    r.onsuccess = () => res(r.result);
-    r.onerror = () => rej(r.error);
-  });
-}
-async function putAudio(id, blob) {
-  const d = await db();
-  return new Promise((res, rej) => { const t = d.transaction("audio", "readwrite"); t.objectStore("audio").put(blob, id); t.oncomplete = res; t.onerror = () => rej(t.error); });
-}
-async function getAudio(id) {
-  const d = await db();
-  return new Promise((res, rej) => { const t = d.transaction("audio").objectStore("audio").get(id); t.onsuccess = () => res(t.result || null); t.onerror = () => rej(t.error); });
-}
-async function delAudio(id) {
-  const d = await db();
-  return new Promise((res) => { const t = d.transaction("audio", "readwrite"); t.objectStore("audio").delete(id); t.oncomplete = res; t.onerror = res; });
-}
-
-function loadList() { try { return JSON.parse(localStorage.getItem(LIST_KEY) || "[]"); } catch (e) { return []; } }
-function saveList(l) { localStorage.setItem(LIST_KEY, JSON.stringify(l.slice(0, 50))); }
+let store = null;
+let library = [];
+let paintedKey = "";
+let scrollRaf = 0;
+let stopRequested = false;
+let batchPromise = null;
+let clientPromise = null;
+let currentUrl = null;
 
 function setStatus(msg, kind) {
   const s = $("status");
+  s.textContent = msg;
+  s.className = "status" + (kind ? " " + kind : "");
+}
+function setBatchStatus(msg, kind) {
+  const s = $("batchStatus");
   s.textContent = msg;
   s.className = "status" + (kind ? " " + kind : "");
 }
@@ -44,8 +41,33 @@ function extOf(blob, url) {
   if (/flac/.test(t) || /\.flac/i.test(url)) return "flac";
   return "mp3";
 }
+function browserStorage() {
+  try {
+    localStorage.setItem("__cbStudioProbe", "1");
+    localStorage.removeItem("__cbStudioProbe");
+    return localStorage;
+  } catch (e) {
+    return memoryStorage();
+  }
+}
+function cleanOn() {
+  return !window.CBCleanVocal || typeof window.CBCleanVocal.isOn !== "function" || window.CBCleanVocal.isOn();
+}
+function keepValue() {
+  const n = Math.floor(Number($("keepN").value));
+  if (!n || n < 1) return KEEP_DEFAULT;
+  return Math.min(MAX_BATCH, n);
+}
+function testMax() {
+  if (!CBTEST) return Infinity;
+  try {
+    const n = Number(sessionStorage.getItem("cbtestMax") || "");
+    return n > 0 ? n : Infinity;
+  } catch (e) {
+    return Infinity;
+  }
+}
 
-// ---------- UI ----------
 const chipBox = $("chips");
 CHIPS.forEach((c) => {
   const b = document.createElement("button");
@@ -63,8 +85,7 @@ $("saveToken").onclick = () => {
 };
 $("clearToken").onclick = () => { localStorage.removeItem(TOKEN_KEY); $("token").value = ""; setStatus("Token removed."); };
 
-let currentUrl = null;
-function showSong(title, blobOrUrl, info) {
+function showSong(title, blobOrUrl, info, scroll) {
   if (currentUrl && currentUrl.startsWith("blob:")) URL.revokeObjectURL(currentUrl);
   const url = typeof blobOrUrl === "string" ? blobOrUrl : URL.createObjectURL(blobOrUrl);
   currentUrl = url;
@@ -75,7 +96,7 @@ function showSong(title, blobOrUrl, info) {
   $("dl").download = safeName(title) + "." + extOf(typeof blobOrUrl === "string" ? null : blobOrUrl, url);
   $("resInfo").textContent = info || "";
   clearWavProgress();
-  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (scroll !== false) $("result").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function clearWavProgress() {
@@ -148,42 +169,253 @@ $("dlWav").onclick = async function () {
   }
 };
 
-async function renderList() {
-  const ul = $("songList");
-  const list = loadList();
-  ul.innerHTML = "";
-  if (!list.length) { ul.innerHTML = '<li class="muted">No songs yet. Make your first one above!</li>'; return; }
-  list.forEach((s) => {
-    const li = document.createElement("li");
-    const t = document.createElement("div"); t.className = "t"; t.textContent = s.title;
-    const m = document.createElement("div"); m.className = "m"; m.textContent = new Date(s.at).toLocaleString() + " · " + s.duration + "s · " + s.style;
-    const acts = document.createElement("div"); acts.className = "acts";
-    const play = document.createElement("button"); play.className = "small"; play.textContent = "▶ Play";
-    play.onclick = async () => {
-      const blob = await getAudio(s.id).catch(() => null);
-      if (blob) showSong(s.title, blob, "From your saved songs.");
-      else setStatus("Sorry, this song's audio is no longer stored in this browser.", "err");
-    };
-    const reuse = document.createElement("button"); reuse.className = "small ghost"; reuse.textContent = "Reuse lyrics";
-    reuse.onclick = () => { $("title").value = s.title; $("style").value = s.style; $("lyrics").value = s.lyrics; window.scrollTo({ top: 0, behavior: "smooth" }); };
-    const del = document.createElement("button"); del.className = "small ghost"; del.textContent = "Delete";
-    del.onclick = async () => {
-      if (!confirm("Delete \"" + s.title + "\" from this browser?")) return;
-      await delAudio(s.id); saveList(loadList().filter((x) => x.id !== s.id)); renderList();
-    };
-    acts.append(play, reuse, del);
-    li.append(t, m, acts);
-    ul.appendChild(li);
-  });
-}
-
 async function toBlob(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error("download failed " + r.status);
   return r.blob();
 }
 
+async function loadClient() {
+  if (!clientPromise) clientPromise = import("https://cdn.jsdelivr.net/npm/@gradio/client@2.8.0/dist/index.min.js");
+  try {
+    return await clientPromise;
+  } catch (err) {
+    clientPromise = null;
+    throw err;
+  }
+}
+
+async function makeRemote(song, onStatus) {
+  if (CBTEST) {
+    const err = new Error("ZeroGPU quota exceeded");
+    err.quota = true;
+    throw err;
+  }
+  const mod = await loadClient();
+  const token = localStorage.getItem(TOKEN_KEY) || "";
+  const res = await makeSong(mod.Client, song, onStatus || (() => {}), token);
+  let blob = await toBlob(res.url);
+  if (cleanOn() && window.CBCleanVocal && typeof window.CBCleanVocal.polishSongBlob === "function") {
+    try { blob = await window.CBCleanVocal.polishSongBlob(blob); } catch (e) { /* keep the engine audio */ }
+  }
+  return {
+    bytes: new Uint8Array(await blob.arrayBuffer()),
+    mime: blob.type || "audio/mpeg",
+    backend: res.backend,
+    engineKind: "remote",
+  };
+}
+
+async function makeBrowser(song) {
+  if (CBTEST) {
+    return {
+      bytes: encodeWav([new Float32Array([0.2, -0.2, 0.2, -0.2])], 8000),
+      mime: "audio/wav",
+      backend: "In-browser engine",
+      engineKind: "browser",
+      note: "On-device arrangement. This is not the remote ACE-Step model.",
+    };
+  }
+  const rendered = renderSong(song, { clean: cleanOn(), cleanApi: window.CBCleanVocal });
+  return rendered;
+}
+
+async function blobFromProduced(id, produced) {
+  const stored = id ? await store.getAudio(id) : null;
+  if (stored) {
+    const unpacked = await unpackAudio(stored);
+    return new Blob([unpacked.bytes], { type: unpacked.mime || "audio/wav" });
+  }
+  if (produced && produced.channels) return new Blob([encodeWav(produced.channels, produced.sampleRate)], { type: "audio/wav" });
+  if (produced && produced.bytes) return new Blob([produced.bytes], { type: produced.mime || "audio/mpeg" });
+  return null;
+}
+
+function paintRates() {
+  $("remoteLimit").textContent = REMOTE_LIMIT_COPY;
+  const ul = $("engineRates");
+  ul.replaceChildren();
+  [
+    ["Remote engine, no token", ENGINE_RATES.remoteFree],
+    ["Remote engine, with a token", ENGINE_RATES.remoteToken],
+    ["In-browser engine", ENGINE_RATES.browser],
+  ].forEach(([name, rate]) => {
+    const li = document.createElement("li");
+    li.textContent = name + ": " + rate;
+    ul.appendChild(li);
+  });
+}
+
+async function refreshStorage() {
+  const report = await Promise.race([
+    requestPersistentStorage(navigator.storage),
+    new Promise((resolve) => setTimeout(() => resolve(describeStorage(null, false)), 2000)),
+  ]);
+  $("storageLine").textContent = report.text || describeStorage(null, false).text;
+}
+
+async function refreshToday() {
+  const n = shownToday(await store.getMeta("madeDay"), Date.now());
+  $("todayCount").textContent = "Songs made today: " + n + " / " + DAILY_TARGET.toLocaleString("en-US");
+}
+
+async function renderRemoteNote() {
+  const blocked = (await store.getMeta("remoteBlockedDay")) === todayKey(Date.now());
+  $("remotePause").hidden = !blocked;
+  $("tryRemote").hidden = !blocked;
+  $("remotePause").textContent = blocked
+    ? "Remote engine paused for today after its daily limit or a rate limit. New songs use the in-browser engine until you try the remote engine again."
+    : "";
+}
+
+async function renderTidyNote() {
+  const keep = keepValue();
+  const songs = library.length ? library : await store.listSongs();
+  const plan = planTidy(songs, keep);
+  $("tidyNote").textContent = plan.drop.length
+    ? plan.drop.length + " older songs can be exported as a ZIP, then removed. This device keeps the newest " + keep + "."
+    : "This device keeps the newest " + keep + " songs. Nothing is waiting to be tidied.";
+}
+
+function songRow(song) {
+  const li = document.createElement("li");
+  const title = document.createElement("div");
+  title.className = "t";
+  title.textContent = song.title + " ";
+  const badge = document.createElement("span");
+  badge.className = "engine " + (song.engineKind === "browser" ? "browser" : "remote");
+  badge.textContent = engineLabel(song);
+  title.appendChild(badge);
+  const meta = document.createElement("div");
+  meta.className = "m";
+  meta.textContent = new Date(song.at || Date.now()).toLocaleString() + " · " + (song.duration || "?") + "s · " + String(song.style || "").slice(0, 90);
+  const acts = document.createElement("div");
+  acts.className = "acts";
+  const play = document.createElement("button");
+  play.type = "button"; play.className = "small"; play.textContent = "▶ Play";
+  play.onclick = async () => {
+    const blob = await blobFromProduced(song.id);
+    if (blob && blob.size) showSong(song.title, blob, engineLabel(song));
+    else setStatus("Sorry, this song's audio is no longer stored in this browser.", "err");
+  };
+  const reuse = document.createElement("button");
+  reuse.type = "button"; reuse.className = "small ghost"; reuse.textContent = "Reuse lyrics";
+  reuse.onclick = () => {
+    $("title").value = song.title || "";
+    $("style").value = song.style || "";
+    $("lyrics").value = song.lyrics || "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const del = document.createElement("button");
+  del.type = "button"; del.className = "small ghost"; del.textContent = "Delete";
+  del.onclick = async () => {
+    if (!confirm("Delete \"" + song.title + "\" from this browser?")) return;
+    await store.deleteAudio(song.id);
+    await store.deleteSong(song.id);
+    await renderList();
+    await renderTidyNote();
+  };
+  acts.append(play, reuse, del);
+  li.append(title, meta, acts);
+  return li;
+}
+
+function paintList() {
+  const view = $("songView");
+  const inner = $("songInner");
+  const ul = $("songList");
+  const count = library.length;
+  if (!count) {
+    inner.style.height = "auto";
+    ul.style.transform = "none";
+    ul.replaceChildren();
+    const li = document.createElement("li");
+    li.className = "muted";
+    li.textContent = "No songs yet. Make your first one above!";
+    ul.appendChild(li);
+    $("pageLabel").textContent = "Page 1 of 1";
+    paintedKey = "empty";
+    return;
+  }
+  const win = visibleRows({
+    scrollTop: view.scrollTop,
+    viewport: view.clientHeight || 480,
+    rowHeight: ROW_HEIGHT,
+    count,
+    overscan: 4,
+  });
+  const page = Math.floor(view.scrollTop / (ROW_HEIGHT * PAGE_SIZE)) + 1;
+  const info = pageSlice(count, page, PAGE_SIZE);
+  $("pageLabel").textContent = "Page " + info.page + " of " + info.pages + " · " + count + " on this device";
+  const key = win.start + ":" + win.end + ":" + library.slice(win.start, win.end).map((s) => s.id + ":" + s.at).join(",");
+  inner.style.height = win.totalHeight + "px";
+  ul.style.transform = "translateY(" + win.paddingTop + "px)";
+  if (key === paintedKey) return;
+  paintedKey = key;
+  const frag = document.createDocumentFragment();
+  for (let i = win.start; i < win.end; i++) frag.appendChild(songRow(library[i]));
+  ul.replaceChildren(frag);
+}
+
+async function renderList() {
+  library = await store.listSongs();
+  paintedKey = "";
+  paintList();
+}
+
+function jumpPage(delta) {
+  const current = Math.floor($("songView").scrollTop / (ROW_HEIGHT * PAGE_SIZE)) + 1;
+  const info = pageSlice(library.length, current + delta, PAGE_SIZE);
+  $("songView").scrollTop = info.start * ROW_HEIGHT;
+  paintList();
+}
+
+function renderProgress(progress) {
+  if (!progress || !progress.total) return;
+  $("batchBar").value = Math.round((progress.done / progress.total) * 100);
+  setBatchStatus("Batch: " + progress.done + " done, " + progress.running + " running, " + progress.queued + " queued, " + progress.failed + " failed.", progress.running ? "busy" : "");
+}
+
+function ensureBatch() {
+  if (batchPromise) return batchPromise;
+  batchPromise = runBatch(store, {
+    parallelism: Number($("parallel").value) || 3,
+    maxJobs: testMax(),
+    autoTidy: !!$("autoExport").checked,
+    downloadZip: async (bytes, slice, part) => {
+      downloadBlob(new Blob([bytes], { type: "application/zip" }), "coffeebreak-older-songs-" + ((part || 0) + 1) + ".zip");
+    },
+    shouldStop: () => stopRequested,
+    makeRemote: (song) => makeRemote(song, (message) => setBatchStatus(message, "busy")),
+    makeBrowser,
+    onRemoteBlocked: async () => {
+      setBatchStatus("Remote daily limit or rate limit hit. The rest of this batch uses the in-browser engine.", "err");
+      await renderRemoteNote();
+    },
+    onTidyWait: async () => {
+      setBatchStatus("Paused so you can export older songs before they are removed.");
+      await renderTidyNote();
+    },
+    onProgress: async (progress) => {
+      renderProgress(progress);
+      await refreshToday();
+      await renderList();
+      await renderTidyNote();
+    },
+  }).catch((err) => {
+    setBatchStatus("Batch stopped. " + ((err && err.message) || err), "err");
+  }).finally(() => {
+    batchPromise = null;
+    refreshToday();
+    renderList();
+    renderRemoteNote();
+    refreshStorage();
+  });
+  return batchPromise;
+}
+
 $("go").onclick = async () => {
+  await booted;
   const title = $("title").value.trim() || "My Coffeebreak Song";
   const style = $("style").value.trim();
   let lyrics = $("lyrics").value.trim();
@@ -191,44 +423,175 @@ $("go").onclick = async () => {
   if (!style) { setStatus("Add a few style tags first, like: pop, female vocal, piano.", "err"); return; }
   if (instrumental) lyrics = "[Instrumental]";
   else if (!lyrics) { setStatus("Add some lyrics so there's something to sing (or tick Instrumental).", "err"); return; }
-  const song = { style, lyrics, duration: Number($("duration").value), lang: $("lang").value };
+  const song = { style, lyrics, duration: Number($("duration").value), lang: $("lang").value, instrumental };
   const btn = $("go");
-  btn.disabled = true; btn.textContent = "🎶 Making your song...";
-  setStatus("Starting the free music engine...", "busy");
+  btn.disabled = true;
+  btn.textContent = "🎶 Making your song...";
+  setStatus("Starting...", "busy");
   try {
-    const token = localStorage.getItem(TOKEN_KEY) || "";
-    const res = await makeSong(Client, song, (m) => setStatus(m, "busy"), token);
-    let blob = null;
-    try { blob = await toBlob(res.url); } catch (e) { /* fall back to the URL */ }
-    if (blob && !instrumental && window.CBCleanVocal && typeof window.CBCleanVocal.polishSongBlob === "function") {
-      try { blob = await window.CBCleanVocal.polishSongBlob(blob); } catch (e) { /* keep the engine audio */ }
-    }
-    const info = "Made with " + res.backend + ".";
-    if (blob) {
-      const id = "s" + Date.now();
+    await requestPersistentStorage(navigator.storage).catch(() => {});
+    const blocked = (await store.getMeta("remoteBlockedDay")) === todayKey(Date.now());
+    let produced;
+    if (!blocked) {
       try {
-        await putAudio(id, blob);
-        const list = loadList();
-        list.unshift({ id, title, style, lyrics, duration: song.duration, at: Date.now(), backend: res.backend });
-        saveList(list);
-      } catch (e) { /* storage full or private mode: still play it */ }
-      showSong(title, blob, info);
+        setStatus("Starting the remote music engine...", "busy");
+        produced = await makeRemote(song, (message) => setStatus(message, "busy"));
+      } catch (err) {
+        const message = (err && (err.message || String(err))) || "";
+        if ((err && err.quota) || isQuotaError(message)) {
+          await store.setMeta("remoteBlockedDay", todayKey(Date.now()));
+          setStatus("The remote daily limit or a rate limit was hit, so this song is being made with the in-browser engine.", "busy");
+          produced = await makeBrowser(song);
+          await renderRemoteNote();
+        } else {
+          throw err;
+        }
+      }
     } else {
-      showSong(title, res.url, info + " Download it now; this link expires.");
+      setStatus("Remote engine is paused today. Making this song with the in-browser engine.", "busy");
+      produced = await makeBrowser(song);
     }
-    setStatus("Done! Your song is ready below. 🎉");
-    renderList();
-  } catch (e) {
-    if (e && e.quota) {
-      setStatus("The free music engine's daily allowance for your internet connection is used up. Try again later (it resets about 24 hours after you started), or add a free Hugging Face token under \"Making lots of songs?\" below.", "err");
+    const id = "s" + Date.now();
+    try {
+      await store.putTemp(id, produced.bytes || encodeWav(produced.channels || [new Float32Array([0])], produced.sampleRate || 16000));
+    } catch (e) { /* temp is optional */ }
+    await commitSong(store, { id, title, style, lyrics, duration: song.duration }, produced, Date.now());
+    if (store.deleteTemp) await store.deleteTemp(id);
+    const blob = await blobFromProduced(id, produced);
+    const info = engineLabel({ backend: produced.backend, engineKind: produced.engineKind }) + (produced.note ? ". " + produced.note : "");
+    if (blob) showSong(title, blob, info);
+    setStatus("Done! Your song is ready below.");
+    await refreshToday();
+    await renderList();
+    await renderTidyNote();
+    await refreshStorage();
+  } catch (err) {
+    const message = (err && err.message) || String(err);
+    if ((err && err.quota) || isQuotaError(message)) {
+      setStatus("The free music engine's daily allowance for your internet connection is used up. The batch maker can keep going on the in-browser engine.", "err");
     } else {
-      setStatus("All the free music engines are busy or resting right now. Please try again in a few minutes. (" + ((e && e.message) || e) + ")", "err");
+      setStatus("All the free music engines are busy or resting right now. Please try again in a few minutes. (" + message + ")", "err");
     }
-    if (e && e.all) console.warn("Coffeebreak Studio engine errors:", e.all);
+    if (err && err.all) console.warn("Coffeebreak Studio engine errors:", err.all);
   } finally {
-    btn.disabled = false; btn.textContent = "🎤 Make my song";
+    btn.disabled = false;
+    btn.textContent = "🎤 Make my song";
   }
 };
 
-renderList();
-window.__cbStudioReady = true;
+$("batchGo").onclick = async () => {
+  await booted;
+  const count = clampBatchCount($("batchCount").value);
+  $("batchCount").value = String(count);
+  await store.setMeta("keepN", keepValue());
+  await store.setMeta("tidyWait", 0);
+  await requestPersistentStorage(navigator.storage).catch(() => {});
+  await seedBatch(store, {
+    count,
+    styleMix: $("styleMix").value,
+    lyricSource: $("lyricSource").value,
+    lyrics: $("lyrics").value,
+    title: $("title").value.trim() || "Coffeebreak Song",
+    duration: Number($("duration").value),
+    lang: $("lang").value,
+    instrumental: $("instrumental").checked,
+  });
+  stopRequested = false;
+  setBatchStatus("Batch queued. The remote engine stops at its own daily limit. The in-browser engine keeps going.", "busy");
+  ensureBatch();
+};
+
+$("batchStop").onclick = () => {
+  stopRequested = true;
+  setBatchStatus("Pausing after the songs already started. Reload the page and the queue continues.");
+};
+
+$("tryRemote").onclick = async () => {
+  await booted;
+  await store.setMeta("remoteBlockedDay", "");
+  await renderRemoteNote();
+  setBatchStatus("The remote engine will be tried again. If its daily limit is still used up, songs return to the in-browser engine.");
+};
+
+$("keepN").onchange = async () => {
+  await booted;
+  await store.setMeta("keepN", keepValue());
+  await renderTidyNote();
+};
+
+$("exportOlder").onclick = async () => {
+  await booted;
+  const result = await exportAndDrop(store, keepValue(), {
+    download: (bytes, slice, part) => {
+      downloadBlob(new Blob([bytes], { type: "application/zip" }), "coffeebreak-older-songs-" + ((part || 0) + 1) + ".zip");
+    },
+  });
+  await store.setMeta("tidyWait", 0);
+  setStatus(result.dropped ? "Exported " + result.dropped + " older songs, then removed them from this device." : "The newest songs already fit on this device.");
+  await renderList();
+  await renderTidyNote();
+  const jobs = await store.listJobs();
+  if (jobs.some((job) => job.status === "queued" || job.status === "running")) ensureBatch();
+};
+
+$("removeOlder").onclick = async () => {
+  await booted;
+  const plan = planTidy(await store.listSongs(), keepValue());
+  if (!plan.drop.length) { setStatus("The newest songs already fit on this device."); return; }
+  if (!confirm("Remove " + plan.drop.length + " older songs from this device without a ZIP? Export them first if you want to keep them.")) return;
+  const result = await exportAndDrop(store, keepValue(), { skipZip: true });
+  await store.setMeta("tidyWait", 0);
+  setStatus("Removed " + result.dropped + " older songs from this device.");
+  await renderList();
+  await renderTidyNote();
+};
+
+$("cleanBtn").onclick = async () => {
+  await booted;
+  if (!confirm("Clean up cached model files, temporary audio, failed or empty songs, and duplicates?")) return;
+  const before = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate().catch(() => ({ usage: 0 })) : { usage: 0 };
+  const report = await cleanLibrary(store, { caches: window.caches, cachePrefixes: ["cb-studio", "ace-step"] });
+  const after = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate().catch(() => ({ usage: 0 })) : { usage: 0 };
+  const deviceFreed = Math.max(0, (before.usage || 0) - (after.usage || 0));
+  const freed = Math.max(report.freed, deviceFreed);
+  $("cleanMsg").hidden = false;
+  $("cleanMsg").textContent = "Clean up finished. Space freed: " + formatBytes(freed) + ". Removed " + report.removedFailed + " failed, " + report.removedEmpty + " empty, " + report.removedDuplicates + " duplicates.";
+  await refreshStorage();
+  await renderList();
+};
+
+$("pagePrev").onclick = () => jumpPage(-1);
+$("pageNext").onclick = () => jumpPage(1);
+$("songView").addEventListener("scroll", () => {
+  if (scrollRaf) return;
+  scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; paintList(); });
+});
+
+async function boot() {
+  try {
+    try { store = await openStudioStore(); }
+    catch (e) { store = createMemoryStore(); }
+    await migrateLegacy(store, browserStorage(), async (id) => store.getAudio(id));
+    const keep = await store.getMeta("keepN");
+    $("keepN").value = String(keep || KEEP_DEFAULT);
+    if (!keep) await store.setMeta("keepN", KEEP_DEFAULT);
+    paintRates();
+    await refreshStorage();
+    await refreshToday();
+    await renderRemoteNote();
+    await renderList();
+    await renderTidyNote();
+    const jobs = await store.listJobs();
+    if (!(await store.getMeta("tidyWait")) && jobs.some((job) => job.status === "queued" || job.status === "running")) {
+      setBatchStatus("Resuming the saved batch.", "busy");
+      ensureBatch();
+    }
+  } catch (err) {
+    console.warn(err);
+    setStatus("This browser blocked saved songs. You can still make a song and download it.", "err");
+  } finally {
+    window.__cbStudioReady = true;
+  }
+}
+
+const booted = boot();
