@@ -528,6 +528,16 @@
     const each = vDur / nuc.length;
     nuc.forEach(function (ph) { push(ph, each); });
     coda.forEach(function (pair) { push(pair[0], pair[1]); });
+    const span = t - t0;
+    if (span > slot + 0.0005 && span > 0) {
+      const k = slot / span;
+      let tt = t0;
+      for (let i = 0; i < segs.length; i++) {
+        segs[i].d *= k;
+        segs[i].t = tt;
+        tt += segs[i].d;
+      }
+    }
     return segs;
   }
 
@@ -605,9 +615,33 @@
     }
   }
 
+  function soundApi() {
+    const g = typeof globalThis !== 'undefined' ? globalThis : null;
+    if (g && g.CBVocalSound && typeof g.CBVocalSound.style === 'function') return g.CBVocalSound;
+    if (typeof require === 'function') {
+      try { return require('../shared/vocal-sound.js'); } catch (e) { return null; }
+    }
+    return null;
+  }
+
   function sing(score, opts) {
     opts = opts || {};
-    const st = opts.style || {};
+    const given = opts.style || {};
+    /* Softer than a flat synth: a little breath and vibrato, with the glide
+       capped inside each note so the vowel center is the written pitch. */
+    const SOFT = { formant: 0.98, vibrato: 0.9, breath: 1.05, scoop: 1, rd: -0.03, oq: 0.015 };
+    let st = {
+      formant: given.formant > 0 ? +given.formant : SOFT.formant,
+      vibrato: given.vibrato != null ? +given.vibrato : SOFT.vibrato,
+      breath: given.breath != null ? +given.breath : SOFT.breath,
+      scoop: given.scoop != null ? +given.scoop : SOFT.scoop,
+      rd: given.rd != null ? +given.rd : SOFT.rd,
+      oq: given.oq != null ? +given.oq : SOFT.oq
+    };
+    if (opts.sound !== false) {
+      const sound = soundApi();
+      if (sound) st = sound.style(st);
+    }
     const formant = st.formant > 0 ? +st.formant : 1;
     const vibScale = st.vibrato != null ? +st.vibrato : 1;
     const breathScale = st.breath != null ? +st.breath : 1;
@@ -718,7 +752,7 @@
       const targetHz = midiHz(clamp(seg.p, 48, 84));
       const fromHz = prevHz > 0 ? prevHz : targetHz * Math.pow(2, typ === 'vowel' ? -0.06 : -0.02);
       const leap = Math.abs(Math.log2(targetHz / Math.max(70, fromHz)));
-      const glideT = clamp(0.09 + leap * 0.14, 0.09, 0.32);
+      const glideT = Math.min(clamp(0.045 + leap * 0.1, 0.04, 0.16), Math.max(0.035, seg.d * 0.32));
       const phraseLike = typ === 'vowel';
       const scoopCents = ((phraseLike && leap > 0.08 ? 50 : 28) + rand() * 35) * scoopScale * (typ === 'vowel' ? 1 : 0.25);
       const scoopT = 0.05 + rand() * 0.035;
@@ -854,6 +888,18 @@
       for (let i = 0; i < n; i++) mono[i] *= g;
     }
     vocalChain(mono, sr);
+    const sound = opts.sound === false ? null : soundApi();
+    const tone = sound && sound.tone ? sound.tone() : null;
+    if (tone && (Math.abs(tone.lowDb || 0) > 0.05 || Math.abs(tone.presenceDb || 0) > 0.05)) {
+      const low = biquad('lowshelf', 220, 0.7, tone.lowDb || 0, sr);
+      const air = biquad('peaking', 3500, 0.8, tone.presenceDb || 0, sr);
+      for (let i = 0; i < n; i++) mono[i] = air(low(mono[i]));
+      peak = peakOf(mono);
+      if (peak > 0.9) {
+        const g = 0.86 / peak;
+        for (let i = 0; i < n; i++) mono[i] *= g;
+      }
+    }
 
     const left = new Float32Array(n);
     const right = new Float32Array(n);
