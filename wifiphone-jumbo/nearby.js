@@ -1,5 +1,5 @@
 /* Coffeebreak "Add phone nearby" (AirDrop style connect flow). Reusable, no dependencies except optional
-   qrcode.min.js (QR), jsqr.js (scanner fallback) and PeerJS (pairing code).
+   ../oneapp-phone/qrcode.min.js (QR), ../oneapp-phone/jsqr.js (scanner fallback) and PeerJS (pairing code).
    Coffeebreak keeps all rights to its products, designs, apps, name and logo. */
 (function(){
 'use strict';
@@ -32,7 +32,7 @@ function osNote(){if(isIOS)return 'iPhone: a web page cannot start AirDrop by it
  if(isAnd)return 'Android: the Share button opens the Android share sheet, which includes Nearby Share (Quick Share). Pick the other phone there.';
  return 'iPhone: a web page cannot start AirDrop by itself, but the iPhone share sheet that Share opens includes AirDrop. Android: the share sheet includes Nearby Share (Quick Share).'}
 function refresh(){if(!ui.lnk)return;ui.lnk.value=addLink(true);ui.qr.innerHTML='';
- try{new QRCode(ui.qr,{text:addLink(false),width:200,height:200,colorDark:'#3b2417',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){ui.qr.textContent='QR code needs qrcode.min.js'}
+ try{new QRCode(ui.qr,{text:addLink(false),width:200,height:200,colorDark:'#3b2417',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){ui.qr.textContent='QR code needs ../oneapp-phone/qrcode.min.js'}
  ui.qrt.textContent=addLink(false);ui.num.textContent=myNum()||''}
 /* tell the inviter that I opened their link so they can add me back (needs host support, see README) */
 function sayJoined(n){if(!H.joinBack||!H.getPeer)return;joinedQ.push({n,t:0});flushJoined()}
@@ -67,7 +67,7 @@ function usePair(){const code=digits(ui.pin.value),res=ui.pres;
   c.on('error',()=>fin('Could not connect. Try the same WiFi on both phones.'))};
  if(p.open)go();else p.on('open',go)}
 /* scanner */
-const loadJsQR=()=>new Promise((res,rej)=>{if(window.jsQR)return res();const s=el('script',{src:H.jsqrSrc||'jsqr.js',onload:res,onerror:rej});D.head.append(s)});
+const loadJsQR=()=>new Promise((res,rej)=>{if(window.jsQR)return res();const s=el('script',{src:H.jsqrSrc||'../oneapp-phone/jsqr.js',onload:res,onerror:rej});D.head.append(s)});
 async function scanStart(){ui.scan.style.display='block';
  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});ui.sv.srcObject=scanStream;ui.sv.play&&ui.sv.play()}catch(e){scanStop();return toast('Camera needed to scan')}
  let bd=null;try{if(window.BarcodeDetector)bd=new BarcodeDetector({formats:['qr_code']})}catch(e){}

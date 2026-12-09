@@ -65,7 +65,7 @@ body{padding-bottom:56px !important}
 <div id="msg" class="hide"></div>
 <footer>Coffeebreak keeps all rights to this game, its design, name and logo. Please do not copy it or make your own version.</footer>
 <script type="module">
-import * as THREE from './three.module.js';
+import * as THREE from '../../mansion-vr/three.module.min.js';
 const $=id=>document.getElementById(id);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.xr.enabled=true;document.body.prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xf6b6cf);scene.fog=new THREE.Fog(0xf6b6cf,30,140);

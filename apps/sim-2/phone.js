@@ -122,7 +122,7 @@ function drawList(){var Lst=live().sort(function(a,b){return a.n.localeCompare(b
   btn('🗑️ Delete','',function(){if(confirm('Delete '+c.n+'?'))merge([{k:c.k,n:c.n,t:Date.now(),del:true}])});d.appendChild(r)})}
 var camS,scanT;function stopScan(){clearTimeout(scanT);if(camS)camS.getTracks().forEach(function(t){t.stop()});camS=null}
 function gotCode(txt){var p=parse(txt);stopScan();if(!p||!p.c){flash('Not a Coffeebreak code');return}upsert(p.n,p.a,'');target=p.a;fill();link(p.a).want=true;flash('Added '+p.n);show('pContacts')}
-function loadJsQR(f){if(window.jsQR)return f();var sc=document.createElement('script');sc.src='jsQR.js';sc.onload=f;document.head.appendChild(sc)}
+function loadJsQR(f){if(window.jsQR)return f();var sc=document.createElement('script');sc.src='../../oneapp-phone/jsqr.js';sc.onload=f;document.head.appendChild(sc)}
 $('#bScan').onclick=function(){show('pScan');if($('#pScan').classList.contains('hide'))return;var v=$('#cam');
  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){camS=s;v.srcObject=s;v.play();var det=('BarcodeDetector' in window)?new BarcodeDetector({formats:['qr_code']}):null,cv=document.createElement('canvas'),cx=cv.getContext('2d');
  function tick(){if(!camS)return;if(v.readyState<2){scanT=setTimeout(tick,200);return}
@@ -151,6 +151,6 @@ CB.hasCam(function(y){if(!y)$('#bScan').classList.add('hide')});
 CB.keys(function(){if(taken)return;if(cs=='in')$('#answer').click();else $('#call').click()},function(){$('#mute').click()});
 function askNote(){if(MODE=='phone'&&window.Notification&&Notification.permission=='default')try{Notification.requestPermission()}catch(e){}}
 document.addEventListener('click',function n(){document.removeEventListener('click',n,true);askNote()},true);
-function notify(who){try{if(window.Notification&&Notification.permission=='granted'&&(document.hidden||!document.hasFocus())){var n=new Notification(who+' is calling',{body:'Open Coffeebreak Phone 2 to answer',icon:'icon.png',tag:'cbcall',requireInteraction:true});n.onclick=function(){window.focus();n.close()}}}catch(e){}}
+function notify(who){try{if(window.Notification&&Notification.permission=='granted'&&(document.hidden||!document.hasFocus())){var n=new Notification(who+' is calling',{body:'Open Coffeebreak Phone 2 to answer',icon:'../app/icon.png',tag:'cbcall',requireInteraction:true});n.onclick=function(){window.focus();n.close()}}}catch(e){}}
 window.cbDebug=function(){var L=target&&links.get(target);return {cs:cs,open:!!(L&&L.open),via:L&&L.via,ntfy:sig&&sig.up.ntfy,pj:sig&&sig.up.pj,taken:taken,att:L&&L.att,me:myAddr,st:$('#st').textContent}};
 })();

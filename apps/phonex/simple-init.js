@@ -45,7 +45,7 @@ async function help(ctx){
  if(y){ctx.say('Opening your phone call screen.',{icon:'call',sub:'Press the green call button.'});ctx.go('tel:000')}
  else ctx.say('Okay. No call was made.',{icon:'check'})}
 CBS.init({
- title:'Phone X',sub:'Coffeebreak',logo:'cb-logo.jpg',theme:{bg:'#eef1f8'},
+ title:'Phone X',sub:'Coffeebreak',logo:'../../shoes/cb-logo.jpg',theme:{bg:'#eef1f8'},
  hello:'Tap a big button.',resume:'All done. Tap a big button to go again.',
  disclaimer:'Free Wi-Fi calls and messages between Coffeebreak Phone X users. Not a phone company SIM. Wi-Fi only phones may not be able to call 000.',
  hide:['#cbPhys','#aod'],

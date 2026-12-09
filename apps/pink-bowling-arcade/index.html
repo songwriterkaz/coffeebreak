@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Coffeebreak Pink Bowling Arcade</title><link rel="icon" href="logo.png">
+<title>Coffeebreak Pink Bowling Arcade</title><link rel="icon" href="../projector-games/logo.png">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#14031a;font-family:system-ui,-apple-system,sans-serif;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none}
 canvas{display:block}
@@ -28,7 +28,7 @@ a{color:#ffe36e}
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","cannon-es":"https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"}}</script>
 <script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<img id="logo" src="logo.png" alt="Coffeebreak">
+<img id="logo" src="../projector-games/logo.png" alt="Coffeebreak">
 <div id="nav"><span id="tix">0 tickets</span></div>
 <div id="hud"></div><div id="score"></div><div id="cele"></div>
 <div class="panel" id="kara"><h2>Karaoke stage</h2><div id="songs"></div><div id="lyr"></div>
@@ -36,7 +36,7 @@ a{color:#ffe36e}
 <div class="panel" id="shop"><h2>Ticket shop</h2><div id="shopl"></div></div>
 <div id="pad"><span></span><button class="b" data-k="ArrowUp">&#9650;</button><span></span><button class="b" data-k="ArrowLeft">&#9664;</button><span></span><button class="b" data-k="ArrowRight">&#9654;</button><span></span><button class="b" data-k="ArrowDown">&#9660;</button><span></span></div>
 <div class="ctl" id="clawc"><button class="b" id="drop" style="padding:16px 22px;font-size:18px">Drop</button></div>
-<div id="menu"><img src="logo.png" alt="Coffeebreak"><h1>Coffeebreak Pink Bowling Arcade</h1>
+<div id="menu"><img src="../projector-games/logo.png" alt="Coffeebreak"><h1>Coffeebreak Pink Bowling Arcade</h1>
 <p>Bowl ten frames in a pink neon alley, then visit the arcade corner for the claw machine, skee-ball and air hockey. Sing on the karaoke stage and spend tickets on ball skins and outfits.</p>
 <p>Bowling and skee-ball: drag or swipe up to throw. Curve the end of your swipe to add spin. Faster swipes throw harder.</p>
 <button class="b" id="start" style="font-size:20px;padding:14px 26px">Let's bowl</button></div>
@@ -57,7 +57,7 @@ scene.add(new THREE.HemisphereLight(0xffc2e2,0x2a0830,0.9));const dl=new THREE.D
 const L=(c,e=0)=>new THREE.MeshStandardMaterial({color:c,emissive:e,roughness:0.5});
 const neon=c=>new THREE.MeshBasicMaterial({color:c});
 const mesh=(g,m,x=0,y=0,z=0,p=scene)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
-const logoTex=new THREE.TextureLoader().load('logo.png');
+const logoTex=new THREE.TextureLoader().load('../projector-games/logo.png');
 function textTex(t,col='#ff4fa3',w=512,h=128){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');let fs=h*0.55;x.font='bold '+fs+'px system-ui,sans-serif';const mw=x.measureText(t).width;if(mw>w*0.92){fs*=w*0.92/mw;x.font='bold '+fs+'px system-ui,sans-serif'}x.textAlign='center';x.textBaseline='middle';x.shadowColor=col;x.shadowBlur=20;x.fillStyle='#fff';x.fillText(t,w/2,h/2);x.fillStyle=col;x.globalAlpha=0.5;x.fillText(t,w/2,h/2);return new THREE.CanvasTexture(c)}
 const sign=(t,col,w,h,x,y,z,ry=0,p=scene)=>{const m=mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:textTex(t,col),transparent:true}),x,y,z,p);m.rotation.y=ry;return m};
 // ---------- ball skins & outfits ----------
@@ -204,7 +204,7 @@ function throwSkee(power,aim){if(sk.st!=='aim'||sk.balls<=0)return;sk.st='fly';s
 function hockPtr(e){if(mode!=='Air hockey')return;ndc.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(ndc,cam);const pl=new THREE.Plane(new THREE.Vector3(0,1,0),-0.95);const p=new THREE.Vector3();if(ray.ray.intersectPlane(pl,p)){hock.worldToLocal(p);hk.tx=p.x;hk.tz=p.z}}
 function dropClaw(){if(cl.st==='move')cl.st='down'}
 // ---------- karaoke ----------
-const SONGS=[['/coffeebreak/virtual-music-studio/songs/sweet-juices-cotton-candy.mp3','Sweet Juices Cotton Candy'],['/coffeebreak/radio/music/drip-drip-drip-country.mp3','Drip Drip Drip (Country)'],['/coffeebreak/film-clips/media/s3.mp3',"I'm Weak"],['/coffeebreak/film-clips/media/s4.mp3','Knee Deep Mashup']];
+const SONGS=[['https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/virtual-music-studio/songs/sweet-juices-cotton-candy.mp3','Sweet Juices Cotton Candy'],['https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/drip-drip-drip-country.mp3','Drip Drip Drip (Country)'],['https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/film-clips/media/s3.mp3',"I'm Weak"],['https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/film-clips/media/s4.mp3','Knee Deep Mashup']];
 let song=SONGS[0][0];const audio=new Audio();audio.preload='none';
 SONGS.forEach(([k,n])=>{const b=document.createElement('button');b.className='b';b.style.margin='3px';b.textContent=n;b.onclick=()=>{song=k;[...$('songs').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');stopSong();showLyrics(0)};$('songs').appendChild(b)});$('songs').children[0].classList.add('on');
 function showLyrics(t){const ly=(window.LYRICS||{})[song];if(!ly||ly.length<4){$('lyr').innerHTML='<p>Sing along in your own words. Lyrics for this song are not available yet.</p>';return}

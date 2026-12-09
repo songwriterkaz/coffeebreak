@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Coffeebreak Clips TV · Pink Edition</title><link rel="icon" href="logo.jpg"><meta name="theme-color" content="#ff4fa3">
+<title>Coffeebreak Clips TV · Pink Edition</title><link rel="icon" href="../../social/cb-logo.jpg"><meta name="theme-color" content="#ff4fa3">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com">
 <style>
 :root{--pk:#ff4fa3;--pk2:#ff8cc6;--lt:#ffd6ec;--bg:#2b0a1e;--card:#3d1030}
@@ -52,7 +52,7 @@ body.atFoot #snd{display:none}#snd{position:fixed;left:50%;bottom:22px;transform
 #cbFoot .tl{margin-top:10px;font-size:12px;opacity:.8}#cbFoot .tl a{color:inherit}
 </style><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<header><div class="top"><img src="logo.jpg" alt="Coffeebreak logo"><b>Coffeebreak Clips TV<small>Pink Edition</small></b>
+<header><div class="top"><img src="../../social/cb-logo.jpg" alt="Coffeebreak logo"><b>Coffeebreak Clips TV<small>Pink Edition</small></b>
 <button class="hb alt" id="ptsBtn">0 pts</button><button class="hb" id="earnBtn">💖 Earn</button><button class="hb" id="supBtn">Support</button></div>
 <div class="moods" id="moods"></div></header>
 <div id="feed"></div><div class="toast" id="toast"></div>
@@ -264,9 +264,9 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 var mood="All",PER=24,shown=PER,list=[],players={},cur=null,soundOn=false,io;
 function promoCard(n){
  if(n%4===1)return '<section class="promo"><div class="pc radio"><span class="tag">LIVE 24/7</span><h3>📻 Coffeebreak Radio</h3><p>Coffeebreak songs around the clock.</p><div data-radio="1"><button class="big" onclick="radioOn(this)">▶ Play Coffeebreak Radio here</button></div><a class="big x" href="'+RADIO+'" target="_blank" rel="noopener">Open on YouTube</a></div></section>';
- if(n%4===3)return '<section class="promo"><div class="pc"><img class="l" src="logo.jpg" alt="Coffeebreak"><h3>📣 Your business here</h3><p>Local business? Put your sponsor card in front of Coffeebreak watchers from AU$10 a week.</p><button class="big" onclick="openBiz(0)">Advertise with Coffeebreak</button><button class="big x" onclick="openBiz(1)">Creators: get your clip featured</button></div></section>';
+ if(n%4===3)return '<section class="promo"><div class="pc"><img class="l" src="../../social/cb-logo.jpg" alt="Coffeebreak"><h3>📣 Your business here</h3><p>Local business? Put your sponsor card in front of Coffeebreak watchers from AU$10 a week.</p><button class="big" onclick="openBiz(0)">Advertise with Coffeebreak</button><button class="big x" onclick="openBiz(1)">Creators: get your clip featured</button></div></section>';
  var a=APPS[(n>>1)%APPS.length];
- return '<section class="promo"><div class="pc"><img class="l" src="logo.jpg" alt="Coffeebreak"><span class="tag">COFFEEBREAK APP</span><h3>'+esc(a.n)+'</h3><p>'+esc(a.d)+'</p><a class="big" href="'+a.u+'" target="_blank" rel="noopener" onclick="once(\'app-'+a.n+'\',2)">Check it out on itch</a><a class="big x" href="'+ITCH+'" target="_blank" rel="noopener">See all Coffeebreak apps and stores</a><p style="font-size:12px;margin-top:10px">+2 points once a day each. Points have no cash value.</p></div></section>'}
+ return '<section class="promo"><div class="pc"><img class="l" src="../../social/cb-logo.jpg" alt="Coffeebreak"><span class="tag">COFFEEBREAK APP</span><h3>'+esc(a.n)+'</h3><p>'+esc(a.d)+'</p><a class="big" href="'+a.u+'" target="_blank" rel="noopener" onclick="once(\'app-'+a.n+'\',2)">Check it out on itch</a><a class="big x" href="'+ITCH+'" target="_blank" rel="noopener">See all Coffeebreak apps and stores</a><p style="font-size:12px;margin-top:10px">+2 points once a day each. Points have no cash value.</p></div></section>'}
 function render(){Object.keys(players).forEach(killP);
  $("moods").innerHTML=MOODS.map(function(m){return '<button class="'+(m==mood?'on':'')+'">'+m+'</button>'}).join("");
  [].forEach.call($("moods").children,function(b){b.onclick=function(){mood=b.textContent;shown=PER;render()}});
@@ -339,4 +339,4 @@ $("ptsBtn").onclick=showPts;save();drawEarn();drawSup();
 var ytReady=false;window.onYouTubeIframeAPIReady=function(){ytReady=true;render()};render();
 setTimeout(function(){var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.body.appendChild(s)},50);
 </script>
-<noscript>Coffeebreak Clips TV needs JavaScript.</noscript><!--cb-apra--><script>window.cbApraApp='clips-tv';</script><script src="cb-apra.js"></script></body></html>
+<noscript>Coffeebreak Clips TV needs JavaScript.</noscript><!--cb-apra--><script>window.cbApraApp='clips-tv';</script><script src="../cb-radio/cb-apra.js"></script></body></html>

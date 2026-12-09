@@ -55,13 +55,13 @@ function boot(){
 d.body.prepend(vg);d.body.prepend(fc);fit();addEventListener('resize',fit);draw();d.body.appendChild(ctl);
 d.getElementById('cbtMot').onclick=function(){rm=!rm;set('cbtRM',rm?'1':'0');apply()};
 d.getElementById('cbtSndB').onclick=function(){snd=!snd;set('cbtSnd',snd?'1':'0');snd?startDrone():stopDrone();tone(440,.2);ctlTxt()};
-var ft=d.querySelector('footer');if(ft){var r=d.createElement('div');r.id='cbtRights';r.innerHTML='<img src="cb-logo.png" alt="Coffeebreak logo" style="height:40px;vertical-align:middle;border-radius:6px"> Karen keeps all rights to Coffeebreak Thriller. Please do not copy it or make your own versions. Free to play. Support by PayID (Teachers Mutual Bank): darkokaz@gmx.com';ft.appendChild(r)}
+var ft=d.querySelector('footer');if(ft){var r=d.createElement('div');r.id='cbtRights';r.innerHTML='<img src="../deals/logo.png" alt="Coffeebreak logo" style="height:40px;vertical-align:middle;border-radius:6px"> Karen keeps all rights to Coffeebreak Thriller. Please do not copy it or make your own versions. Free to play. Support by PayID (Teachers Mutual Bank): darkokaz@gmx.com';ft.appendChild(r)}
 /* room transitions + fear shake */
 var desc=d.getElementById('desc'),lastFear=0;if(desc)new MutationObserver(function(){desc.classList.remove('cbtNew','cbtFear');void desc.offsetWidth;desc.classList.add('cbtNew');var m=(d.getElementById('hud')||{}).textContent||'';var f=+((m.match(/Fear (\d+)/)||[])[1]||0);if(f>=6&&f>lastFear)desc.classList.add('cbtFear');lastFear=f;tone(90+Math.random()*40,.4,'triangle',.04)}).observe(desc,{childList:true});
 /* jump-scare-lite: soften the eye reveal */
 var sc=d.getElementById('scare');if(sc){sc.innerHTML='<span>👁️</span>';new MutationObserver(function(){if(sc.style.display=='flex'){var s=sc.firstChild;s.style.animation='none';void s.offsetWidth;s.style.animation='';tone(220,.5,'sawtooth',.03)}}).observe(sc,{attributes:true,attributeFilter:['style']})}
 /* intro */
-var it=d.createElement('div');it.id='cbtIntro';it.innerHTML='<img src="cb-logo.png" alt="Coffeebreak logo"><h1>COFFEEBREAK THRILLER</h1><p>The lights are out. Find the torch, the key and the fuse box before dawn.</p><button type="button" class="big" id="cbtGo">🕯 Enter if you dare</button><p style="font-size:12px">Sound is off. Turn it on with the button at the top right.</p>';
+var it=d.createElement('div');it.id='cbtIntro';it.innerHTML='<img src="../deals/logo.png" alt="Coffeebreak logo"><h1>COFFEEBREAK THRILLER</h1><p>The lights are out. Find the torch, the key and the fuse box before dawn.</p><button type="button" class="big" id="cbtGo">🕯 Enter if you dare</button><p style="font-size:12px">Sound is off. Turn it on with the button at the top right.</p>';
 d.body.appendChild(it);var gone=false;function go(){if(gone)return;gone=true;it.style.opacity=0;startDrone();setTimeout(function(){it.remove()},rm?0:800)}
 d.getElementById('cbtGo').onclick=go;
 apply()}

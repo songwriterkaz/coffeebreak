@@ -19,7 +19,7 @@ canvas,video{width:100%;background:#000;border-radius:8px}
 footer{max-width:1100px;margin:auto;padding:16px;font-size:12px;opacity:.85}
 </style><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<header><img src="logo.png" alt="Coffeebreak logo"><h1>Coffeebreak Custom Songs</h1><div>A song written just for you, brewed fresh in Newcastle NSW</div></header>
+<header><img src="../pay/logo.png" alt="Coffeebreak logo"><h1>Coffeebreak Custom Songs</h1><div>A song written just for you, brewed fresh in Newcastle NSW</div></header>
 <main>
 <section><h2>The pitch</h2><div class="letter">
 <p><b>Subject: A song written just for you, from a Newcastle songwriter</b></p>
@@ -105,7 +105,7 @@ Thank you`;
 $('o_out').textContent=s;const sub=s.split('\n')[0].replace('Subject: ',''),body=s.split('\n').slice(2).join('\n');
 $('o_mail').href='mailto:songwriterkaz@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);$('o_mail').style.display='inline-block';}
 
-const cv=$('cv'),cx=cv.getContext('2d');let logo=new Image();logo.src='logo.png';
+const cv=$('cv'),cx=cv.getContext('2d');let logo=new Image();logo.src='../pay/logo.png';
 let media=[],audioEl=null,taps=[],tapping=false,rec=null,raf=0,running=false;
 window.testOverride=null;
 async function loadMedia(){media=[];for(const f of $('f_media').files){const u=URL.createObjectURL(f);if(f.type.startsWith('video')){const v=document.createElement('video');v.src=u;v.muted=true;v.loop=true;v.playsInline=true;await v.play().catch(()=>{});media.push(v);}else{const i=new Image();i.src=u;await i.decode().catch(()=>{});media.push(i);}}}

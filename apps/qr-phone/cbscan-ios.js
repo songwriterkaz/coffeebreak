@@ -8,7 +8,7 @@
         title(info) -> banner title (default 'Connect to ' + info.name), subtitle default 'WifiPhone'
      close()
      card(container, {text, name, sub, hint, qr, onShare}) -> {el, wrap, name, share, hint}   (the share-a-code card)
-     qrCanvas(text, {size}) -> canvas (needs the global QRCode from qrcode.min.js)
+     qrCanvas(text, {size}) -> canvas (needs the global QRCode from ../../oneapp-phone/qrcode.min.js)
      iconButton({label, onClick}) -> small QR icon button element for the home screen */
 (function () {
   try {
@@ -238,7 +238,7 @@
             S.stream = st; v.srcObject = st;
             try { var p = v.play(); p && p.catch && p.catch(function () {}); } catch (e) {}
             try { if ('BarcodeDetector' in window) detector = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = null; }
-            loadScript(o.jsqr || 'jsQR.js').then(function () { jsOK = true; }, function () { jsOK = false; if (!detector) denied('The scanner could not start on this phone. You can paste a link or type a name instead.'); });
+            loadScript(o.jsqr || '../../oneapp-phone/jsqr.js').then(function () { jsOK = true; }, function () { jsOK = false; if (!detector) denied('The scanner could not start on this phone. You can paste a link or type a name instead.'); });
             tick(); frame();
           }, function () { denied(); });
         } catch (e) { denied(); }

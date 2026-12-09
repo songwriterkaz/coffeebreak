@@ -1,4 +1,4 @@
-const $=i=>document.getElementById(i);const ld=s=>{const i=new Image();i.src=s;return i};const logo=ld('img/logo.jpg'),bee=ld('img/bee.png'),girl=ld('img/girl.png');
+const $=i=>document.getElementById(i);const ld=s=>{const i=new Image();i.src=s;return i};const logo=ld('../../life/cb-logo.jpg'),bee=ld('img/bee.png'),girl=ld('img/girl.png');
 function card(it,buy){const pic=it.img?`<img src="${it.img}" alt="${it.name}" data-v="${it.img}" data-n="${it.name}">`:`<div class="ph">${it.ph||'Placeholder, art coming soon'}</div>`;
  return `<div class="card">${pic}<b>${it.name}</b>${it.desc?`<div>${it.desc}</div>`:''}${it.price?`<div class="price">${it.price} <small>(placeholder price)</small></div>`:''}${buy?`<button data-add="${it.id}">Add to order request</button>`:''}</div>`;}
 $('cars').innerHTML=CARS.map(c=>card(c)).join('');['flash','wraps','legs'].forEach(k=>$(k).innerHTML=SHOP[k].map(i=>card(i,1)).join(''));

@@ -1,5 +1,5 @@
 (()=>{const c=document.getElementById('c'),x=c.getContext('2d'),W=540,H=960,$=i=>document.getElementById(i);
-const LINK='https://coffeebreaks.itch.io/coffee-rush';const logo=new Image();logo.src=window.CBLOGO||'cb-logo.jpg';
+const LINK='https://coffeebreaks.itch.io/coffee-rush';const logo=new Image();logo.src=window.CBLOGO||'../../shoes/cb-logo.jpg';
 const day=new Date().toISOString().slice(0,10);let seed0=[...day].reduce((a,ch)=>a*31+ch.charCodeAt(0)>>>0,7);
 let rs;const rnd=()=>{rs^=rs<<13;rs>>>=0;rs^=rs>>17;rs^=rs<<5;rs>>>=0;return rs/4294967296};
 $('daily').textContent='Daily challenge '+day+' – everyone gets the same level today';

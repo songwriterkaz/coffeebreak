@@ -60,7 +60,7 @@ for(let i=0;i<20;i++)for(const s of[-1,1])box(3,1.5,0.1,-60+i*6,-2.5,s*(B/2-0.9)
 // iceberg in distance (just scenery)
 const ice=new THREE.Mesh(new THREE.ConeGeometry(25,40,7),M(0xeaf6ff));ice.position.set(260,5,-120);S.add(ice);
 // logo flag on mast
-const logoTex=new THREE.TextureLoader().load('cb-logo.jpg');const flag=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({map:logoTex,side:THREE.DoubleSide}));flag.position.set(-80,24,3.2);S.add(flag);
+const logoTex=new THREE.TextureLoader().load('../../shoes/cb-logo.jpg');const flag=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({map:logoTex,side:THREE.DoubleSide}));flag.position.set(-80,24,3.2);S.add(flag);
 const logoWall=new THREE.Mesh(new THREE.PlaneGeometry(3,3),new THREE.MeshBasicMaterial({map:logoTex}));logoWall.position.set(-49.8,-5.5,0);logoWall.rotation.y=Math.PI/2;S.add(logoWall);
 // ===== player =====
 const P={x:84,z:-9,y:0,yaw:Math.PI/2-0.25,pitch:0.12,vy:0};

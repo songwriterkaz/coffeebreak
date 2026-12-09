@@ -1,6 +1,6 @@
 /* Coffeebreak service worker: caches the app for offline use. Version bump = new cache. */
 var PREFIX='cb-diabetes-',V=PREFIX+'v1-gfm1';
-var FILES=['./','./index.html','./manifest.webmanifest','./logo.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+var FILES=['./','./index.html','./manifest.webmanifest','../../two-plates/logo.png','../heart-app/icon-192.png','../heart-app/icon-512.png','../heart-app/icon-maskable-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}));
 });

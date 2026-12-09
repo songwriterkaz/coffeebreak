@@ -41,7 +41,7 @@ canvas{display:block;touch-action:none}
 </head>
 <body>
 <div id="start">
-  <img src="cb-logo.png" alt="Coffeebreak logo">
+  <img src="../../pages/cb-logo.png" alt="Coffeebreak logo">
   <h1>Coffeebreak VR Snack Vending</h1>
   <span class="badge">PRE-ORDER</span>
   <p>This machine is fully virtual in pink 3D / WebXR. Walk up, pick a snack on the keypad, watch the coil turn and the snack drop, then check out. Only the real packaged snacks are posted to you in Australia. There is no physical vending machine.</p>
@@ -50,7 +50,7 @@ canvas{display:block;touch-action:none}
   <button id="play">Enter the pink room</button>
 </div>
 <div id="hud">
-  <img src="cb-logo.png" alt="CB">
+  <img src="../../pages/cb-logo.png" alt="CB">
   <span class="t" id="hint">Walk to the machine</span>
   <span class="t" id="codeLbl">Code --</span>
   <button id="cartBtn" type="button">Cart (0)</button>
@@ -70,15 +70,15 @@ canvas{display:block;touch-action:none}
 </div>
 <div id="joy"><div id="knob"></div></div>
 <footer id="foot">
-  <img src="cb-logo.png" alt="Coffeebreak logo" width="28" height="28" style="border-radius:50%;background:#fff;vertical-align:middle">
+  <img src="../../pages/cb-logo.png" alt="Coffeebreak logo" width="28" height="28" style="border-radius:50%;background:#fff;vertical-align:middle">
   Coffeebreak © Karen O'Brien. Karen keeps all rights to products, designs, apps, name and logo. Buyers may resell physical products bought but may not copy or make their own versions. She claims no ownership of third-party brands named.
   · <a href="https://www.tesla.com">Tesla</a> · <a href="https://www.starlink.com">Starlink</a>
   · <a href="https://songwriterkaz.github.io/coffeebreak/">Coffeebreak hub</a>
   · <a href="https://songwriterkaz.github.io/coffeebreak/yellow-pages/">Yellow Pages</a>
 </footer>
 <script type="module">
-import * as THREE from './three.module.min.js';
-import {VRButton} from './VRButton.js';
+import * as THREE from '../../mansion-vr/three.module.min.js';
+import {VRButton} from '../../mansion-vr/VRButton.js';
 
 const SNACKS=[
   {code:'A1',name:'CB Salt Chips',price:10,kind:'chips',col:0xffe066},
@@ -181,7 +181,7 @@ tray.position.set(0,.28,.55);vm.add(tray);
 const trayHole=new THREE.Mesh(new THREE.BoxGeometry(.95,.08,.28),M(0x1a0812,{r:.9}));
 trayHole.position.set(0,.32,.58);vm.add(trayHole);
 // CB logo disc on machine
-const logoTex=new THREE.TextureLoader().load('cb-logo.png');
+const logoTex=new THREE.TextureLoader().load('../../pages/cb-logo.png');
 logoTex.colorSpace=THREE.SRGBColorSpace;
 const logoMat=new THREE.MeshBasicMaterial({map:logoTex});
 const logo=new THREE.Mesh(new THREE.CircleGeometry(.18,32),logoMat);

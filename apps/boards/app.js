@@ -160,7 +160,7 @@ function render(){
 function renderSide(){
   const s=$('#side');
   fill(s,
-    el('div',{class:'brand'},el('img',{src:'logo.png',alt:'Coffeebreak logo'}),el('div',null,el('b',null,'Coffeebreak'),el('span',null,'Boards'))),
+    el('div',{class:'brand'},el('img',{src:'../../two-plates/logo.png',alt:'Coffeebreak logo'}),el('div',null,el('b',null,'Coffeebreak'),el('span',null,'Boards'))),
     el('button',{class:'btn primary wide',onclick:openTemplates},'+ New board'),
     el('div',{class:'side-label'},'Your boards'),
     el('nav',{class:'boards'},S.boards.map(b=>el('button',{class:'board-link'+(b.id===S.active?' on':''),'data-board':b.id,onclick:()=>{S.active=b.id;UI.open=null;save();closeSide();render()}},

@@ -56,9 +56,9 @@ input[type=range]{width:100%;accent-color:var(--accent);padding:0;margin-top:10p
 .cbfoot a{color:var(--accent)}
 @media(max-width:600px){header{position:static}.grid{grid-template-columns:1fr 1fr;gap:8px}.snd{padding:10px}.snd .h{font-size:.9rem}.breath{height:300px}.ring{width:260px;height:260px}}
 </style>
-<link rel="icon" href="img/logo.webp" type="image/webp"></head>
+<link rel="icon" href="../raffle/img/logo.webp" type="image/webp"></head>
 <body>
-<header><img src="img/logo.webp" alt="Coffeebreak logo"><h1>Coffeebreak Ambient Sounds<small>Mix your own calm</small></h1>
+<header><img src="../raffle/img/logo.webp" alt="Coffeebreak logo"><h1>Coffeebreak Ambient Sounds<small>Mix your own calm</small></h1>
 <nav id="nav"><button data-t="mix" class="on">Mixer</button><button data-t="scenes">Scenes</button><button data-t="relax">Relax</button></nav></header>
 <main>
 <div class="bar">
@@ -175,7 +175,7 @@ async function play(){initAudio();if(ac.state==='suspended')await ac.resume();if
 function pause(){if(!ac)return;playing=false;const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.6);setTimeout(()=>{if(!playing){ac.suspend();audioEl&&audioEl.pause()}},700);ui();media()}
 function ui(){$('play').textContent=playing?'Pause':'Play';if('mediaSession' in navigator)navigator.mediaSession.playbackState=playing?'playing':'paused'}
 let sceneName='My mix';
-function media(){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:sceneName,artist:'Coffeebreak Ambient Sounds',album:'Coffeebreak',artwork:[{src:'img/logo.webp',sizes:'512x512',type:'image/webp'}]});
+function media(){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:sceneName,artist:'Coffeebreak Ambient Sounds',album:'Coffeebreak',artwork:[{src:'../raffle/img/logo.webp',sizes:'512x512',type:'image/webp'}]});
  navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',pause);navigator.mediaSession.setActionHandler('stop',pause);
  navigator.mediaSession.setActionHandler('nexttrack',()=>{const i=(PRESETS.findIndex(p=>p.name===sceneName)+1)%PRESETS.length;loadScene(PRESETS[i])});
  navigator.mediaSession.setActionHandler('previoustrack',()=>{const i=(PRESETS.findIndex(p=>p.name===sceneName)-1+PRESETS.length)%PRESETS.length;loadScene(PRESETS[i])})}catch(e){}}

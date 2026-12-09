@@ -2,7 +2,7 @@ Coffeebreak Metal Detector - novelty camera scanner (HTML5, itch.io "played in t
 
 FILES
   index.html   whole app (HTML, CSS and JS inline)
-  logo.png     Coffeebreak logo
+  ../../two-plates/logo.png     Coffeebreak logo
   Zip: /workspace/metal-detector-flat.zip (index.html at the zip root)
 
 HOW TO TEST ON A PHONE

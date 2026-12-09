@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script src="cbreport.js" data-app="Coffeebreak Wifiphone Names" data-version="r1-20261023"></script><meta charset="utf-8"><script src="cbassist.js"></script><script src="cbcode.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coffeebreak WifiPhone Names</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.webp"><meta name="theme-color" content="#3b2418">
+<!doctype html><html lang="en"><head><script src="../qr-phone/cbreport.js" data-app="Coffeebreak Wifiphone Names" data-version="r1-20261023"></script><meta charset="utf-8"><script src="../qr-phone/cbassist.js"></script><script src="../qr-phone/cbcode.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coffeebreak WifiPhone Names</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../../oneapp-phone/logo.webp"><meta name="theme-color" content="#3b2418">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
@@ -35,12 +35,12 @@ a{color:#ad1457;font-weight:700}
 #vid{display:block;width:100%;max-height:46vh;object-fit:cover;background:#000;border-radius:20px;border:4px solid #2a1810}
 .btn.sm{min-height:72px;font-size:24px}
 @media(prefers-reduced-motion:reduce){#call.ring .av{animation:none}}
-</style><link rel="stylesheet" href="cbscan-ios.css"><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
+</style><link rel="stylesheet" href="../qr-phone/cbscan-ios.css"><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<header><img src="logo.webp" alt="Coffeebreak"><b>Coffeebreak WifiPhone Names</b><span id="st">Getting ready</span></header>
+<header><img src="../../oneapp-phone/logo.webp" alt="Coffeebreak"><b>Coffeebreak WifiPhone Names</b><span id="st">Getting ready</span></header>
 <div id="msg" role="alert" aria-live="assertive"></div>
 <main id="app">
-<section class="s" id="sPick"><img class="logo" src="logo.webp" alt="Coffeebreak"><p id="pendNote" class="card" hidden></p><h1>Hello. What is your name?</h1><p>This is your name for calls. Your friends type it to ring you.</p>
+<section class="s" id="sPick"><img class="logo" src="../../oneapp-phone/logo.webp" alt="Coffeebreak"><p id="pendNote" class="card" hidden></p><h1>Hello. What is your name?</h1><p>This is your name for calls. Your friends type it to ring you.</p>
 <label for="inMe" class="note">Type your name here</label><input id="inMe" maxlength="20" autocomplete="off" autocapitalize="words" placeholder="Your name">
 <button class="btn go" id="bMe">That is me</button>
 <small>Anyone who types your exact name can ring you, so pick a name your friends know, like Nana Jo.</small></section>
@@ -75,7 +75,7 @@ a{color:#ad1457;font-weight:700}
 </main>
 <div id="call"><div class="av" id="cav"></div><div id="ct"></div><div id="cs"></div><div id="cb"></div></div>
 <audio id="ra" autoplay playsinline></audio>
-<script src="peerjs.min.js"></script><script src="qrcode.min.js"></script><script src="cbscan-ios.js"></script>
+<script src="../../oneapp-phone/peerjs.min.js"></script><script src="../../oneapp-phone/qrcode.min.js"></script><script src="../qr-phone/cbscan-ios.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 /* storage that never breaks when the browser blocks it */
@@ -270,7 +270,7 @@ $('qShare').onclick=()=>{const u=myLink(),d={title:'Ring me on Coffeebreak WifiP
 let scanStream,scanTimer,scanBusy=0,detector;
 function scs(t,cls){const e=$('scs');e.textContent=t;e.className=cls||''}
 function stopScan(){clearInterval(scanTimer);scanTimer=null;try{scanStream&&scanStream.getTracks().forEach(t=>t.stop())}catch(e){}scanStream=null;try{$('vid').srcObject=null}catch(e){}}
-function loadJsQR(){return new Promise((res,rej)=>{if(window.jsQR)return res();const s=document.createElement('script');s.src='jsQR.js';s.onload=()=>window.jsQR?res():rej();s.onerror=rej;document.head.appendChild(s)})}
+function loadJsQR(){return new Promise((res,rej)=>{if(window.jsQR)return res();const s=document.createElement('script');s.src='../../oneapp-phone/jsqr.js';s.onload=()=>window.jsQR?res():rej();s.onerror=rej;document.head.appendChild(s)})}
 function gotName(n){if(!me){PEND={n};say('Pick your name first.',1);show('sPick');pendNote();return true}
  stopScan();const r=addName(n);const a=seenAdds();if(r=='added'||r=='have'){a.push(slug(n));L.s('seen',a.slice(-50))}return true}
 function gotLink(text,fromCam){const n=addFrom(text);if(!n){scs('That does not look like a Coffeebreak WifiPhone Names code. Try the code your friend shows in My QR code.','bad');return false}
@@ -278,7 +278,7 @@ function gotLink(text,fromCam){const n=addFrom(text);if(!n){scs('That does not l
 /* iPhone style scanner: full screen camera, yellow outline, and a banner you tap to connect */
 function openIOS(){tidy=0;
  try{if(!window.CBScanIOS)throw 0;
-  CBScanIOS.open({icon:'icon.png',subtitle:'WifiPhone',jsqr:'jsQR.js',title:i=>'Connect to '+i.name,
+  CBScanIOS.open({icon:'../../oneapp-phone/icon.png',subtitle:'WifiPhone',jsqr:'../../oneapp-phone/jsqr.js',title:i=>'Connect to '+i.name,
    parse:t=>{const n=addFrom(t);return n?{name:n}:null},
    parsePaste:t=>{const n=parseAny(t);return n?{name:n}:null},
    onConnect:i=>{CBScanIOS.close();gotName(i.name)}})}
@@ -311,7 +311,7 @@ function boot(){grabAdd();if(me&&me.n){toHome();register(me.n,'saved');if(PEND)p
 window.addEventListener('error',()=>{say('Something went wrong. Tap here to start again.',1,60000);$('msg').onclick=()=>location.reload()});
 try{boot()}catch(e){show('sPick')}
 try{if('serviceWorker'in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-</script><script src="cbreport.js" data-app="Coffeebreak WifiPhone Names" data-version="qr3"></script><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
+</script><script src="../qr-phone/cbreport.js" data-app="Coffeebreak WifiPhone Names" data-version="qr3"></script><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
 <p><a href="../../" style="color:#d6336c">&larr; Back to the Coffeebreak hub</a></p>
 <p><b>&#9749; Free to use &mdash; tip if you like:</b> PayID <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.</p>
 <p><small><b>Disclaimer:</b> Provided as is for personal and entertainment use; not professional, medical, legal or financial advice. Coffeebreak and app names are trademarks of Karen O'Brien. Other brands belong to their owners.</small></p>

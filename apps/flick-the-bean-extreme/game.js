@@ -13,7 +13,7 @@ $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=mute
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ---- Flick the Bean ----
 
-const hero=new Image();hero.src='assets/hero.png';
+const hero=new Image();hero.src='../../radio-scanner/assets/hero.png';
 const W=900,H=600,GR=650,AX=120,AY=470;
 const SV=JSON.parse(localStorage.getItem('ftbxSave')||'null');
 const G={state:'title',level:1,score:0,best:+localStorage.ftbxBest||0,coins:0,beans:0,combo:0,goal:0,lvScore:0,wind:0,

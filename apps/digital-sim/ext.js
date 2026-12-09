@@ -80,7 +80,7 @@ window.cbWalkieCall=c=>{if(!wkOn()||c.metadata.walkie!==wk.ch){try{c.close()}cat
  c.on('stream',r=>{const a=X('#wkaudio');a.srcObject=r;a.play().catch(()=>toast('Tap the screen once so walkie sound can play'));beep(660);setWho(n,true,c.metadata.name);window.__wkHeard=(window.__wkHeard||0)+1});
  c.on('close',()=>{wk.inc=wk.inc.filter(x=>x!==c);if(!wk.inc.length){X('#wkaudio').srcObject=null}beep(330);setWho(n,false)})};
 window.__wk=wk;
-const sec=document.createElement('section');sec.id='t-walkie';sec.innerHTML='<h3><img src="logo.png" alt="Coffeebreak" style="height:28px;vertical-align:middle"> Coffeebreak Walkie Talkie</h3>'+
+const sec=document.createElement('section');sec.id='t-walkie';sec.innerHTML='<h3><img src="../../wifiphone-jumbo/logo.png" alt="Coffeebreak" style="height:28px;vertical-align:middle"> Coffeebreak Walkie Talkie</h3>'+
  '<div class="row" style="font-size:20px"><b style="flex:1">Walkie <span id="wkonl"></span></b><button class="tog" id="wkon" aria-label="Walkie on or off" style="transform:scale(1.4)"></button></div><p style="font-size:13px;margin-top:0">On: voices play straight away. Off: silent, nobody can talk to you.</p>'+
  '<div class="sub"><input id="wkch" placeholder="Channel name, e.g. family" style="flex:2"><button class="btn" id="wkjoin" style="flex:1">Join</button><button class="btn" id="wkleave" style="flex:1;background:#6b4226">Leave</button></div>'+
  '<p>Channel: <b id="wkcur">none</b> · <span id="wkst"></span><br>On the channel: <span id="wkmem">Nobody yet</span></p>'+

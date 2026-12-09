@@ -105,7 +105,7 @@ $('undo').onclick=()=>{const u=S.undo.pop();if(u){S.redo.push(ik.getImageData(0,
 $('redo').onclick=()=>{const r=S.redo.pop();if(r){S.undo.push(ik.getImageData(0,0,W,H));ik.putImageData(r,0,0);render();autosave()}};
 $('png').onclick=()=>{const c=mk();const g=c.getContext('2d');g.drawImage(cv,0,0);stampLogo(g,W,H);dl(c,'coffeebreak-tattoo-practice.png')};
 // ---- Coffeebreak extras: logo on saves, transfer stencils, 1000 colours, your words, picture to stencil, skin photo, autosave
-const LOGO=new Image();LOGO.src='cb-plus-logo.png';
+const LOGO=new Image();LOGO.src='../../shoes/cb-plus-logo.png';
 function stampLogo(g,w,h){try{if(LOGO.complete&&LOGO.naturalWidth){const lw=w*.13,lh=lw*LOGO.naturalHeight/LOGO.naturalWidth;g.globalAlpha=.9;g.drawImage(LOGO,w-lw-w*.02,h-lh-w*.02,lw,lh);g.globalAlpha=1}g.fillStyle='rgba(0,0,0,.55)';g.font='14px system-ui,sans-serif';g.textAlign='left';g.fillText("\u00a9 Karen O'Brien (Coffeebreak)",12,h-12)}catch(e){}}
 function dl(c,name){const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=name;a.dataset.cbpDone=1;document.body.appendChild(a);a.click();a.remove()}
 function outline(t,g,lw){g.save();g.strokeStyle=g.fillStyle='#000';g.lineWidth=lw||4;g.lineJoin=g.lineCap='round';

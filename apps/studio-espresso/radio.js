@@ -62,14 +62,14 @@ ${DEMO?'.wm{position:fixed;top:40%;left:0;right:0;text-align:center;font-size:56
 <button onclick="print()">Print or save as PDF</button>
 <footer>One-sheet made with Coffeebreak Studio Espresso</footer></body></html>`;
 }
-let LOGO='logo.jpg';
-function loadLogo(){fetch('logo.jpg').then(r=>r.blob()).then(b=>{const fr=new FileReader();fr.onload=()=>LOGO=fr.result;fr.readAsDataURL(b)}).catch(()=>{})}
+let LOGO='../betta-battle/logo.jpg';
+function loadLogo(){fetch('../betta-battle/logo.jpg').then(r=>r.blob()).then(b=>{const fr=new FileReader();fr.onload=()=>LOGO=fr.result;fr.readAsDataURL(b)}).catch(()=>{})}
 function toastM(m){const t=q('#toast');if(!t)return;t.textContent=m;t.classList.remove('hidden');clearTimeout(toastM.h);toastM.h=setTimeout(()=>t.classList.add('hidden'),2200)}
 function build(){
  const nav=q('#tabs'), main=q('#main'); if(!nav||!main||q('#t-radio'))return;
  const b=document.createElement('button'); b.dataset.t='radio'; b.textContent='Radio Pitch'; b.onclick=()=>showTab('radio'); nav.appendChild(b);
  const sec=document.createElement('section'); sec.className='tab'; sec.id='t-radio';
- sec.innerHTML=`<div class="panel"><div class="row"><img src="logo.jpg" alt="Coffeebreak" style="height:40px;border-radius:8px"><h3 style="margin:0">Radio Pitch</h3><span class="hint">Write a professional pitch and one-sheet, then send it yourself. Nothing is sent automatically.</span></div>
+ sec.innerHTML=`<div class="panel"><div class="row"><img src="../betta-battle/logo.jpg" alt="Coffeebreak" style="height:40px;border-radius:8px"><h3 style="margin:0">Radio Pitch</h3><span class="hint">Write a professional pitch and one-sheet, then send it yourself. Nothing is sent automatically.</span></div>
  ${DEMO?`<div class="banner" style="border-radius:10px">Demo: pick up to ${MAXD} stations, one-sheets carry a watermark. The full version removes both limits.</div>`:''}
  <div class="grid">${[['artist','Artist name'],['song','Song title'],['genre','Genre'],['mood','Mood'],['spotify','Spotify link'],['youtube','YouTube link'],['itch','itch link']].map(([k,n])=>`<label>${n}<input type="text" id="rp_${k}"></label>`).join('')}</div>
  <label class="hint">Short bio</label><textarea id="rp_bio" style="min-height:80px"></textarea></div>

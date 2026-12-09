@@ -33,7 +33,7 @@ function insWarn(){var cl=(window.CB_SUBS&&window.CB_SUBS.approvedCleaners)||[],
  cl.forEach(function(c){var x=c.insuranceExpiry?new Date(c.insuranceExpiry+'T00:00'):null,d=x?Math.round((x-t)/864e5):null;
   L.push('- '+c.name+(c.phone?' '+c.phone:'')+': '+(d==null?'⚠ NO INSURANCE EXPIRY ON FILE – DO NOT USE':d<0?'⛔ INSURANCE EXPIRED '+c.insuranceExpiry+' – DO NOT USE':d<=30?'⚠ insurance expires in '+d+' days ('+c.insuranceExpiry+')':'insurance OK until '+c.insuranceExpiry))});return L}
 function mail(subject,body,email){var u='mailto:'+(email||'songwriterkaz@gmail.com')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);window.__lastMail=u;(window.__cbNav?window.__cbNav(u):location.href=u)}
-function logo(){try{if(document.getElementById('cb-logo'))return;var h=document.querySelector('header');if(!h||h.querySelector('img[alt*="Coffeebreak"]'))return;var i=document.createElement('img');i.id='cb-logo';i.src='cb-logo.jpg';i.alt='Coffeebreak logo';i.style.cssText='height:64px;width:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px';h.insertBefore(i,h.firstChild)}catch(e){}}
+function logo(){try{if(document.getElementById('cb-logo'))return;var h=document.querySelector('header');if(!h||h.querySelector('img[alt*="Coffeebreak"]'))return;var i=document.createElement('img');i.id='cb-logo';i.src='../../shoes/cb-logo.jpg';i.alt='Coffeebreak logo';i.style.cssText='height:64px;width:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px';h.insertBefore(i,h.firstChild)}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',logo);else logo();
 window.CBOrder={EMAIL:'songwriterkaz@gmail.com',MIN_PROFIT:MIN,sale:sale,text:text,mail:mail,money:money};
 })();

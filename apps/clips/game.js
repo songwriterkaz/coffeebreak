@@ -13,7 +13,7 @@ function startMusic(){started=true;if(musicOK&&!muted&&music.paused)music.play()
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=muted?'1':'0';music.muted=muted;$('mute').textContent=muted?'🔇 Muted':'🔊 Music';if(!muted)startMusic()};
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ---- shared canvas helpers ----
-const W=900,H=600;window.HERO_SRC='assets/hero.png';const hero=new Image();hero.src='assets/hero.png';
+const W=900,H=600;window.HERO_SRC='../../radio-scanner/assets/hero.png';const hero=new Image();hero.src='../../radio-scanner/assets/hero.png';
 const BTN={};let t=0;
 function pos(e){const r=c.getBoundingClientRect(),p=e.touches?e.touches[0]||e.changedTouches[0]:e;return{x:(p.clientX-r.left)*W/r.width,y:(p.clientY-r.top)*H/r.height}}
 function inB(p,b){return b&&p.x>b.x&&p.x<b.x+b.w&&p.y>b.y&&p.y<b.y+b.h}
@@ -292,7 +292,7 @@ async movie(){const pub=await posted();await allSongs();let extra=[];
 // --- Music: built-in Coffeebreak playlist + user imports ---
 let SONGS=[],LISTS=[],Q=[],qi=0,shuf=false,rep='all',curList='coffeebreak';const P=new Audio();P.preload='auto';
 const songURL=so=>so.blob?(so._u||(so._u=URL.createObjectURL(so.blob))):(so.url||((/^(https?:|\/)/).test(so.file||'')?so.file:'assets/music/'+so.file));
-const artURL=so=>so.art?(so._a||(so._a=URL.createObjectURL(so.art))):(window.HERO_SRC||'assets/hero.png');
+const artURL=so=>so.art?(so._a||(so._a=URL.createObjectURL(so.art))):(window.HERO_SRC||'../../radio-scanner/assets/hero.png');
 async function allSongs(){const b=(window.PLAYLIST||[]).map(p=>({id:'cb:'+p.file,title:p.title,artist:'Coffeebreak',file:p.file,url:p.url||'',builtin:1}));const u=((await tx('readonly',s=>s.getAll(),'songs'))||[]).sort((a,b)=>a.t-b.t);SONGS=b.concat(u);LISTS=(await tx('readonly',s=>s.getAll(),'lists'))||[];return SONGS}
 function listSongs(id){if(id==='coffeebreak')return SONGS.filter(s=>s.builtin);if(id==='mine')return SONGS.filter(s=>!s.builtin);const l=LISTS.find(z=>z.id===id);return l?l.ids.map(i=>SONGS.find(s=>s.id===i)).filter(Boolean):[]}
 function id3art(buf){try{const b=new Uint8Array(buf);if(b[0]!==73||b[1]!==68||b[2]!==51)return null;const v=b[3],sz=(b[6]<<21)|(b[7]<<14)|(b[8]<<7)|b[9];let i=10;const tg=String.fromCharCode;let o={};

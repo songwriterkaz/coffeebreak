@@ -15,7 +15,7 @@ input{font-size:24px;padding:12px;border-radius:14px;border:3px solid #ff4fa3;wi
 <div class="v" id="varrows"><p>Copy the pose on the big screen</p><div class="ar"><span></span><button class="b" data-b="up">&#9650;</button><span></span><button class="b" data-b="left">&#9664;</button><span></span><button class="b" data-b="right">&#9654;</button><span></span><button class="b" data-b="down">&#9660;</button><span></span></div></div>
 <div class="v" id="vquiz"><p id="qq" style="font-size:20px"></p><button class="b qa" data-b="A" style="background:#ff2e93">A</button><button class="b qa" data-b="B" style="background:#3a8bff">B</button><button class="b qa" data-b="C" style="background:#e0a400">C</button><button class="b qa" data-b="D" style="background:#18a86b">D</button></div>
 <div class="v" id="vpaint" style="padding-top:60px"><canvas id="pad"></canvas><div><button class="b" data-c="#ff2e93" style="background:#ff2e93">&nbsp;</button><button class="b" data-c="#3a8bff" style="background:#3a8bff">&nbsp;</button><button class="b" data-c="#ffe36e" style="background:#ffe36e">&nbsp;</button><button class="b" data-c="#18a86b" style="background:#18a86b">&nbsp;</button><button class="b" id="big">Big</button><button class="b" id="sv">Save</button></div></div>
-<script src="peerjs.min.js"></script><script>
+<script src="../../oneapp-phone/peerjs.min.js"></script><script>
 const $=id=>document.getElementById(id);let conn=null,col='#ff2e93',size=24;
 const q=new URLSearchParams(location.search);if(q.get('room'))$('room').value=q.get('room');$('name').value=localStorage.cbName||'';
 function show(v){document.querySelectorAll('.v').forEach(e=>e.style.display='none');($('v'+v)||$('vmenu')).style.display='flex';if(v==='paint')sizePad()}

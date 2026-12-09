@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#d6457a"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Coffeebreak Instant SIM</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<title>Coffeebreak Instant SIM</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../app/icon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#ffe4ef;color:#7a1f48;text-align:center;font-size:22px}
 main{max-width:480px;margin:0 auto;padding:14px 16px 8px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
@@ -20,7 +20,7 @@ video{width:100%;border-radius:14px;background:#000}
 .hide{display:none!important}small{font-size:14px;opacity:.8}footer{font-size:12px;opacity:.75;margin-top:auto;padding-top:10px}
 </style><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body><main>
-<header><img src="logo.png" alt="Coffeebreak"><h1>Coffeebreak Instant SIM</h1></header>
+<header><img src="../app/logo.png" alt="Coffeebreak"><h1>Coffeebreak Instant SIM</h1></header>
 <section id="setup" class="hide"><p>Your name</p><input id="nm" maxlength="20" autocomplete="off"><p><button class="big" id="start">Start</button></p></section>
 <section id="app" class="hide" style="display:flex;flex-direction:column;gap:14px">
 <div id="me"></div><div id="net">Online</div><div id="st">Starting</div><div id="steps" style="font-size:17px">Starting</div><button class="big hide" id="retry">Try again</button>
@@ -100,7 +100,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==und
 function style(){if(document.getElementById('cbu-css'))return;var s=el('style');s.id='cbu-css';s.textContent=CSS;(document.head||document.documentElement).appendChild(s)}
 function build(){
  style();var o=el('div','cbu');o.setAttribute('role','dialog');
- var im=el('img');im.src='logo.png';im.alt='Coffeebreak';o.appendChild(im);
+ var im=el('img');im.src='../app/logo.png';im.alt='Coffeebreak';o.appendChild(im);
  var h=el('h1','','Enter your code');o.appendChild(h);
  var p=el('p','',locked?'Your free preview of Coffeebreak '+CFG.name+' has finished. Enter the code you got when you bought it.':'Enter the code you got when you bought Coffeebreak '+CFG.name+'.');o.appendChild(p);
  var inp=el('input');inp.placeholder=CFG.prefix+'-XXXX-XXXX';inp.autocapitalize='characters';inp.autocomplete='off';inp.spellcheck=false;o.appendChild(inp);
@@ -126,7 +126,7 @@ if(left()<=0){locked=true;show()}else{mkPill()}
 })();
 </script>
 <script src="app.js"></script>
-<script src="qrcode.min.js" defer></script><script src="peerjs.min.js" defer></script>
+<script src="../../oneapp-phone/qrcode.min.js" defer></script><script src="../../oneapp-phone/peerjs.min.js" defer></script>
 <div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
 <p><a href="../../" style="color:#d6336c">&larr; Back to the Coffeebreak hub</a></p>
 <p><b>&#9749; Free to use &mdash; tip if you like:</b> PayID <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.</p>

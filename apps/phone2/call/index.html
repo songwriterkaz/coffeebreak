@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Coffeebreak Phone</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ff4fa3">
-<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CB Phone">
 <style>
@@ -45,14 +45,14 @@ input.f{width:100%;padding:10px;border-radius:10px;border:1px solid #4a1c35;back
  #callScr{position:static;flex:1;border-radius:0}
  #callScr.on~#detailIdle{display:none}
 }
-</style><script src="cb-fullscreen.js"></script><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
+</style><script src="../../../coffee-stack/cb-fullscreen.js"></script><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
 <div id="app">
-<header><img src="logo.jpg" alt="Coffeebreak Games"><div class="t"><b>Coffeebreak Phone</b><small>Your number: <span id="myNum">...</span> <span id="net">connecting</span></small></div><button class="btn g" id="openTab" style="display:none">Open in its own tab</button></header>
+<header><img src="../../chat/logo.jpg" alt="Coffeebreak Games"><div class="t"><b>Coffeebreak Phone</b><small>Your number: <span id="myNum">...</span> <span id="net">connecting</span></small></div><button class="btn g" id="openTab" style="display:none">Open in its own tab</button></header>
 <div id="oops"></div>
 <div class="main">
 <div id="side">
- <div id="guest"><img src="logo.jpg" style="width:120px;border-radius:24px"><div style="font-size:22px"><span id="gWho"></span> is calling you on Coffeebreak Phone</div><div class="note">No app or sign-up needed. Tap below and allow the microphone.</div><button class="call" id="gCall">📞</button><button class="btn g" id="gVid">Join with video</button><div class="note" id="gNote"></div></div>
+ <div id="guest"><img src="../../chat/logo.jpg" style="width:120px;border-radius:24px"><div style="font-size:22px"><span id="gWho"></span> is calling you on Coffeebreak Phone</div><div class="note">No app or sign-up needed. Tap below and allow the microphone.</div><button class="call" id="gCall">📞</button><button class="btn g" id="gVid">Join with video</button><div class="note" id="gNote"></div></div>
  <section class="panel on" id="p-keypad">
   <div class="num" id="dial"></div>
   <div class="pad" id="pad"></div>
@@ -68,14 +68,14 @@ input.f{width:100%;padding:10px;border-radius:10px;border:1px solid #4a1c35;back
 </div>
 <div id="detail">
  <div id="callScr">
-  <div style="text-align:center"><img class="av" src="logo.jpg"><div id="cName"></div><div id="cState"></div><div id="cTime"></div></div>
+  <div style="text-align:center"><img class="av" src="../../chat/logo.jpg"><div id="cName"></div><div id="cState"></div><div id="cTime"></div></div>
   <div id="vids"><video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted></video></div>
   <audio id="ra" autoplay playsinline></audio>
   <div><div class="cb" id="inCtl"><button id="bMute"><span>🎤</span><small>Mute</small></button><button id="bSpk"><span>🔈</span><small>Speaker</small></button><button id="bCam"><span>🎥</span><small>Video</small></button><button id="bChat"><span>💬</span><small>Chat</small></button><button class="end" id="bEnd"><span>📞</span><small>End</small></button><button id="bKey" style="visibility:hidden"></button></div>
   <div class="row" id="ringCtl" style="display:none;gap:40px"><button class="call end" id="bDecline">✖</button><button class="call" id="bAccept">📞</button><button class="vid" id="bAcceptV" title="Answer with video">🎥</button></div></div>
  </div>
  <div id="detailIdle" style="flex:1;display:flex;flex-direction:column;min-height:0"><div id="chatBox" style="display:none"><h3 id="chatWith"></h3><div id="msgs"></div><div class="row"><input class="f" id="msgIn" placeholder="Message"><button class="btn" id="msgSend">Send</button><button class="btn g" id="chatCall">📞</button></div></div>
- <div id="idleMsg" style="margin:auto;text-align:center"><img src="logo.jpg" style="width:160px;border-radius:30px;opacity:.9"><p>Pick a contact or dial a number.</p><p class="note">Keyboard: type digits, Backspace to delete, Enter to call.</p></div></div>
+ <div id="idleMsg" style="margin:auto;text-align:center"><img src="../../chat/logo.jpg" style="width:160px;border-radius:30px;opacity:.9"><p>Pick a contact or dial a number.</p><p class="note">Keyboard: type digits, Backspace to delete, Enter to call.</p></div></div>
 </div>
 </div></div>
 <script src="peerjs.min.js"></script>
@@ -127,7 +127,7 @@ function onIncoming(c){var from=c.metadata&&c.metadata.from;c.__num=from||'guest
  var label=from?nameOf(from):'Guest from your call link';
  showCall(from,(waitingFor?'They opened your link, ':'')+'Incoming '+(c.metadata&&c.metadata.video?'video ':'')+'call',true,label);
  addRecent(from||'guest','in');startTone('ring');waitingFor=null;$('offline').style.display='none';
- if(window.Notification&&Notification.permission==='granted'&&document.hidden)try{new Notification('Coffeebreak Phone',{body:label+' is calling',icon:'icon-192.png'})}catch(e){}}
+ if(window.Notification&&Notification.permission==='granted'&&document.hidden)try{new Notification('Coffeebreak Phone',{body:label+' is calling',icon:'../icon-192.png'})}catch(e){}}
 function answer(video){var c=cur;stopTone();media(video).then(function(s){local=s;c.answer(s);bind(c);$('ringCtl').style.display='none';$('inCtl').style.display='';$('cState').textContent='Connecting...'}).catch(function(e){micErr(e);c.close();endUI()})}
 function bind(c){cur=c;
  c.on('stream',function(rs){stopTone();$('ra').srcObject=rs;$('ra').play().catch(function(){});

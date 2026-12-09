@@ -1,6 +1,6 @@
 /* Coffeebreak all-songs karaoke + player: every public Coffeebreak Suno song with its lyrics, plus play any song from your device */
 (function(){
-var me=document.currentScript,base=(me&&me.src||'').replace(/[^\/]*$/,'')+'suno/';
+var me=document.currentScript,base='https://songwriterkaz.github.io/coffeebreak/apps/cb-radio/suno/';
 var title=(me&&me.getAttribute('data-title'))||'All Coffeebreak songs + lyrics';
 var IDX=null,CH={},list=[],cur=-1,shuffle=false,upl=[];
 var css='#cbsk-btn{position:fixed;left:12px;bottom:12px;z-index:99990;font:700 17px system-ui;padding:12px 16px;border-radius:24px;border:0;background:#c2185b;color:#fff;box-shadow:0 2px 8px #0005;cursor:pointer}'+

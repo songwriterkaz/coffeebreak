@@ -11,7 +11,7 @@ async function who(ctx,title){
  return a[0]}
 function dial(t){return String(t).replace(/[^0-9+]/g,'')}
 CBS.init({
- title:'Keep It Simple Susan',sub:'a Coffeebreak phone',logo:'img/logo.jpg',theme:{bg:'#fff5f9'},
+ title:'Keep It Simple Susan',sub:'a Coffeebreak phone',logo:'../../life/cb-logo.jpg',theme:{bg:'#fff5f9'},
  hello:'Tap a big button.',resume:'All done. Tap a big button to go again.',
  disclaimer:"Calls and texts open your device's own phone and messages apps, so they work on a phone with a SIM or calling plan. Emergency 000 only works where your device can call 000. This is a free app, not a phone service.",
  rights:"All Coffeebreak products, designs, apps, the Coffeebreak name and logo belong to Karen O'Brien, who keeps all rights.",

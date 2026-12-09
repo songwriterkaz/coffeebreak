@@ -1,7 +1,7 @@
 function q(s){return document.querySelector(s)}
 function openCover(){var c=q('#cover');if(c&&!c.classList.contains('open'))c.click()}
 CBS.init({
- title:'Coffeebreak Bible Phone',sub:'Holy Bible and radio',logo:'logo.jpg',theme:{bg:'#f3ead8'},
+ title:'Coffeebreak Bible Phone',sub:'Holy Bible and radio',logo:'../../shoes/cb-logo.jpg',theme:{bg:'#f3ead8'},
  hello:'Tap a big button.',resume:'All done. Tap a big button to go again.',
  disclaimer:'The Bible text is the King James Version, in the public domain. The radio is free Wi-Fi only and cannot call 000.',
  overlays:['#radio'],

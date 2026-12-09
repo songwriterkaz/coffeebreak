@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const loader = readFileSync(new URL('./store-loader.js', import.meta.url), 'utf8');
-const pay = readFileSync(new URL('../apps/coffeeshop-web/cb-pay.js', import.meta.url), 'utf8');
+const loader = readFileSync(new URL('../shoes/cb-pay.js', import.meta.url), 'utf8');
+const pay = readFileSync(new URL('../shoes/cb-pay.js', import.meta.url), 'utf8');
 const page = readFileSync(new URL('../apps/coffeeshop-web/index.html', import.meta.url), 'utf8');
 const config = readFileSync(new URL('../apps/coffeeshop-web/config.js', import.meta.url), 'utf8');
 const supplier = readFileSync(new URL('../apps/coffeeshop-web/supplier-config.js', import.meta.url), 'utf8');

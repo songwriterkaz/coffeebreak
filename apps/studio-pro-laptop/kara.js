@@ -27,7 +27,7 @@ var css=document.createElement('style');css.textContent=
 '#klyr p{font-size:clamp(22px,4.5vw,40px);font-weight:800;margin:.35em 0;color:#5a5770;transition:color .2s,transform .2s}#klyr p.cur{color:#fff;text-shadow:0 0 18px #ff2d95;transform:scale(1.06)}#klyr p.past{color:#a77897}'+
 '#kara .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#kara input[type=range]{accent-color:#ff2d95;flex:1;min-width:100px}#kmsg{color:#ffd166;min-height:1.2em}#ktime{font:600 14px ui-monospace,monospace;color:#3ddc97}#kara label{font-size:14px}';
 document.head.appendChild(css);
-var logo=(document.querySelector('header img')||{}).src||'logo.jpg';
+var logo=(document.querySelector('header img')||{}).src||'../laptops/cb-logo-badge.jpg';
 var ov=document.createElement('div');ov.id='kara';ov.innerHTML=
 '<header><img src="'+logo+'" alt="Coffeebreak logo"><b>Coffeebreak Karaoke</b><button class="kb" id="kclose">Back to studio</button></header>'+
 '<div class="kw"><div class="pn">'+

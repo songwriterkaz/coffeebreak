@@ -40,7 +40,7 @@ label{font-size:18px;display:block;margin:8px 0}input[type=range]{width:260px;ve
 <div id="room"><div id="qr"></div><div id="code"></div><span>Scan to join</span></div>
 <video id="camv" playsinline muted></video>
 <div id="bar"><button class="b" id="bHome">Menu</button><button class="b" id="bFull">Full screen</button></div>
-<script src="peerjs.min.js"></script><script src="qrcode.js"></script>
+<script src="../../oneapp-phone/peerjs.min.js"></script><script src="qrcode.js"></script>
 <script>
 const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),W=1600,H=900;
 const S=Object.assign({corners:null,size:100,bright:100,contr:100,floor:false,calm:false,vol:70,mirror:true,sens:40,crop:[0,0,1,1]},JSON.parse(localStorage.cbProj||'{}'));

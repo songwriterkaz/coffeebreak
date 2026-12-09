@@ -5,15 +5,15 @@ function px(st){return new Proxy(st,{get:function(t,k){if(k in t)return typeof t
 function toast(m){try{var t=document.createElement('div');t.textContent=String(m);t.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);max-width:90%;background:#2a1d14;color:#fff;padding:12px 18px;border-radius:10px;z-index:2147483647;font:15px system-ui,sans-serif;box-shadow:0 4px 14px #0006';(document.body||document.documentElement).appendChild(t);setTimeout(function(){t.remove()},4500)}catch(e){}}
 var A=window.alert,C=window.confirm;window.alert=function(m){var t=Date.now();try{A.call(window,m)}catch(e){}if(Date.now()-t<30)toast(m)};window.confirm=function(m){var t=Date.now(),r=false;try{r=C.call(window,m)}catch(e){}if(!r&&Date.now()-t<30)return true;return r};
 window.__cbNav=function(u){var w=null;try{w=window.open(u,'_blank')}catch(e){}if(!w){var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}};})();</script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coffeebreak Café Tycoon</title><link rel="stylesheet" href="style.css"><script src="cb-fullscreen.js"></script><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coffeebreak Café Tycoon</title><link rel="stylesheet" href="style.css"><script src="../../coffee-stack/cb-fullscreen.js"></script><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<header><img src="cb-logo.jpg" alt="Coffeebreak logo"><div><h1>Café Tycoon</h1><small id="loc"></small></div><div class="stats"><span id="coins"></span><span id="rep"></span></div></header>
+<header><img src="../../shoes/cb-logo.jpg" alt="Coffeebreak logo"><div><h1>Café Tycoon</h1><small id="loc"></small></div><div class="stats"><span id="coins"></span><span id="rep"></span></div></header>
 <div id="layout"><section id="shop"><div id="scene"><div id="counter"></div><div id="queue"></div></div>
 <div id="order"><div id="cust"></div><div id="recipe"></div><div id="cupv"></div><div id="ings"></div><div><button id="serve">Serve ☕</button><button class="alt" id="bin">Bin it</button></div></div></section>
 <aside><nav><button data-t="machines" class="on">Machines</button><button data-t="menu">Menu</button><button data-t="staff">Staff</button><button data-t="decor">Decor</button><button data-t="locs">Locations</button><button data-t="goals">Goals</button></nav><div id="panel"></div></aside></div>
 <div id="toast"></div><div class="modal" id="welcome" style="display:none"><div><h2>Welcome back!</h2><button onclick="this.closest('.modal').style.display='none'">Collect</button></div></div>
 <footer>Coffeebreak ·  · <button class="alt mini" id="mute">🔊</button> <button class="alt mini" id="reset">Reset save</button></footer>
-<script src="data.js"></script><script src="game.js"></script><script src="cb-earnings.js"></script>
+<script src="data.js"></script><script src="game.js"></script><script src="../../shoes/cb-earnings.js"></script>
 <!-- cb-radio -->
 <div id="cbRadio" style="position:fixed;left:12px;bottom:12px;z-index:9999;font-family:sans-serif;max-width:320px">
 <button onclick="var p=document.getElementById('cbRadioP');p.style.display=p.style.display!=='block'?'block':'none'" style="background:#222;color:#fff;border:0;border-radius:20px;padding:8px 14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)">&#9835; Coffeebreak Radio</button>

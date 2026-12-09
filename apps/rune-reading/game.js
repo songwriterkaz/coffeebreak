@@ -12,7 +12,7 @@ function startMusic(){started=true;if(musicOK&&!muted&&music.paused)music.play()
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=muted?'1':'0';music.muted=muted;$('mute').textContent=muted?'🔇 Muted':'🔊 Music';if(!muted)startMusic()};
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ---- Coffeebreak Rune Reading ----
-const S=$('stage'),DEMO=!!window.DEMO,esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));window.HERO_SRC='assets/hero.png';
+const S=$('stage'),DEMO=!!window.DEMO,esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));window.HERO_SRC='../../radio-scanner/assets/hero.png';
 // [name, symbol, sound, meaning word, upright, reversed or null (cannot be reversed)]
 const RUNES=[
 ['Fehu','ᚠ','f','Cattle, wealth','Abundance, earned wealth and new beginnings in money. Your hard work is about to pay off; share your good fortune.','Loss or delay of money, greed or wasted energy. Look after what you already have.'],

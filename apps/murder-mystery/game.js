@@ -12,7 +12,7 @@ function startMusic(){started=true;if(musicOK&&!muted&&music.paused)music.play()
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=muted?'1':'0';music.muted=muted;$('mute').textContent=muted?'🔇 Muted':'🔊 Music';if(!muted)startMusic()};
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ---- Coffeebreak: Who Did It? ----
-const S=$('stage'),DEMO=!!window.DEMO,esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));window.HERO_SRC='assets/hero.png';
+const S=$('stage'),DEMO=!!window.DEMO,esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));window.HERO_SRC='../../radio-scanner/assets/hero.png';
 const pick=a=>a[Math.random()*a.length|0],shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const SUS=[
  {n:'Mocha Marge',p:'👩‍🍳',c:'#a0703a',job:'pastry chef',item:'a flour-dusted oven mitt',sec:'She secretly buys her "homemade" croissants from the servo.',voice:'Oh, sugar!'},

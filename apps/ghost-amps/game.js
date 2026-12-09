@@ -6,7 +6,7 @@ function cyrb(s,seed=7){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<
 h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return String(4294967296*(2097151&h2)+(h1>>>0))}
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('ghostamps_'+k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('ghostamps_'+k,JSON.stringify(v))}catch(e){}}};
 let gold=LS.get('gold',false),best=LS.get('best',[0,0,0]),unlocked=LS.get('unl',1);
-const logo=new Image();logo.src='logo.png';
+const logo=new Image();logo.src='../../jukebox/cb-logo.png';
 // audio
 let A=null;function ac(){if(!A){A=new(window.AudioContext||window.webkitAudioContext)()}if(A.state==='suspended')A.resume();return A}
 function tone(f,t,d,type='square',v=.08){const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
@@ -57,7 +57,7 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;update(dt);draw();r
 addEventListener('keydown',e=>{const i=KEYS.indexOf(e.key.toLowerCase());if(i>=0)hit(i);if(e.code==='Space'){e.preventDefault();overdrive()}if(e.key==='Escape'&&st==='play'){st='menu';title()}});
 cv.addEventListener('pointerdown',e=>{const px=e.clientX*devicePixelRatio,py=e.clientY*devicePixelRatio;if(py<H*.15&&px>W*.6){overdrive();return}hit(Math.min(3,Math.floor(px/(W/LANES))))});
 function menu(h){ui.innerHTML=h;ui.className='';st=st==='play'?'menu':st}
-function title(){st='menu';menu(`<img src="logo.png" alt="Coffeebreak" style="width:120px;border-radius:12px"><h1>Ghost Amps</h1><p class="s">Cute ghosts float down to your haunted amps in time with the beat. Hit D F J K or tap the amp as each ghost reaches it. Glowing ghosts are power chords. Fill the meter and press Space or tap the top right for Overdrive.</p>
+function title(){st='menu';menu(`<img src="../../jukebox/cb-logo.png" alt="Coffeebreak" style="width:120px;border-radius:12px"><h1>Ghost Amps</h1><p class="s">Cute ghosts float down to your haunted amps in time with the beat. Hit D F J K or tap the amp as each ghost reaches it. Glowing ghosts are power chords. Fill the meter and press Space or tap the top right for Overdrive.</p>
 ${SONGS.map((s,i)=>`<button ${i>=unlocked?'disabled style="opacity:.4"':''} onclick="start(${i})">${i+1}. ${s.n} (${s.bpm} bpm)${i>=unlocked?' locked':''}<br><small>Best ${best[i]}</small></button>`).join('')}
 <p class="s">Skin: ${gold?'Gold Amps unlocked':'Neon Amps'} ${gold?`<button onclick="gold=!gold;LS.set('goldOn',gold);title()">Toggle</button>`:''}</p>
 <button onclick="support()">Support and Gold Amps</button><p class="s">Free to play. Made by Coffeebreak.</p>`)}

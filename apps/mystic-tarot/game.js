@@ -12,7 +12,7 @@ function startMusic(){started=true;if(musicOK&&!muted&&music.paused)music.play()
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=muted?'1':'0';music.muted=muted;$('mute').textContent=muted?'🔇 Muted':'🔊 Music';if(!muted)startMusic()};
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ===== Coffeebreak Mystic Tarot =====
-const DEMO=!!window.DEMO,SK=DEMO?'mysticTarotDemo':'mysticTarotSave';window.HERO_SRC='assets/hero.png';
+const DEMO=!!window.DEMO,SK=DEMO?'mysticTarotDemo':'mysticTarotSave';window.HERO_SRC='../tarot1-web/assets/hero.png';
 document.addEventListener('pointerdown',()=>startMusic(),{once:true});
 let S={};try{S=JSON.parse(localStorage[SK]||'{}')}catch(e){}S.journal=S.journal||[];S.count=S.count||0;
 function save(){try{localStorage[SK]=JSON.stringify(S)}catch(e){}}

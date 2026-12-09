@@ -21,7 +21,7 @@ function fs(){if(document.fullscreenElement)document.exitFullscreen();else (docu
 function init(){
 mini=document.createElement('div');mini.id='cbmini';
 [['Tools',function(){max(false)}],['Big Studio',function(){max(false);CBBigStudio.open()}],['Full screen',fs]].forEach(function(b){var x=document.createElement('button');x.textContent=b[0];x.onclick=b[1];mini.appendChild(x)});
-var lg=document.createElement('img');lg.src='cb-logo.jpg';lg.alt='Coffeebreak';mini.appendChild(lg);document.body.appendChild(mini);
+var lg=document.createElement('img');lg.src='../../shoes/cb-logo.jpg';lg.alt='Coffeebreak';mini.appendChild(lg);document.body.appendChild(mini);
 var bar=document.querySelector('#cbbs .bar');if(bar){[['Classic tools',function(){document.getElementById('cbbs').classList.remove('on');max(true)}],['Full screen',fs]].forEach(function(b){var x=document.createElement('button');x.className='cbx';if(b[0]=='Classic tools')x.id='cbclassic';x.textContent=b[0];x.onclick=b[1];bar.insertBefore(x,bar.children[2])})}
 var ob=document.getElementById('cbbs-open');if(ob){ob.textContent='Big Studio';ob.addEventListener('click',function(){if(el)max(false)})}
 var mb=document.createElement('button');mb.id='cbmax-open';mb.textContent='Big canvas';mb.style.cssText='position:fixed;right:150px;bottom:12px;z-index:99997;font:700 16px system-ui;padding:14px 18px;border-radius:30px;border:0;background:#3b2418;color:#fff';mb.onclick=function(){max(true)};document.body.appendChild(mb);

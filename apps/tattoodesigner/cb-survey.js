@@ -30,7 +30,7 @@ var IN=w.querySelector('#cbsv-in');
 function close(){w.style.display='none';try{localStorage.setItem(SEEN,'1')}catch(e){}}
 w.querySelector('.x').onclick=close;w.onclick=function(e){if(e.target===w)close()};
 b.onclick=function(){openForm()};
-var head='<div><img class="logo" src="cb-logo.jpg" onerror="this.style.display=\'none\'"><b>Coffeebreak community survey</b></div>';
+var head='<div><img class="logo" src="../../shoes/cb-logo.jpg" onerror="this.style.display=\'none\'"><b>Coffeebreak community survey</b></div>';
 var support='<div class="note">Need support or info? <a href="https://www.positivelife.org.au/" target="_blank" rel="noopener">Positive Life NSW</a> or <a href="https://www.acon.org.au/" target="_blank" rel="noopener">ACON</a>.</div>';
 function openForm(){w.style.display='flex';
  IN.innerHTML=head+'<h3>Do you think stigma has changed for people with HIV who try to get tattoos?</h3>'+

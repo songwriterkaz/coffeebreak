@@ -5,7 +5,7 @@ const LS="cbCupDay_v1";
 let st=JSON.parse(localStorage.getItem(LS)||'{"board":[],"best":0}');
 const $=s=>document.querySelector(s);
 const root=$("#cbgame");
-root.innerHTML=`<div class="g-top"><img src="img/girl-vanity-lipstick.jpg" class="caller" alt="Coffeebreak girl race caller"><div><b>Your caller: the Coffeebreak girl</b><div id="g-call" class="call">Welcome to Cup Day. Pick your horse to begin the series.</div></div><img src="img/logo.jpg" class="glogo" alt="Coffeebreak logo"></div>
+root.innerHTML=`<div class="g-top"><img src="img/girl-vanity-lipstick.jpg" class="caller" alt="Coffeebreak girl race caller"><div><b>Your caller: the Coffeebreak girl</b><div id="g-call" class="call">Welcome to Cup Day. Pick your horse to begin the series.</div></div><img src="../../life/cb-logo.jpg" class="glogo" alt="Coffeebreak logo"></div>
 <div class="g-info">Race <span id="g-rn">1</span> of 5 &middot; Points <b id="g-pts">0</b> &middot; Picked: <b id="g-pick">none</b> <label><input type="checkbox" id="g-snd"> Sound</label></div>
 <canvas id="g-cv" width="900" height="420"></canvas>
 <div id="g-field" class="field"></div>

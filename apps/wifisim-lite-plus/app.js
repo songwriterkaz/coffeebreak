@@ -9,7 +9,7 @@ $('#me').textContent=me;
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const FULL=location.href.split('#')[0].split('?')[0];
 const LINK=(/itch\.zone|hwcdn|itch\.io|localhost|^file/.test(location.host+location.protocol)?FULL:location.origin+location.pathname)+'?add='+me;
-function loadQR(){return window.QRCode?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src='qrcode.min.js';s.onload=r;s.onerror=j;document.head.appendChild(s)})}
+function loadQR(){return window.QRCode?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src='../../oneapp-phone/qrcode.min.js';s.onload=r;s.onerror=j;document.head.appendChild(s)})}
 setTimeout(()=>loadQR().then(()=>new QRCode($('#qr'),{text:LINK,width:220,height:220,colorDark:'#3b2417',correctLevel:QRCode.CorrectLevel.M})).catch(()=>{$('#qr').textContent=LINK}),0);
 let errT;function err(t){$('#err').textContent=t;$('#err').style.display=t?'block':'none';clearTimeout(errT);if(t)errT=setTimeout(()=>$('#err').style.display='none',12000)}
 function showFull(){$('#full').style.display='block';$('#fulla').href=FULL+'?add='+(norm($('#to').value)||'')}

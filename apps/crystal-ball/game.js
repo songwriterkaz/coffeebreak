@@ -12,7 +12,7 @@ function startMusic(){started=true;if(musicOK&&!muted&&music.paused)music.play()
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=muted?'1':'0';music.muted=muted;$('mute').textContent=muted?'🔇 Muted':'🔊 Music';if(!muted)startMusic()};
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ---- Coffeebreak Crystal Ball ----
-const W=900,H=600,BX=450,BY=318,BR=128;window.HERO_SRC='assets/hero.png';
+const W=900,H=600,BX=450,BY=318,BR=128;window.HERO_SRC='../../radio-scanner/assets/hero.png';
 const ANS=[['It is certain.','yes'],['The stars say yes.','yes'],['Without a doubt.','yes'],['Yes, and sooner than you think.','yes'],['All signs point to yes.','yes'],['The roses bloom for you: yes.','yes'],['Yes, but be patient.','yes'],['Most definitely.','yes'],['The spirits nod: yes.','yes'],['Absolutely, darling.','yes'],['Your wish is on its way.','yes'],['The answer glows bright: yes!','yes'],
  ['The mist is thick. Ask again later.','maybe'],['Not yet, but soon.','maybe'],['Perhaps, if you take the first step.','maybe'],['The future is still swirling.','maybe'],['Only you can decide this one.','maybe'],['Concentrate and ask again.','maybe'],['It depends on a choice you have not made yet.','maybe'],['The moon must turn once more.','maybe'],['Something hidden must be revealed first.','maybe'],['Listen to your heart, it already knows.','maybe'],
  ['The spirits say no.','no'],['Not this time.','no'],['My visions say no, and that is for the best.','no'],['Do not count on it.','no'],['The skull shakes its head.','no'],['A better path is waiting instead.','no'],['No, but something sweeter is coming.','no'],['The cards are against it… for now.','no']];

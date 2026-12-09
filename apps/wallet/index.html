@@ -6,7 +6,7 @@
 <title>Coffeebreak Wallet</title>
 <meta name="description" content="A simple viewing screen for your Bitcoin. See what you have, receive money, and learn how to cash out.">
 <meta name="theme-color" content="#5b3a29">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="../../jukebox/cb-logo.png">
 <style>
 :root{--bg:#f6ede3;--card:#fffaf3;--brown:#5b3a29;--mid:#8a5a3b;--line:#e0cdb8;--green:#1f6f33;--greenbg:#dff0e1;--amber:#8a4b00;--amberbg:#fbe8c8;--btn:#5b3a29;--btntext:#fffaf3}
 *{box-sizing:border-box}
@@ -112,7 +112,7 @@ footer p{margin:.4rem 0}
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="brand"><img src="logo.png" alt="Coffeebreak logo"><span>Coffeebreak Wallet</span></div>
+  <div class="brand"><img src="../../jukebox/cb-logo.png" alt="Coffeebreak logo"><span>Coffeebreak Wallet</span></div>
   <div class="tools">
     <button class="tool" id="easyBtn" aria-pressed="false" title="Make everything bigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19L8 6l5 13M5 15h6M16 19l3-8 3 8M17 17h4"/></svg><span>Easy mode</span></button>
     <button class="tool" id="speakBtn" aria-pressed="false" title="Read this screen out loud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11"/></svg><span>Read aloud</span></button>
@@ -157,7 +157,7 @@ footer p{margin:.4rem 0}
 <section class="screen" id="screen-poster" aria-labelledby="h-poster">
   <button class="back noprint" data-go="receive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
   <div class="poster">
-    <img class="logo" src="logo.png" alt="Coffeebreak logo">
+    <img class="logo" src="../../jukebox/cb-logo.png" alt="Coffeebreak logo">
     <h2 id="h-poster">Pay with Bitcoin</h2>
     <div class="sub">Scan the code with your wallet app</div>
     <div class="qrbox" id="qrBoxPoster"></div>
@@ -274,7 +274,7 @@ footer p{margin:.4rem 0}
 </footer>
 </div>
 
-<script src="qrcode.js"></script>
+<script src="../deals/qrcode.js"></script>
 <script>
 (function(){
 'use strict';

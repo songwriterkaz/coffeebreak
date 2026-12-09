@@ -15,7 +15,7 @@ const LINK=(/itch\.zone|hwcdn|itch\.io|localhost|^file/.test(location.host+locat
 let errT;function err(t){$('#err').textContent=t;$('#err').style.display=t?'block':'none';clearTimeout(errT);if(t)errT=setTimeout(()=>$('#err').style.display='none',10000)}
 const log=t=>{$('#log').textContent=t};
 function showFull(){$('#full').style.display='block';$('#fulla').href=FULL}
-function loadQR(){return window.QRCode?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src='qrcode.min.js';s.onload=r;s.onerror=j;document.head.appendChild(s)})}
+function loadQR(){return window.QRCode?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src='../../oneapp-phone/qrcode.min.js';s.onload=r;s.onerror=j;document.head.appendChild(s)})}
 let qrDone=false;function drawQR(){if(qrDone)return;qrDone=true;loadQR().then(()=>new QRCode($('#myqr'),{text:LINK,width:200,height:200,colorDark:'#4a148c',correctLevel:QRCode.CorrectLevel.M})).catch(()=>{$('#myqr').textContent=LINK})}
 // messages
 let msgs=get('msgs',{});const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

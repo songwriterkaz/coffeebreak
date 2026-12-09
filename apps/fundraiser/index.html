@@ -8,7 +8,7 @@ var A=window.alert,C=window.confirm;window.alert=function(m){var t=Date.now();tr
 window.__cbNav=function(u){var w=null;try{w=window.open(u,'_blank')}catch(e){}if(!w){var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}};})();</script>
 <title>Coffeebreak Fundraiser - support music, fashion and the Coffeebreak TV series</title>
 <meta name="description" content="Support Coffeebreak, a songwriter and creator from Newcastle NSW. Raising money for music, fashion, the Coffeebreak TV series and more. Pay by PayID.">
-<link rel="stylesheet" href="cb-ui.css"><script src="config.js"></script>
+<link rel="stylesheet" href="../laptop/cb-ui.css"><script src="config.js"></script>
 <style>
 .hero{background:linear-gradient(160deg,#fff 0%,#ffe9f1 60%,#fff3e6 100%);border-bottom:1px solid var(--cb-line);padding:52px 0 40px}
 .hero .cb-wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:center}
@@ -30,7 +30,7 @@ window.__cbNav=function(u){var w=null;try{w=window.open(u,'_blank')}catch(e){}if
 @media(max-width:820px){.hero .cb-wrap{grid-template-columns:1fr}.hero{padding:30px 0}.amts{grid-template-columns:repeat(4,1fr)}.amts input{grid-column:1/-1}}
 </style><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<header class="cb-top"><div class="cb-wrap"><a class="cb-brand" href="#top"><img src="cb-logo.png" alt="Coffeebreak logo" width="54" height="48">Coffeebreak Fundraiser</a>
+<header class="cb-top"><div class="cb-wrap"><a class="cb-brand" href="#top"><img src="../../jukebox/cb-logo.png" alt="Coffeebreak logo" width="54" height="48">Coffeebreak Fundraiser</a>
 <nav class="cb-nav" aria-label="Page sections"><a href="#donate">Give</a><a href="#funds">What it funds</a><a href="#listen">Listen</a><a href="#cb-contact">Contact</a></nav></div></header>
 <main id="top">
 <section class="hero"><div class="cb-wrap"><div>
@@ -71,14 +71,14 @@ window.__cbNav=function(u){var w=null;try{w=window.open(u,'_blank')}catch(e){}if
 <button type="submit" class="cb-btn" id="cbc-send">Send message</button><p id="cbc-status" role="status" class="cb-muted" style="margin-top:10px;min-height:1.4em"></p></form></div></div></section>
 <script>(function(){var form=document.getElementById('cbc-form'),st=document.getElementById('cbc-status'),btn=document.getElementById('cbc-send');form.addEventListener('submit',function(e){e.preventDefault();if(form._honey.value)return;if(!form.checkValidity()){st.textContent='Please fill in your name, a valid email and a message.';return}btn.disabled=true;st.textContent='Sending…';var d={};new FormData(form).forEach(function(v,k){d[k]=v});fetch('https://formsubmit.co/ajax/songwriterkaz@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true')){form.reset();st.textContent='Thank you. Your message has been sent. I will get back to you soon.'}else throw 0}).catch(function(){st.textContent='Sorry, that did not send. Please try again in a moment, or email songwriterkaz@gmail.com.'}).then(function(){btn.disabled=false})})})();</script>
 
-<footer class="cb-foot" id="cb-foot"><div class="cb-wrap"><img src="cb-logo.png" alt="Coffeebreak logo" width="84" height="75"><div>
+<footer class="cb-foot" id="cb-foot"><div class="cb-wrap"><img src="../../jukebox/cb-logo.png" alt="Coffeebreak logo" width="84" height="75"><div>
 <p><b style="color:var(--cb-ink)">Coffeebreak</b> · songwriter and creator from Newcastle NSW · <a href="https://coffeebreaks.itch.io" target="_blank" rel="noopener">coffeebreaks.itch.io</a></p>
 <p class="cb-payid-line">Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com</p>
 <p class="cb-disc">© Karen O'Brien (Coffeebreak). Karen O'Brien keeps all rights to this app, its designs, name and logo. Buyers may resell the physical item they bought but may not copy it or make their own version. Coffeebreak claims no ownership of third-party brands or products named; they belong to their owners.</p>
 <div class="cb-row"><button type="button" class="cb-btn ghost" onclick="if(window.cbreport&&cbreport.open)cbreport.open();else location.href='mailto:coffeebreakhq@mail.grokbot.com?subject='+encodeURIComponent('Report: '+document.title)">Report a problem</button><a class="cb-btn ghost" href="#cb-contact">Email me</a></div>
 </div></div></footer>
 
-<script src="payid.js"></script>
+<script src="../laptop/payid.js"></script>
 <script>
 (function(){var F=window.FUND||{goal:5000,raised:0,payid:'darkokaz@gmx.com',reference:'FUND',supporters:[]};function $(i){return document.getElementById(i)}
 var amt=25,fmt=function(n){return '$'+Number(n).toLocaleString('en-AU',{maximumFractionDigits:2})};
@@ -92,4 +92,4 @@ box.innerHTML='<div class="cb-payid">Pay by PayID (Teachers Mutual Bank): darkok
 $('cpid').onclick=function(){cbCopy('darkokaz@gmx.com',this)};$('cref').onclick=function(){cbCopy(r,this)};box.scrollIntoView({behavior:'smooth',block:'nearest'})};
 label()})();
 </script>
-<script src="cbreport.js"></script><script src="cb-plus.js" data-app="Coffeebreak Fundraiser" data-url="https://coffeebreaks.itch.io/coffeebreak-fundraiser" data-kind="app" data-howto=""></script></body></html>
+<script src="../../shoes/cbreport.js"></script><script src="../../shoes/cb-plus.js" data-app="Coffeebreak Fundraiser" data-url="https://coffeebreaks.itch.io/coffeebreak-fundraiser" data-kind="app" data-howto=""></script></body></html>

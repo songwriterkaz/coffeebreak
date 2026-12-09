@@ -6,7 +6,7 @@ var SHELL = [
   './live.js',
   './catalog.js',
   './manifest.json',
-  './cb-logo.png',
+  '../cb-logo.png',
   './icon-192.png',
   './icon-512.png'
 ];

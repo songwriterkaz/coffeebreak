@@ -1,23 +1,23 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Coffeebreak Titanic: Lifeboat Rescue</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="common.css">
+<title>Coffeebreak Titanic: Lifeboat Rescue</title><link rel="icon" href="../projector-games/logo.png"><link rel="stylesheet" href="../titanic-grand-cruise/common.css">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<img id="logo" src="logo.png" alt="Coffeebreak"><div id="hud"></div>
-<div id="menu"><img src="logo.png" alt="Coffeebreak"><h1>Coffeebreak Titanic: Lifeboat Rescue</h1>
+<img id="logo" src="../projector-games/logo.png" alt="Coffeebreak"><div id="hud"></div>
+<div id="menu"><img src="../projector-games/logo.png" alt="Coffeebreak"><h1>Coffeebreak Titanic: Lifeboat Rescue</h1>
 <p>Passengers in pink life rings are waiting in the water. Row your lifeboat to them, pick up to 6 at a time and bring them to the big Coffeebreak rescue ship before the timer runs out.</p>
 <p>Mac: W and S to row, A and D to turn. Phone: use the pad.</p>
 <button class="btn" id="play">Start rowing</button></div>
 <div id="joy"><div id="knob"></div></div>
-<script src="common.js"></script>
+<script src="../titanic-grand-cruise/common.js"></script>
 <script type="module">
-import * as THREE from 'three';import {makeShip} from './shipmodel.js';
+import * as THREE from 'three';import {makeShip} from '../titanic-iceberg-escape/shipmodel.js';
 const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);document.body.appendChild(R.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xffb3d6);scene.fog=new THREE.Fog(0xffb3d6,80,300);
 const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,800);
 scene.add(new THREE.HemisphereLight(0xffffff,0x305070,1));const dl=new THREE.DirectionalLight(0xffffff,0.8);dl.position.set(30,50,20);scene.add(dl);
 const sea=new THREE.Mesh(new THREE.PlaneGeometry(800,800),new THREE.MeshPhongMaterial({color:0x2a7fb8}));sea.rotation.x=-Math.PI/2;scene.add(sea);
 const rescue=makeShip(THREE,{hull:0x333333,funnel:0xff4fa3});rescue.scale.setScalar(2.2);rescue.position.set(0,1.5,0);scene.add(rescue);
-const lt=new THREE.TextureLoader().load('logo.png');const sg=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({map:lt,transparent:true,side:THREE.DoubleSide}));sg.position.set(7,4,0);sg.rotation.y=Math.PI/2;scene.add(sg);
+const lt=new THREE.TextureLoader().load('../projector-games/logo.png');const sg=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({map:lt,transparent:true,side:THREE.DoubleSide}));sg.position.set(7,4,0);sg.rotation.y=Math.PI/2;scene.add(sg);
 const boat=new THREE.Group();const hullB=new THREE.Mesh(new THREE.BoxGeometry(2.4,1,6),new THREE.MeshLambertMaterial({color:0xffffff}));hullB.position.y=0.4;boat.add(hullB);
 const rim=new THREE.Mesh(new THREE.BoxGeometry(2.5,0.2,6.1),new THREE.MeshLambertMaterial({color:0xff4fa3}));rim.position.y=0.95;boat.add(rim);
 const oars=[-1,1].map(s=>{const o=new THREE.Mesh(new THREE.BoxGeometry(3,0.1,0.25),new THREE.MeshLambertMaterial({color:0x8a5a32}));o.position.set(s*1.8,0.9,0);boat.add(o);return o});scene.add(boat);
@@ -48,7 +48,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),0.0
 function finish(){playing=false;const m=document.getElementById('menu');m.style.display='flex';m.querySelector('h1').textContent=saved>=total?'Everyone is safe':'Time is up';
  m.querySelector('p').textContent='You brought '+saved+' of '+total+' passengers to the rescue ship. They are warm and cosy with Coffeebreak cocoa.';document.getElementById('play').textContent='Play again'}
 cam.position.set(0,10,46);loop();addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
-</script><script src="cbreport.js"></script><script src="cb-plus.js" data-app="Coffeebreak Coffeebreak Titanic Lifeboat Rescue" data-url="https://coffeebreaks.itch.io" data-kind="app" data-howto=""></script><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
+</script><script src="../../shoes/cbreport.js"></script><script src="../../shoes/cb-plus.js" data-app="Coffeebreak Coffeebreak Titanic Lifeboat Rescue" data-url="https://coffeebreaks.itch.io" data-kind="app" data-howto=""></script><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
 <p><a href="../../" style="color:#d6336c">&larr; Back to the Coffeebreak hub</a></p>
 <p><b>&#9749; Free to use &mdash; tip if you like:</b> PayID <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.</p>
 <p><small><b>Disclaimer:</b> Provided as is for personal and entertainment use; not professional, medical, legal or financial advice. Coffeebreak and app names are trademarks of Karen O'Brien. Other brands belong to their owners.</small></p>

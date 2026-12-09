@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Coffeebreak Bush Cruiser</title><link rel="icon" href="logo.jpg"><link rel="manifest" href="manifest.json">
+<title>Coffeebreak Bush Cruiser</title><link rel="icon" href="../chat/logo.jpg"><link rel="manifest" href="manifest.json">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:system-ui,sans-serif;color:#fff;touch-action:none}
 #hud{position:fixed;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
@@ -16,11 +16,11 @@ select{background:#fff;color:#4a0f33;border-radius:12px;border:0;padding:6px;fon
 #title img{width:120px;border-radius:50%;border:4px solid #fff}#title h1{margin:10px}
 </style><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<div id="title"><img src="logo.jpg" alt="Coffeebreak logo"><h1>Coffeebreak Bush Cruiser</h1>
+<div id="title"><img src="../chat/logo.jpg" alt="Coffeebreak logo"><h1>Coffeebreak Bush Cruiser</h1>
 <p>A self-driving car through the Aussie bush, stopping at stations.</p>
 <p><button class="b" id="startRail">Rail line</button> <button class="b" id="startBush">Bush route (no rail)</button></p>
 <small>Arrows or WASD to drive in Manual. C changes camera.</small></div>
-<div id="hud"><img id="logo" src="logo.jpg" alt="Coffeebreak">
+<div id="hud"><img id="logo" src="../chat/logo.jpg" alt="Coffeebreak">
 <button class="b" id="mode">Mode: Rail line</button>
 <button class="b on" id="auto">Autopilot</button>
 <button class="b" id="cam">Camera: Chase</button>
@@ -65,7 +65,7 @@ let ctrl=BASE.map(a=>a.slice());let curve,len,trackObj=new THREE.Group();scene.a
 const NAMES=['Coffee Cup Creek','Gum Tree Gully','Kangaroo Flat','Pink Ridge','Billabong Bend','Cotton Candy Camp','Knee Deep Crossing','Drip Drip Hill','Sweet Juice Siding','Sunset Lookout'];
 function rh(x,z){const h=H(x,z);return mode=='rail'?Math.max(h,-0.4):h}
 function sign(text){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle='#d63384';g.fillRect(0,0,512,128);g.fillStyle='#fff';g.font='bold 40px sans-serif';g.textAlign='center';g.fillText(text,286,78);g.drawImage(logoImg,8,14,100,100);return new THREE.CanvasTexture(c)}
-const logoImg=new Image();logoImg.src='logo.jpg';
+const logoImg=new Image();logoImg.src='../chat/logo.jpg';
 function buildRoute(){trackObj.clear();curve=new THREE.CatmullRomCurve3(ctrl.map(([x,z])=>new THREE.Vector3(x,rh(x,z),z)),true);len=curve.getLength();
 const n=Math.floor(len/1.5),dirt=[],rail=[];const sl=new THREE.BoxGeometry(2.4,0.15,0.35),slm=new THREE.MeshLambertMaterial({color:0x6b4423});
 const sleepers=new THREE.InstancedMesh(sl,slm,mode=='rail'?n:1);const m=new THREE.Matrix4();

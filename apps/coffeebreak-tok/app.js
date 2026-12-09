@@ -367,7 +367,7 @@
   }
 
   function footerHTML() {
-    return '<section class="card legal-block"><img src="cb-logo.png" alt="Coffeebreak logo" width="72" height="72">' +
+    return '<section class="card legal-block"><img src="../cb-logo.png" alt="Coffeebreak logo" width="72" height="72">' +
       '<p>' + esc(CAT.bio) + '</p>' +
       '<p><b>Disclaimer.</b> Provided as is for personal and entertainment use. It is not professional, medical, legal or financial advice.</p>' +
       '<p>Karen O\'Brien keeps all rights to her products, designs, apps, name and logo. Buyers and fans may resell the physical items they bought, but may not copy them or make their own versions.</p>' +
@@ -423,7 +423,7 @@
   }
   function paintProfile() {
     var n = CAT.songs.length;
-    document.getElementById('view').innerHTML = '<div class="scroll"><div class="card" style="text-align:center"><img src="cb-logo.png" alt="Coffeebreak logo" width="96" height="96" style="width:96px;height:96px;object-fit:contain;background:#fff;border-radius:20px">' +
+    document.getElementById('view').innerHTML = '<div class="scroll"><div class="card" style="text-align:center"><img src="../cb-logo.png" alt="Coffeebreak logo" width="96" height="96" style="width:96px;height:96px;object-fit:contain;background:#fff;border-radius:20px">' +
       '<h2>Coffeebreak</h2><p>' + esc(CAT.bio) + '</p>' +
       '<p><button type="button" class="btn" data-act="follow">' + (state.follow ? 'Following' : 'Follow') + '</button></p>' +
       '<p class="note">' + n + ' songs in the app. Following is saved on this device.</p>' +

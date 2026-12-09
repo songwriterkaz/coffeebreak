@@ -2,7 +2,7 @@
 const PRICES={w:21,p:169},PAYID='darkokaz@gmx.com',EMAIL='songwriterkaz@gmail.com';// placeholder prices, AUD
 const $=id=>document.getElementById(id),W=1831,H=2421,BL=30,DPMM=W/310;// 150 dpi, 310 x 410 mm incl 5 mm bleed
 const L=[];let sel=-1;const ld=s=>{const i=new Image();i.src=s;return i};
-const LOGO=ld('legmaker/logo.jpg'),BEE=ld('bee.png'),GIRL=ld('girlflash/girl-heart-mirror-peek.png');
+const LOGO=ld('../past-life-reading/logo.jpg'),BEE=ld('bee.png'),GIRL=ld('../past-life-reading/girl.png');
 $('file').onchange=e=>{[...e.target.files].forEach(f=>{if(!/^image\/(jpeg|png|webp)$/.test(f.type))return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{L.push({im,name:f.name,mode:'feature',sc:80,rot:0,px:50,py:50});sel=L.length-1;ui();draw()};im.src=u});e.target.value=''};
 function ui(){$('layers').innerHTML=L.length?L.map((l,i)=>`<div data-i="${i}" class="${i==sel?'on':''}"><span>${i+1}. ${l.name.slice(0,30)}</span><small>${l.im.naturalWidth} x ${l.im.naturalHeight} px</small></div>`).join(''):'<div class="note">No pictures yet.</div>';
  document.querySelectorAll('#layers div[data-i]').forEach(d=>d.onclick=()=>{sel=+d.dataset.i;ui()});const l=L[sel];

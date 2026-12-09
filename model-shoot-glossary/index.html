@@ -52,7 +52,7 @@ footer a{color:var(--pinkd)}
 <script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head>
 <body>
-<header class="top"><img src="assets/logo.png" alt="Coffeebreak logo"><h1>Coffeebreak Model Shoot Glossary<small>Shoot terms in plain words, with Karen from the Coffeebreak TV Series</small></h1></header>
+<header class="top"><img src="../dj-bike/logo.png" alt="Coffeebreak logo"><h1>Coffeebreak Model Shoot Glossary<small>Shoot terms in plain words, with Karen from the Coffeebreak TV Series</small></h1></header>
 <nav class="tabs" id="tabs">
   <button data-v="all" class="on">All terms</button>
   <button data-v="cards">Flash cards</button>
@@ -115,7 +115,7 @@ var T=[
 ].map(function(t){return{id:t[0],term:t[1],cat:t[2],def:t[3],ex:t[4],img:'assets/photos/'+t[0]+'.jpg'}});
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function cardHTML(t){return '<div class="term" data-id="'+t.id+'" tabindex="0" role="button" aria-label="'+esc(t.term)+', tap to flip"><div class="inner"><div class="face front"><img src="'+t.img+'" alt="Karen from the Coffeebreak TV Series, '+esc(t.term)+'" loading="lazy"><div class="lbl"><h3>'+esc(t.term)+'</h3><span class="tag">'+esc(t.cat)+'</span></div></div><div class="face back"><h3>'+esc(t.term)+'</h3><p>'+esc(t.def)+'</p><p class="ex">'+esc(t.ex)+'</p><img class="logo" src="assets/logo.png" alt=""></div></div></div>'}
+function cardHTML(t){return '<div class="term" data-id="'+t.id+'" tabindex="0" role="button" aria-label="'+esc(t.term)+', tap to flip"><div class="inner"><div class="face front"><img src="'+t.img+'" alt="Karen from the Coffeebreak TV Series, '+esc(t.term)+'" loading="lazy"><div class="lbl"><h3>'+esc(t.term)+'</h3><span class="tag">'+esc(t.cat)+'</span></div></div><div class="face back"><h3>'+esc(t.term)+'</h3><p>'+esc(t.def)+'</p><p class="ex">'+esc(t.ex)+'</p><img class="logo" src="../dj-bike/logo.png" alt=""></div></div></div>'}
 var cats=['All categories'];T.forEach(function(t){if(cats.indexOf(t.cat)<0)cats.push(t.cat)});
 $('cat').innerHTML=cats.map(function(c,i){return '<option value="'+(i?esc(c):'')+'">'+esc(c)+'</option>'}).join('');
 function renderGrid(){var q=$('q').value.trim().toLowerCase(),c=$('cat').value;

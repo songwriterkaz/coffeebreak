@@ -12,7 +12,7 @@ function startMusic(){started=true;if(musicOK&&!muted&&music.paused)music.play()
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=muted?'1':'0';music.muted=muted;$('mute').textContent=muted?'🔇 Muted':'🔊 Music';if(!muted)startMusic()};
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ---- Coffeebreak Past Lives ----
-const S=$('stage'),DEMO=!!window.DEMO,esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));window.HERO_SRC='assets/hero.png';
+const S=$('stage'),DEMO=!!window.DEMO,esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));window.HERO_SRC='../../radio-scanner/assets/hero.png';
 const ERAS=[
  {e:'Ancient Egypt, 1350 BC',pl:['Thebes','Memphis','the banks of the Nile'],n:['Nefer','Meritamun','Khafre','Ahmose','Tiy','Sennefer'],j:['temple perfume maker','royal cat keeper','scribe of the pharaoh','lotus-garden priestess'],bg:['#e8c070','#a06a2a'],hat:'nemes',robe:'#f6f0e0',acc:'#2a7ab0'},
  {e:'Ancient Greece, 420 BC',pl:['Athens','Delphi','the island of Crete'],n:['Daphne','Theron','Ione','Lysander','Calla','Nikias'],j:['oracle\'s assistant','lyre player','olive grove keeper','philosopher\'s cook'],bg:['#a8d0f0','#4a7ab0'],hat:'laurel',robe:'#fff',acc:'#d8a830'},

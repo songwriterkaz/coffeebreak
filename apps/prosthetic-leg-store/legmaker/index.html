@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coffeebreak Leg Maker</title>
 <style>body{margin:0;font-family:Georgia,serif;background:#fff4f8;color:#1a1013;display:flex;flex-wrap:wrap;height:100vh}#side{width:330px;max-width:100%;overflow:auto;padding:12px;box-sizing:border-box;background:#fff;border-right:3px solid #1a1013;height:100vh}#view{flex:1;min-width:300px;height:100vh;position:relative}h1{font-size:20px;margin:4px 0}label{display:block;font-size:13px;margin-top:8px}input,select{width:100%;box-sizing:border-box;padding:5px;border:2px solid #1a1013;border-radius:6px}button{background:#ff4fa3;color:#fff;border:2px solid #1a1013;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer;margin-top:10px;width:100%}.note{font-size:12px;background:#ffe0ee;border-radius:8px;padding:8px;margin-top:10px}#stat{position:absolute;left:10px;bottom:10px;background:#fffc;padding:6px 10px;border-radius:8px;font-size:12px}#dec{width:100%;height:110px;object-fit:contain;background:#f3e3e8;border-radius:8px;margin-top:6px}</style>
-<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
+<script type="importmap">{"imports":{"three":"../../../mansion-vr/three.module.min.js"}}</script><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<div id="side"><img src="logo.jpg" alt="Coffeebreak logo" style="width:90px;border-radius:8px"><h1>Coffeebreak Leg Maker</h1><small>Free 3D leg cover designer. Enter your measurements, pick a style, export an STL for 3D printing.</small>
+<div id="side"><img src="../../past-life-reading/logo.jpg" alt="Coffeebreak logo" style="width:90px;border-radius:8px"><h1>Coffeebreak Leg Maker</h1><small>Free 3D leg cover designer. Enter your measurements, pick a style, export an STL for 3D printing.</small>
 <label>Length (cm) <input id="L" type="number" value="30" min="10" max="60" step="0.5"></label>
 <label>Top circumference (cm) <input id="Ct" type="number" value="38" min="15" max="80" step="0.5"></label>
 <label>Bottom circumference (cm) <input id="Cb" type="number" value="24" min="10" max="60" step="0.5"></label>
@@ -21,7 +21,7 @@
 <script src="../designs.js"></script>
 <script type="module">
 import * as THREE from 'three';
-import {OrbitControls} from './lib/OrbitControls.js';
+import {OrbitControls} from '../../dental-3d-print/vendor/OrbitControls.js';
 import {STLExporter} from './lib/STLExporter.js';
 const $=id=>document.getElementById(id);
 const view=$('view');const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(devicePixelRatio);view.appendChild(R.domElement);
@@ -31,7 +31,7 @@ const ctl=new OrbitControls(cam,R.domElement);ctl.target.set(0,150,0);
 scene.add(new THREE.HemisphereLight(0xffffff,0x886677,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(300,500,400);scene.add(dl);
 function size(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 // logo bitmap for emboss
-let logoMask=null;{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=128;c.height=98;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,128,98);x.drawImage(im,0,0,128,98);const d=x.getImageData(0,0,128,98).data;logoMask={w:128,h:98,a:new Uint8Array(128*98)};for(let i=0;i<128*98;i++)logoMask.a[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/3<120?1:0;build()};im.src='logo.jpg'}
+let logoMask=null;{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=128;c.height=98;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,128,98);x.drawImage(im,0,0,128,98);const d=x.getImageData(0,0,128,98).data;logoMask={w:128,h:98,a:new Uint8Array(128*98)};for(let i=0;i<128*98;i++)logoMask.a[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/3<120?1:0;build()};im.src='../../past-life-reading/logo.jpg'}
 function inHeart(x,y){x*=1.25;y=-y*1.25+0.25;const a=x*x+y*y-1;return a*a*a-x*x*y*y*y<0}
 function inStar(x,y){const r=Math.hypot(x,y),t=Math.atan2(y,x);const k=((t+Math.PI*2.5)%(2*Math.PI/5))/(2*Math.PI/5);const lim=0.42+0.48*Math.abs(1-2*k);return r<lim*0.95}
 function hole(p,sx,sy,ps){ // sx,sy mm on unrolled surface

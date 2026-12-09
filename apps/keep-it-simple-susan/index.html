@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Keep It Simple Susan</title>
-<style>:root{--p:#e0117a}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#f9c9dc url(img/bg.jpg);display:flex;justify-content:center}
+<style>:root{--p:#e0117a}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#f9c9dc url(../motors/img/bg.jpg);display:flex;justify-content:center}
 .ph{width:min(420px,100vw);min-height:100vh;background:#fff5f9;border-left:4px solid #ff9ac8;border-right:4px solid #ff9ac8;padding:14px;display:flex;flex-direction:column;gap:12px}
 .top{display:flex;align-items:center;gap:10px}.top img{width:54px;border-radius:50%;border:3px solid var(--p)}.top h1{margin:0;font-size:24px;color:var(--p)}.top small{display:block;color:#555}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:12px}.b{border:none;border-radius:22px;font-size:28px;font-weight:bold;color:#fff;padding:26px 8px;cursor:pointer;background:var(--p);box-shadow:0 4px 0 #a00058}.b span{display:block;font-size:46px}
@@ -8,7 +8,7 @@ h2{margin:6px 0 0;color:var(--p);font-size:22px}.panel{display:none;background:#
 .row{display:flex;gap:10px;flex-wrap:wrap}.s{flex:1;min-width:120px;font-size:22px;padding:16px;border-radius:16px;border:none;background:var(--p);color:#fff;font-weight:bold;cursor:pointer}.s.alt{background:#fff;color:var(--p);border:3px solid var(--p)}
 .note{font-size:13px;color:#555;line-height:1.4}</style><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body><div class="ph">
-<div class="top"><img src="img/logo.jpg" alt="Coffeebreak logo"><div><h1>Keep It Simple Susan</h1><small>a Coffeebreak phone</small></div></div>
+<div class="top"><img src="../../life/cb-logo.jpg" alt="Coffeebreak logo"><div><h1>Keep It Simple Susan</h1><small>a Coffeebreak phone</small></div></div>
 <p style="margin:0;font-size:20px;font-weight:bold;color:#e0117a;text-align:center">No ID needed. Just open the link.</p><div class="big"><button class="b" data-p="call"><span>&#128222;</span>Call</button><button class="b" data-p="text"><span>&#128172;</span>Text</button><button class="b sos" id="sos"><span>&#128680;</span>Emergency 000</button></div>
 <h2>Favourites</h2><div class="fav" id="fav"></div><button class="s alt" data-p="edit">Add favourites (optional)</button>
 <div class="panel" id="call"><input id="num" type="tel" inputmode="tel" placeholder="Phone number"><div class="row"><button class="s" id="dial">Call now</button><button class="s alt" data-close>Close</button></div></div>
@@ -31,7 +31,7 @@ $('send').onclick=()=>{const n=$('tnum').value.replace(/[^0-9+]/g,'');if(n)go('s
 $('sos').onclick=()=>{if(confirm('Call 000 emergency now?'))go('tel:000');};
 $('save').onclick=()=>{document.querySelectorAll('#ed input').forEach(x=>F[+x.dataset.i][x.dataset.k]=x.value.trim());localStorage.setItem(K,JSON.stringify(F));fav();show('');};
 fav();
-</script><noscript><p style="font:700 26px system-ui;padding:24px;text-align:center">This phone needs JavaScript. Please turn it on in your browser settings, then reload.</p></noscript><script src="cbsimple.js"></script><script src="simple-init.js"></script><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
+</script><noscript><p style="font:700 26px system-ui;padding:24px;text-align:center">This phone needs JavaScript. Please turn it on in your browser settings, then reload.</p></noscript><script src="../../cb-ghost-scanner/cbsimple.js"></script><script src="simple-init.js"></script><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
 <p><a href="../../" style="color:#d6336c">&larr; Back to the Coffeebreak hub</a></p>
 <p><b>&#9749; Free to use &mdash; tip if you like:</b> PayID <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.</p>
 <p><small><b>Disclaimer:</b> Provided as is for personal and entertainment use; not professional, medical, legal or financial advice. Coffeebreak and app names are trademarks of Karen O'Brien. Other brands belong to their owners.</small></p>

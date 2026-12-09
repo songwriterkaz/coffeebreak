@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coffeebreak Pin the Condom on the Banana</title>
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="../dj-bike/logo.png">
 <style>
 :root{--pink:#ff5fa2;--pink2:#ffd1e6;--deep:#c2186b;--cream:#fff7fb;--ink:#4a1030}
 *{box-sizing:border-box}
@@ -44,7 +44,7 @@ footer .links a{font-weight:bold;margin:0 8px}
 </head>
 <body>
 <header>
-  <img src="assets/logo.png" alt="Coffeebreak logo">
+  <img src="../dj-bike/logo.png" alt="Coffeebreak logo">
   <h1>Pin the Condom on the Banana</h1>
   <span class="tag">Ages 14+ · Sex education</span>
 </header>
@@ -60,7 +60,7 @@ footer .links a{font-weight:bold;margin:0 8px}
     <canvas id="c" width="800" height="600" aria-label="Game area"></canvas>
 
     <div class="screen" id="sTitle">
-      <img id="logoBig" src="assets/logo.png" alt="Coffeebreak logo">
+      <img id="logoBig" src="../dj-bike/logo.png" alt="Coffeebreak logo">
       <h2>Pin the Condom on the Banana</h2>
       <div class="age" id="ageNotice">Ages 14+ · Sex education game</div>
       <p>A Coffeebreak party game with a safe-sex twist. Drag or tap to pin the condom right on the tip of the moving banana. The closer you get, the more points you score.</p>
@@ -126,7 +126,7 @@ var LEVELS=[
 ];
 var W=800,H=600,ROUND_TIME=20,PER_ROUND=5;
 var cv=document.getElementById('c'),ctx=cv.getContext('2d');
-var logo=new Image();logo.src='assets/logo.png';
+var logo=new Image();logo.src='../dj-bike/logo.png';
 var $=function(id){return document.getElementById(id)};
 var best=0;try{best=parseInt(localStorage.getItem('cbPinBananaBest')||'0',10)||0}catch(e){}
 $('hBest').textContent=best;

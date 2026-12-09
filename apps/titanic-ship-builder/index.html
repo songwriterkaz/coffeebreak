@@ -1,15 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Coffeebreak Titanic: Ship Builder</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="common.css">
+<title>Coffeebreak Titanic: Ship Builder</title><link rel="icon" href="../projector-games/logo.png"><link rel="stylesheet" href="../titanic-grand-cruise/common.css">
 <style>#pal{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:6px;overflow-x:auto;padding:8px;background:#3a0d2cdd}#pal .btn{padding:8px 10px;font-size:13px;white-space:nowrap}#pal .on{background:#fff;color:#ff4fa3}
 #cols{position:fixed;right:8px;top:70px;z-index:25;display:flex;flex-direction:column;gap:6px}#cols div{width:34px;height:34px;border-radius:50%;border:3px solid #fff;cursor:pointer}#cols .on{border-color:#ff4fa3;transform:scale(1.15)}</style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<img id="logo" src="logo.png" alt="Coffeebreak"><div id="hud"></div>
-<div id="menu"><img src="logo.png" alt="Coffeebreak"><h1>Coffeebreak Titanic: Ship Builder</h1>
+<img id="logo" src="../projector-games/logo.png" alt="Coffeebreak"><div id="hud"></div>
+<div id="menu"><img src="../projector-games/logo.png" alt="Coffeebreak"><h1>Coffeebreak Titanic: Ship Builder</h1>
 <p>Design your own cruise ship. Pick a part and a colour, tap the deck to build, then press Sail to take it out on the ocean. Your ship is saved on this device.</p>
 <p>Drag to turn the camera. Pinch or scroll to zoom.</p><button class="btn" id="play">Start building</button></div>
 <div id="cols"></div><div id="pal"></div><div id="joy"><div id="knob"></div></div>
-<script src="common.js"></script>
+<script src="../titanic-grand-cruise/common.js"></script>
 <script type="module">
 import * as THREE from 'three';
 const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);document.body.appendChild(R.domElement);
@@ -23,7 +23,7 @@ const hull=new THREE.Mesh(new THREE.BoxGeometry(GX*C,4,GZ*C),L(0x111111));hull.p
 const bow=new THREE.Mesh(new THREE.ConeGeometry(GX*C/2,10,4),L(0x111111));bow.rotation.x=-Math.PI/2;bow.rotation.y=Math.PI/4;bow.scale.set(1,1,0.7);bow.position.set(0,0,-GZ*C/2-3.4);ship.add(bow);
 const deck=new THREE.Mesh(new THREE.PlaneGeometry(GX*C,GZ*C),L(0xd8b98a));deck.rotation.x=-Math.PI/2;deck.position.y=2.01;ship.add(deck);
 const grid=new THREE.GridHelper(GZ*C,GZ,0x8a5a32,0x8a5a32);grid.scale.x=GX/GZ;grid.position.y=2.03;ship.add(grid);
-const logoT=new THREE.TextureLoader().load('logo.png');
+const logoT=new THREE.TextureLoader().load('../projector-games/logo.png');
 const PARTS={Cabin:{h:2,mk:c=>new THREE.Mesh(new THREE.BoxGeometry(C,2,C),L(c))},Window:{h:2,mk:c=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.BoxGeometry(C,2,C),L(c)));const w=new THREE.Mesh(new THREE.BoxGeometry(C+0.05,0.6,1.2),new THREE.MeshLambertMaterial({color:0xfff2a0,emissive:0x554400}));w.position.y=0.3;g.add(w);return g}},
  Funnel:{h:6,mk:c=>{const g=new THREE.Group();const f=new THREE.Mesh(new THREE.CylinderGeometry(0.9,1,6,14),L(c));g.add(f);const t=new THREE.Mesh(new THREE.CylinderGeometry(0.92,0.92,1,14),L(0x111111));t.position.y=2.6;g.add(t);return g}},
  Pool:{h:0.3,mk:c=>{const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.BoxGeometry(C,0.3,C),L(c)));const w=new THREE.Mesh(new THREE.BoxGeometry(C*0.8,0.32,C*0.8),L(0x4fd2ff));g.add(w);return g}},
@@ -70,7 +70,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),0.0
  const c=ship.position;cam.position.set(c.x+Math.sin(orb.a+ship.rotation.y)*Math.cos(orb.e)*orb.d,c.y+Math.sin(orb.e)*orb.d,c.z+Math.cos(orb.a+ship.rotation.y)*Math.cos(orb.e)*orb.d);cam.lookAt(c.x,c.y+4,c.z);
  sea.position.x=c.x;sea.position.z=c.z;R.render(scene,cam)}
 loop();addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
-</script><script src="cbreport.js"></script><script src="cb-plus.js" data-app="Coffeebreak Coffeebreak Titanic Ship Builder" data-url="https://coffeebreaks.itch.io" data-kind="app" data-howto=""></script><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
+</script><script src="../../shoes/cbreport.js"></script><script src="../../shoes/cb-plus.js" data-app="Coffeebreak Coffeebreak Titanic Ship Builder" data-url="https://coffeebreaks.itch.io" data-kind="app" data-howto=""></script><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
 <p><a href="../../" style="color:#d6336c">&larr; Back to the Coffeebreak hub</a></p>
 <p><b>&#9749; Free to use &mdash; tip if you like:</b> PayID <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.</p>
 <p><small><b>Disclaimer:</b> Provided as is for personal and entertainment use; not professional, medical, legal or financial advice. Coffeebreak and app names are trademarks of Karen O'Brien. Other brands belong to their owners.</small></p>

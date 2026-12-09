@@ -21,7 +21,7 @@ footer{flex:0 0 auto;font-size:11px;padding:10px 12px 28px;background:#15111f;co
 .pc{background:#2f2850;border-radius:6px;padding:4px;text-align:center;font-size:11px;cursor:pointer}.pc:hover{outline:2px solid #ffd166}.pc canvas{width:100%;background:#fff;border-radius:4px;display:block}
 </style></head><body>
 <div class="studio">
-<header><img src="logo.png" alt="Coffeebreak logo"><h1>Coffeebreak Anime Studio v2</h1>
+<header><img src="../spirit-smudge/logo.png" alt="Coffeebreak logo"><h1>Coffeebreak Anime Studio v2</h1>
 <button id="newp">New project</button><button id="chgc" class="alt">Change character</button><button id="undo" class="alt">Undo</button><button id="clr" class="alt">Clear layer</button>
 <button id="play">Play</button><label style="font-size:12px">FPS <input id="fps" type="number" value="8" min="1" max="30" style="width:46px"></label>
 <label style="font-size:12px"><input type="checkbox" id="onion" checked> Onion skin</label>
@@ -47,7 +47,7 @@ footer{flex:0 0 auto;font-size:11px;padding:10px 12px 28px;background:#15111f;co
 </div>
 <section id="cb-payid-cart" class="cb-cart" style="flex:0 0 auto;margin:8px 12px;padding:12px;background:#1c1730;border-radius:12px;font-size:13px"></section>
 <footer>
-<p><img src="logo.png" alt="Coffeebreak logo" style="height:48px;border-radius:10px;background:#fff"></p>
+<p><img src="../spirit-smudge/logo.png" alt="Coffeebreak logo" style="height:48px;border-radius:10px;background:#fff"></p>
 <p><b>Disclaimer:</b> Karen O'Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical products they bought but may not copy them or make their own versions. You own the pictures you make with this app, but you may not copy, resell or make your own version of the app. All characters are original. No copyright or ownership is claimed of any third-party brands named. Trademarks belong to their owners.</p>
 <p>Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com · No PayPal · US$10</p>
 <p><a href="https://www.tesla.com" rel="noopener" style="color:#ffd166">Tesla</a> · <a href="https://www.starlink.com" rel="noopener" style="color:#ffd166">Starlink</a> · <a href="https://songwriterkaz.github.io/coffeebreak/" rel="noopener" style="color:#ffd166">Coffeebreak hub</a></p>
@@ -304,7 +304,7 @@ $('undo').onclick=()=>{const h=hist.pop();if(!h)return;cur=h.f;curL=h.l;lx().put
 $('clr').onclick=()=>{snap();lx().clearRect(0,0,W,H);render()};
 let playing=false,pt;$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Stop':'Play';if(playing){let i=0;pt=setInterval(()=>{sx.fillStyle='#fff';sx.fillRect(0,0,W,H);comp(sx,i);i=(i+1)%frames.length},1000/$('fps').value)}else{clearInterval(pt);render()}};
 /* ---------- export ---------- */
-const logo=new Image();logo.src='logo.png';
+const logo=new Image();logo.src='../spirit-smudge/logo.png';
 function outFrame(i,w=W,h=H){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.scale(w/W,h/H);comp(x,i);if(logo.complete&&logo.naturalWidth)x.drawImage(logo,W-90,H-90*logo.naturalHeight/logo.naturalWidth-6,84,84*logo.naturalHeight/logo.naturalWidth);return c}
 const dl=(blob,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;a.click();window.lastExport={name:n,size:blob.size}};
 $('png').onclick=()=>outFrame(cur).toBlob(b=>dl(b,'coffeebreak-anime.png'));
@@ -335,7 +335,7 @@ openPicker('new');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 <script src="../../payid-cart/cart.js"></script>
-<script src="cb-app-cart.js"></script>
+<script src="../spirit-smudge/cb-app-cart.js"></script>
 <script>
 CBAppCart.mount('cb-payid-cart', {
   storeId: 'anime-studio-v2',

@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="cbscan-ios.css">
 <script src="cbscan-ios.js" defer></script>
 <script src="cbassist.js" defer></script>
-<script src="peerjs.min.js" defer></script>
+<script src="../../oneapp-phone/peerjs.min.js" defer></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#3b2417;color:#fff6ea;font:16px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overscroll-behavior:none}
@@ -188,7 +188,7 @@ function joinRoom(rm){if(!rm){pst('That is not a call link');return}try{teardown
 function showMine(){try{teardown();startHost()}catch(x){showErr('Could not reset the page. Please reload.')}}
 function openScanner(){
   try{if(!window.CBScanIOS)throw 0;
-    CBScanIOS.open({icon:(document.querySelector('header img')||{}).src||'',subtitle:'QR Phone',jsqr:'jsQR.js',title:function(i){return 'Join the call'},
+    CBScanIOS.open({icon:(document.querySelector('header img')||{}).src||'',subtitle:'QR Phone',jsqr:'../../oneapp-phone/jsqr.js',title:function(i){return 'Join the call'},
       parse:function(t){var r=roomFrom(t);return r&&/[?&#]room=/.test(t)?{name:r,room:r}:null},
       parsePaste:function(t){var r=roomFrom(t);return r?{name:r,room:r}:null},
       onConnect:function(i){CBScanIOS.close();joinRoom(i.room||i.name)}})

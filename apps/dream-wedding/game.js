@@ -13,7 +13,7 @@ $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=mute
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ---- Coffeebreak Dream Wedding ----
 const S=$('stage'),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const hero=new Image();hero.src='assets/hero.png';window.HERO_SRC='assets/hero.png';
+const hero=new Image();hero.src='../../radio-scanner/assets/hero.png';window.HERO_SRC='../../radio-scanner/assets/hero.png';
 const DEMO=!!window.DEMO,FREE=2;
 const AFF=['I am worthy of a love that feels like home.','My dream wedding is already on its way to me.','Everything is unfolding perfectly for us.','I attract joy, abundance and beautiful moments.','Our love grows sweeter every single day.','I am grateful for the love surrounding me.','The universe is planning something magical for us.','I deserve a celebration as beautiful as our love.'];
 const CAT=[
@@ -35,7 +35,7 @@ function steps(){return `<div class="steps">${STEPS.map((s,i)=>`<span class="${i
 function nav(ok=true){return `<div class="row"><button id="bk">⬅ Back</button><button class="big" id="nx" ${ok?'':'disabled'}>Next ✨</button></div>`}
 function wire(){const b=$('bk');if(b)b.onclick=()=>{W.step=Math.max(0,W.step-1);render()};const n=$('nx');if(n)n.onclick=()=>{W.step++;render()}}
 function upd(){W.score=mp();const e=$('mp');if(e)e.textContent=W.score}
-function title(){W.state='title';S.innerHTML=`<div class="scr" style="text-align:center"><img src="assets/hero.png" style="height:160px;filter:drop-shadow(0 0 14px #f6c6d2)"><h1>💍 Coffeebreak Dream Wedding</h1>
+function title(){W.state='title';S.innerHTML=`<div class="scr" style="text-align:center"><img src="../../radio-scanner/assets/hero.png" style="height:160px;filter:drop-shadow(0 0 14px #f6c6d2)"><h1>💍 Coffeebreak Dream Wedding</h1>
 <p>Set your intentions, design your dream wedding, and manifest it onto a beautiful Vision Board.</p><p><button class="big" id="go">🌹 Start planning</button></p>
 <p style="color:#e8a0b0">Vision boards made: ${W.level} · Best manifestation: ${+localStorage.wedBest||0}</p>${DEMO?'<p style="color:#ffcf6a">Free demo: 2 choices per category and 1 watermarked vision board.</p>':''}</div>`;
  $('go').onclick=()=>{startMusic();W.state='play';W.step=0;render()}}

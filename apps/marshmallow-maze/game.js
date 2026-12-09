@@ -41,7 +41,7 @@ x.beginPath();x.moveTo(px-ux*t/2,py-uy*t/2);x.lineTo(px+ux*t/2,py+uy*t/2);x.line
 function rose(cx,cy,r){x.fillStyle='#3a5a3a';x.beginPath();x.ellipse(cx+r*.7,cy+r*.5,r*.5,r*.25,.6,0,7);x.fill();
 x.fillStyle='#d8899b';x.strokeStyle='#000';x.lineWidth=1.5;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.stroke();
 x.fillStyle='#b8687c';for(let i=0;i<3;i++){x.beginPath();x.arc(cx,cy,r*(.75-i*.22),i,i+4.2);x.stroke()}}
-const HERO=new Image();HERO.src='assets/hero.png';
+const HERO=new Image();HERO.src='../../radio-scanner/assets/hero.png';
 function mallow(cx,cy,s,blink){if(HERO.complete&&HERO.naturalWidth){const k=s*1.15/Math.max(HERO.width,HERO.height),W=HERO.width*k,H=HERO.height*k;if(blink)x.globalAlpha=.4;x.drawImage(HERO,cx-W/2,cy-H/2,W,H);x.globalAlpha=1;return}if(blink)x.globalAlpha=.4;// marshmallow body
 x.fillStyle='#f6f1e7';x.strokeStyle='#000';x.lineWidth=2.5;x.beginPath();x.roundRect(cx-s*.42,cy-s*.4,s*.84,s*.8,s*.25);x.fill();x.stroke();
 x.fillStyle='#ddd5c6';x.beginPath();x.ellipse(cx,cy-s*.3,s*.36,s*.08,0,0,7);x.fill();

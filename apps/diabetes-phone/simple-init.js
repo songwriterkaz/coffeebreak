@@ -41,7 +41,7 @@ return {talk:talk,hello:hello,friend:friend,onAir:onAir,reset:function(){talking
 function q(s){return document.querySelector(s)}
 var SOSDIS='SOS may not work. The Coffeebreak Phone is Wi-Fi only with no SIM, so it may not be able to call 000. In an emergency use a mobile phone with a SIM or a landline.';
 CBS.init({
- title:'Coffeebreak Diabetes Phone',sub:'Diabetes help and radio',logo:'logo.jpg',theme:{bg:'#f3eef6'},
+ title:'Coffeebreak Diabetes Phone',sub:'Diabetes help and radio',logo:'../../shoes/cb-logo.jpg',theme:{bg:'#f3eef6'},
  hello:'Tap a big button.',resume:'All done. Tap a big button to go again.',
  disclaimer:'Estimates only. This phone does not measure blood glucose. Always use your meter or CGM and follow your diabetes team. '+SOSDIS,
  css:'#cbs .cbs-foot .cbs-d{font-size:15px;font-weight:700;color:#1d2433}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}',

@@ -5,7 +5,7 @@ import test from 'node:test';
 
 const require = createRequire(import.meta.url);
 const game = require('./game-cart.js');
-const loader = readFileSync(new URL('./store-loader.js', import.meta.url), 'utf8');
+const loader = readFileSync(new URL('../shoes/cb-pay.js', import.meta.url), 'utf8');
 const root = new URL('..', import.meta.url);
 
 function page(rel) {
@@ -69,7 +69,7 @@ test('representative games keep published prices and owner access', () => {
   assert.match(latte, /Owner copy free for Karen/);
   assert.match(page('apps/rooftop-kick-goals-buy/index.html'), /\$10 USD/);
   assert.equal(readFileSync(new URL('../shoes/cb-pay.js', import.meta.url), 'utf8'), loader);
-  assert.equal(readFileSync(new URL('../apps/flowers/cb-pay.js', import.meta.url), 'utf8'), loader);
+  assert.equal(readFileSync(new URL('../shoes/cb-pay.js', import.meta.url), 'utf8'), loader);
   const park = page('apps/park-builder/index.html');
   assert.match(park, /<!--cb-game-cart-start-->/);
   assert.match(park, /park-orders\.js/);

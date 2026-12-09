@@ -1,4 +1,4 @@
-const C='cb-songs-v2-gfm1',F=['./','index.html','manifest.json','logo.png','icons/icon-192.png','icons/icon-512.png'];
+const C='cb-songs-v2-gfm1',F=['./','index.html','manifest.json','../pay/logo.png','icons/icon-192.png','../mega-studio/icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)));});
 self.addEventListener('fetch',e=>e.respondWith(caches.open(C).then(function(c){return c.match(e.request).then(function(r){return r||fetch(e.request);});})));
 

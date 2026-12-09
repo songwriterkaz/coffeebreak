@@ -71,7 +71,7 @@ function flush(n){if(!ready)return;const q=outbox.filter(o=>o.to===n);if(!q.leng
  if(c&&c.open)q.forEach(o=>c.send({type:'msg',id:o.id,text:o.text,t:o.t}));else if(!c){const nc=peer.connect(pid(n),{reliable:true,serialization:'json'});conns[n]=nc;wire(nc);setTimeout(()=>{if(conns[n]===nc&&!nc.open)delete conns[n]},15000)}}
 function flushAll(){[...new Set(outbox.map(o=>o.to))].forEach(flush)}
 setInterval(flushAll,20000);
-function notify(t,b){try{if(document.hidden&&Notification.permission==='granted')new Notification(t,{body:b,icon:'icon-192.png'})}catch(e){}}
+function notify(t,b){try{if(document.hidden&&Notification.permission==='granted')new Notification(t,{body:b,icon:'../../wifiphone-jumbo/icon-192.png'})}catch(e){}}
 // calls
 let cur=null,stream=null,callTo=null,ringT=null,actx=null;
 function ring(on){clearInterval(ringT);$('#call').classList.toggle('ring',on);if(!on)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const beep=()=>{[0,.4].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=d?480:440;g.gain.value=.15;o.connect(g).connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.3)})};beep();ringT=setInterval(beep,2000)}catch(e){};navigator.vibrate&&navigator.vibrate([400,200,400])}
@@ -183,7 +183,7 @@ $('#adcard').onclick=()=>{const v=`BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Coffeebreak 
 $('#adhs').onclick=async()=>{if(!window.__wifiQR){$('#hsqr').click();if(!window.__wifiQR)return}const f=await qrFile('#hsqrbox','hotspot-join.png');airShare({title:'Join my hotspot',files:f?[f]:undefined,text:'Scan to join my hotspot'},window.__wifiQR,'#hsqrbox')};
 // SIM card
 const APP_URL=(location.protocol.startsWith('http')&&!/itch\.zone|hwcdn|itch\.io|localhost/.test(location.host))?location.origin+location.pathname:'https://songwriterkaz.github.io/coffeebreak-wifisim-plus/';
-let simMode='app';const logoImg=new Image();logoImg.src='logo.png';
+let simMode='app';const logoImg=new Image();logoImg.src='../../wifiphone-jumbo/logo.png';
 function simText(){return simMode==='hs'&&window.__wifiQR?window.__wifiQR:APP_URL+'?add='+me}
 function qrCanvas(text,size){const t=document.createElement('div');new QRCode(t,{text,width:size,height:size,colorDark:'#3b2417',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});return t.querySelector('canvas')}
 function drawSim(){const cv=$('#simcv'),x=cv.getContext('2d'),W=860,H=560,cut=110;x.clearRect(0,0,W,H);

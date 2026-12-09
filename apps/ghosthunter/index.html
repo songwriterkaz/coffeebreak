@@ -2,7 +2,7 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Coffeebreak Ghost Hunter</title>
-<link rel="icon" href="cb-logo.png">
+<link rel="icon" href="../cb-drums/cb-logo.png">
 <style>
 :root{--bg:#050806;--panel:#0b140e;--panel2:#122018;--g:#39ff6a;--gd:#1c7a35;--glow:#39ff6a88;--cream:#d8f5e0;--muted:#8fb89a}
 *{box-sizing:border-box}
@@ -56,11 +56,11 @@ function px(st){return new Proxy(st,{get:function(t,k){if(k in t)return typeof t
 function toast(m){try{var t=document.createElement('div');t.textContent=String(m);t.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);max-width:90%;background:#0b140e;color:#39ff6a;padding:12px 18px;border-radius:10px;z-index:2147483647;font:15px system-ui;border:1px solid #39ff6a;box-shadow:0 0 16px #39ff6a66';(document.body||document.documentElement).appendChild(t);setTimeout(function(){t.remove()},4500)}catch(e){}}
 var A=window.alert,C=window.confirm;window.alert=function(m){var t=Date.now();try{A.call(window,m)}catch(e){}if(Date.now()-t<30)toast(m)};window.confirm=function(m){var t=Date.now(),r=false;try{r=C.call(window,m)}catch(e){}if(!r&&Date.now()-t<30)return true;return r};
 })();</script>
-<script src="cb-fullscreen.js"></script>
+<script src="../../coffee-stack/cb-fullscreen.js"></script>
 <script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
 <header>
-<img src="cb-logo.png" alt="Coffeebreak logo" onerror="this.src='cb-sports-logo.png'">
+<img src="../cb-drums/cb-logo.png" alt="Coffeebreak logo" onerror="this.src='../../jukebox/cb-logo.png'">
 <h1>Coffeebreak Ghost Hunter 👻</h1>
 </header>
 <div class="disc">For entertainment only. Readings are simulated or random and do not detect ghosts or spirits. Optional device sensors only add wobble.</div>
@@ -134,8 +134,8 @@ var A=window.alert,C=window.confirm;window.alert=function(m){var t=Date.now();tr
 </footer>
 
 <script>window.CB_GHOSTHUNTER_DEMO=false;window.CB_GHOSTHUNTER_MAX=12000;window.CB_GHOSTHUNTER_FREE=true;</script>
-<script src="ghost-tools.js"></script>
+<script src="../dollhaunt/ghost-tools.js"></script>
 <script src="tool-engine.js"></script>
-<script src="ghost-journal.js"></script>
+<script src="../../cb-ghost-scanner/ghost-journal.js"></script>
 <script src="app.js"></script>
 </body></html>

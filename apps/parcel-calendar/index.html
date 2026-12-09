@@ -19,7 +19,7 @@ label{display:block;font-size:13px;margin-top:6px}input,select,textarea{width:10
 .li{border-bottom:1px solid #f3d3df;padding:6px 0}
 </style><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<header><img src="cb-logo.jpg" alt="Coffeebreak logo"><h1>Coffeebreak Parcel Calendar</h1><span style="font-size:13px">track parcels from Australia Post and other carriers</span></header>
+<header><img src="../../shoes/cb-logo.jpg" alt="Coffeebreak logo"><h1>Coffeebreak Parcel Calendar</h1><span style="font-size:13px">track parcels from Australia Post and other carriers</span></header>
 <div id="banners" style="margin-top:8px"></div>
 <main><section class="card">
 <h3 style="margin-top:0">Paste a notification</h3>
@@ -103,7 +103,7 @@ P.forEach(p=>{const u=(CU[p.car]||CU['Australia Post'])+p.trk;if(p.exp)ev(p.id+'
 L.push('END:VCALENDAR');dl('coffeebreak-parcels.ics',L.join('\r\n'),'text/calendar')}
 function askNotify(){if(!('Notification' in window)){alert('This browser does not support reminders');return}Notification.requestPermission().then(checkNotify)}
 function checkNotify(){if(!('Notification' in window)||Notification.permission!=='granted')return;const t=today(),seen=JSON.parse(localStorage.getItem(K+'N')||'{}');
-P.forEach(p=>{if(p.sts==='delivered')return;const go=(k,msg)=>{if(!seen[k]){new Notification('Coffeebreak Parcel Calendar',{body:msg,icon:'cb-logo.jpg'});seen[k]=1}};
+P.forEach(p=>{if(p.sts==='delivered')return;const go=(k,msg)=>{if(!seen[k]){new Notification('Coffeebreak Parcel Calendar',{body:msg,icon:'../../shoes/cb-logo.jpg'});seen[k]=1}};
 if(p.exp===t)go(p.id+'d'+t,'Arriving today: '+(p.dsc||p.trk));if(p.cby===t)go(p.id+'c'+t,'Last day to collect: '+(p.dsc||p.trk)+(p.loc?' at '+p.loc:''))});localStorage.setItem(K+'N',JSON.stringify(seen))}
 render();checkNotify();setInterval(()=>{banners();checkNotify()},600000);
 </script>

@@ -12,7 +12,7 @@ function startMusic(){started=true;if(musicOK&&!muted&&music.paused)music.play()
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=muted?'1':'0';music.muted=muted;$('mute').textContent=muted?'🔇 Muted':'🔊 Music';if(!muted)startMusic()};
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ---- Duet Script Studio ----
-window.HERO_SRC='assets/hero.png';
+window.HERO_SRC='../../radio-scanner/assets/hero.png';
 const S=$('stage'),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const GENRES=[
  {id:'comedy',name:'☕ Café Comedy',need:0,mood:'silly',open:['Did you just put marshmallows in my espresso?','I have a confession… I ate the last croissant.','Why is there a skull-shaped latte with my name on it?'],
@@ -37,7 +37,7 @@ const PK=DEMO?'duetDemo':'duetFull';
 let P=JSON.parse(localStorage.getItem(PK)||'{"total":0,"scenes":0,"best":0}');function saveP(){localStorage.setItem(PK,JSON.stringify(P))}
 const G={state:'title',score:0,level:P.scenes,genre:null,a:{name:'Mallow',p:'Bubbly'},b:{name:'Rosie',p:'Grumpy'},setting:SETTINGS[0],lines:[],who:0,emo:'',dir:'',sug:[],prompt:''};window.G=G;window.DUET=G;
 const unlocked=g=>DEMO?g.id==='comedy':P.total>=g.need;
-function title(){G.state='title';S.innerHTML=`<div class="scr" style="text-align:center"><img id="hero" src="assets/hero.png"><h1>Coffeebreak Duet Script Studio</h1>
+function title(){G.state='title';S.innerHTML=`<div class="scr" style="text-align:center"><img id="hero" src="../../radio-scanner/assets/hero.png"><h1>Coffeebreak Duet Script Studio</h1>
 <p>Write a two-person scene line by line, then rehearse it with a friend — or let the computer read the other part!</p>
 <p><button class="big" id="go">✍️ New Scene</button></p><p style="color:#e8a0b0">Scenes written: ${P.scenes} · Creativity points: ${P.total} · Best scene: ${P.best}</p>
 ${DEMO?'<p style="color:#ffcf6a">Free demo: Café Comedy only, scenes up to 6 lines.</p>':''}</div>`;$('go').onclick=()=>{startMusic();setup()}}

@@ -230,7 +230,7 @@ function build(){
   var ov=document.createElement('div');ov.id='scOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Radio Scanner');
   ov.innerHTML=
    '<div id="scIn">'+
-   '<div id="scHead"><div class="t"><img src="logo.png" alt="Coffeebreak logo"><h1>Radio Scanner</h1></div><button type="button" id="scClose">Close</button></div>'+
+   '<div id="scHead"><div class="t"><img src="../song-maker/logo.png" alt="Coffeebreak logo"><h1>Radio Scanner</h1></div><button type="button" id="scClose">Close</button></div>'+
    '<h2>Now tuned</h2><div id="scNow"><div id="scName">Stopped</div><div id="scMeta"></div><div id="scStat" role="status" aria-live="polite"></div>'+
      '<div class="scRow"><button type="button" id="scPrev" aria-label="Seek previous station">◀ Seek</button><button type="button" id="scScan">Scan</button><button type="button" id="scNext" aria-label="Seek next station">Seek ▶</button><button type="button" id="scStop">Stop</button></div>'+
      '<div class="scRow"><label for="scDwell">Scan stays</label><select id="scDwell"><option value="4">4 s</option><option value="6" selected>6 s</option><option value="10">10 s</option></select><label for="scVol">Volume</label><input type="range" id="scVol" min="0" max="1" step="0.05" style="flex:1;min-width:90px"></div>'+

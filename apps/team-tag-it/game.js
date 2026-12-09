@@ -1,6 +1,6 @@
 const AFF=["I am abundant","Love flows to me","My music is heard","I am worthy","Money comes easily","My dreams are real","I attract kindness","I am healthy and strong","My art finds its people","Joy is my home","I am enough","Success follows me","My heart is open","I shine my light","Good things are coming","I am grateful","My songs reach millions","I am safe and loved","Opportunities find me","I trust the timing"];
 const c=document.getElementById('c'),x=c.getContext('2d'),W=c.width,H=c.height,$=i=>document.getElementById(i);
-const girl=new Image();girl.src='img/girl.png';
+const girl=new Image();girl.src='../motors/img/girl.png';
 const HS='teamTagIt_hs';let hs=JSON.parse(localStorage.getItem(HS)||'[]'),vb=JSON.parse(localStorage.getItem('teamTagIt_vb')||'[]');
 let P,team,wishes,clouds,lv,score,got,need,time,run=false,keys={},touch=null,last,parts=[];
 const TC=['#ff6fb5','#ff9ac8','#d94b9c','#ffb3d6'],TN=['Bee','Mocha','Lulu','Rosie'];

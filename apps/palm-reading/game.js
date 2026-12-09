@@ -12,7 +12,7 @@ function startMusic(){started=true;if(musicOK&&!muted&&music.paused)music.play()
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=muted?'1':'0';music.muted=muted;$('mute').textContent=muted?'🔇 Muted':'🔊 Music';if(!muted)startMusic()};
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ---- Coffeebreak Palm Reading ----
-const S=$('stage'),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));window.HERO_SRC='assets/hero.png';
+const S=$('stage'),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));window.HERO_SRC='../../radio-scanner/assets/hero.png';
 const DEMO=!!window.DEMO,ENT='<div class="ent">For entertainment only.</div>';
 const SHAPES={earth:['🌍 Earth','square palm, short fingers','grounded, practical and loyal','You build things that last, and people lean on your steady heart.'],air:['🌬️ Air','square palm, long fingers','curious, witty and full of ideas','Your mind never stops sparkling, and words are your magic.'],fire:['🔥 Fire','long palm, short fingers','passionate, bold and creative','You light up every room and chase your dreams with a big brave heart.'],water:['🌊 Water','long palm, long fingers','intuitive, dreamy and sensitive','You feel everything deeply and see beauty other people miss.']};
 const LINES={

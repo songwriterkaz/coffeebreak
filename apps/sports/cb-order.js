@@ -28,7 +28,7 @@ function text(o){
  L.push('');L.push('CHECKLIST');L.push('1. Look up supplier ref (private file) 2. Add to cart 3. Ship to customer address above 4. Pay 5. Email customer tracking');
  return L.join('\n');}
 function mail(subject,body,email){var u='mailto:'+(email||'songwriterkaz@gmail.com')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);window.__lastMail=u;(window.__cbNav?window.__cbNav(u):location.href=u)}
-function logo(){try{if(document.getElementById('cb-logo'))return;var h=document.querySelector('header');if(!h||h.querySelector('img[alt*="Coffeebreak"]'))return;var i=document.createElement('img');i.id='cb-logo';i.src='cb-sports-logo.png';i.alt='Coffeebreak logo';i.style.cssText='height:64px;width:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px';h.insertBefore(i,h.firstChild)}catch(e){}}
+function logo(){try{if(document.getElementById('cb-logo'))return;var h=document.querySelector('header');if(!h||h.querySelector('img[alt*="Coffeebreak"]'))return;var i=document.createElement('img');i.id='cb-logo';i.src='../../jukebox/cb-logo.png';i.alt='Coffeebreak logo';i.style.cssText='height:64px;width:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px';h.insertBefore(i,h.firstChild)}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',logo);else logo();
 window.CBOrder={EMAIL:'songwriterkaz@gmail.com',MIN_PROFIT:MIN,sale:sale,text:text,mail:mail,money:money};
 })();

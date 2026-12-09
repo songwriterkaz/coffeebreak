@@ -101,7 +101,7 @@ function rem(){var R=LS('rem',[]);$('dRemList').innerHTML=R.map(function(r,i){re
  [].forEach.call($('dRemList').querySelectorAll('button'),function(b){b.onclick=function(){R.splice(+b.dataset.i,1);SV('rem',R);rem()}})}
 $('dRemAdd').onclick=function(){var t=$('dRemT').value,w=$('dRemW').value.trim()||'Check glucose';if(!t)return;var R=LS('rem',[]);R.push({time:t,what:w});SV('rem',R);rem();if(window.Notification&&Notification.permission==='default')Notification.requestPermission()};
 var fired={};setInterval(function(){var n=new Date(),t=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);LS('rem',[]).forEach(function(r){var k=r.time+r.what+n.toDateString();if(r.time===t&&!fired[k]){fired[k]=1;
- if(window.Notification&&Notification.permission==='granted')new Notification('Coffeebreak reminder',{body:r.what,icon:'icon-192.png'});else alert('Coffeebreak reminder: '+r.what)}})},20000);
+ if(window.Notification&&Notification.permission==='granted')new Notification('Coffeebreak reminder',{body:r.what,icon:'../../cb-ghost-scanner/icon-192.png'});else alert('Coffeebreak reminder: '+r.what)}})},20000);
 render();rem();
 // tab switching
 function show(d){$('diabUI').hidden=!d;$('mDiab').classList.toggle('on',d);if(d){$('radioUI').hidden=true;$('ghostUI').hidden=true;$('mRadio').classList.remove('on');$('mGhost').classList.remove('on')}}

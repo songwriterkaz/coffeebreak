@@ -1,8 +1,8 @@
-<!doctype html><html lang="en"><head><script src="cbreport.js" data-app="Coffeebreak Wifisim Lite Plus" data-version="r1-20261023"></script><script src="cbassist.js"></script><script src="cbcode.js"></script><meta charset="utf-8">
+<!doctype html><html lang="en"><head><script src="../qr-phone/cbreport.js" data-app="Coffeebreak Wifisim Lite Plus" data-version="r1-20261023"></script><script src="../qr-phone/cbassist.js"></script><script src="../qr-phone/cbcode.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3b2417"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<link rel="preload" href="peerjs.min.js" as="script"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
-<title>Coffeebreak WifiSIM Lite</title><script src="ice.js"></script>
+<link rel="preload" href="../../oneapp-phone/peerjs.min.js" as="script"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../app/icon.png"><link rel="icon" href="../app/icon.png">
+<title>Coffeebreak WifiSIM Lite</title><script src="../wifisim-plus/ice.js"></script>
 <style>
 *{box-sizing:border-box}html{background:#2a180e}
 body{margin:0 auto;max-width:480px;min-height:100vh;background:#fff4ec;color:#3b2417;font-family:system-ui,sans-serif;font-size:18px;padding:12px 14px calc(20px + env(safe-area-inset-bottom));overflow-x:hidden}
@@ -32,7 +32,7 @@ input{width:100%;font-size:22px;padding:14px;border:3px solid #f48fb1;border-rad
 #guide{position:fixed;inset:0;max-width:480px;margin:auto;background:#fff4ec;z-index:10;display:none;padding:16px;overflow:auto}#guide.show{display:block}#guide li{margin:10px 0}
 </style><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<div class="top"><img src="logo.png" alt="Coffeebreak"><div><div style="font-size:14px">Coffeebreak WifiSIM Lite</div><div>Your number: <span class="num" id="me">...</span></div><div id="st" class="wait">Connecting…</div></div><button id="gear" aria-label="Settings" style="margin-left:auto;background:none;border:0;font-size:28px;color:#fff;cursor:pointer">⚙️</button></div>
+<div class="top"><img src="../app/logo.png" alt="Coffeebreak"><div><div style="font-size:14px">Coffeebreak WifiSIM Lite</div><div>Your number: <span class="num" id="me">...</span></div><div id="st" class="wait">Connecting…</div></div><button id="gear" aria-label="Settings" style="margin-left:auto;background:none;border:0;font-size:28px;color:#fff;cursor:pointer">⚙️</button></div>
 <div id="err" role="alert"></div>
 <div id="full" style="display:none"><a class="btn green" id="fulla" target="_blank" rel="noopener">Tap to open full app for calls</a></div>
 <div id="qr"></div>
@@ -43,13 +43,13 @@ input{width:100%;font-size:22px;padding:14px;border:3px solid #f48fb1;border-rad
 <div id="msgs"></div>
 <div style="display:flex;gap:6px"><input id="txt" placeholder="Type a message" style="flex:1"><button class="btn" id="send" style="width:auto;padding:0 18px">Send</button></div>
 <p class="note">Free calls and texts between Coffeebreak WifiPhone users. Not a phone company SIM. Normal phone numbers open your own phone app. It cannot call 000.</p>
-<div id="lock" role="dialog" aria-label="SIM PIN"><img src="logo.png" style="width:70px;border-radius:8px;background:#fff" alt=""><h2>Enter SIM PIN</h2><div id="pinshow"></div><div id="pinmsg" style="min-height:24px;color:#ffb74d"></div>
+<div id="lock" role="dialog" aria-label="SIM PIN"><img src="../app/logo.png" style="width:70px;border-radius:8px;background:#fff" alt=""><h2>Enter SIM PIN</h2><div id="pinshow"></div><div id="pinmsg" style="min-height:24px;color:#ffb74d"></div>
 <div class="kp" id="kp"></div>
 <div style="display:flex;gap:8px;width:100%;max-width:340px"><button class="btn" id="lmum" style="background:#ad1457">📞 Call Mum</button><a class="btn red" href="tel:000">000</a></div>
 <button id="forgot" style="background:none;border:0;color:#f48fb1;font-size:16px;text-decoration:underline;margin-top:10px;cursor:pointer">Forgot PIN</button></div>
 <div id="set" role="dialog" aria-label="Settings"><h2>Settings</h2><div id="getapp" style="margin:10px 0;padding:10px;border:2px solid #4a2c1a;border-radius:12px;background:#fff8f0;color:#4a2c1a;text-align:center">
 <button type="button" id="getappbtn" style="font-size:18px;padding:12px 16px;border-radius:10px;border:0;background:#4a2c1a;color:#fff;cursor:pointer;width:100%">📲 Get the Android app</button>
-<div style="display:flex;gap:10px;align-items:center;justify-content:center;margin-top:8px"><img src="getapp-qr.png" alt="QR code to download the app" style="width:120px;height:120px;background:#fff;border-radius:8px"><span style="font-size:13px;text-align:left">Scan with another phone to get the app</span></div>
+<div style="display:flex;gap:10px;align-items:center;justify-content:center;margin-top:8px"><img src="../wifiphone-lite/getapp-qr.png" alt="QR code to download the app" style="width:120px;height:120px;background:#fff;border-radius:8px"><span style="font-size:13px;text-align:left">Scan with another phone to get the app</span></div>
 <div id="getappios" style="display:none;font-size:14px;text-align:left;margin-top:8px"><b>iPhone and iPad:</b> open this page in Safari, tap the Share button, then tap Add to Home Screen, then tap Add.</div>
 <script>(function(){var u="https://songwriterkaz.github.io/coffeebreak-wifisim-lite-plus/",g=document.getElementById("getapp"),ua=navigator.userAgent;
 if(/CoffeebreakApp/.test(ua)){g.style.display="none";return}
@@ -72,7 +72,7 @@ if(ios)document.getElementById("getappbtn").textContent="📲 Add to Home Screen
 <div id="kq"><button class="btn green" data-q="I'm OK">I'm OK</button><button class="btn" style="background:#ef6c00" data-q="Come get me">Come get me</button><button class="btn red" data-q="I need you" data-loc="1">I need you + my location</button></div>
 <a class="btn red" href="tel:000" style="font-size:26px;padding:20px">000</a>
 <button id="kexit" style="background:none;border:0;color:#8d6e63;font-size:13px;margin-top:6px">Parent: exit</button></div>
-<div id="guide" role="dialog"><button class="btn brown" id="guidex" style="width:auto;float:right">Close</button><img src="logo.png" alt="Coffeebreak" style="width:70px"><h2>Set up a Call Mum Phone</h2><ol>
+<div id="guide" role="dialog"><button class="btn brown" id="guidex" style="width:auto;float:right">Close</button><img src="../app/logo.png" alt="Coffeebreak" style="width:70px"><h2>Set up a Call Mum Phone</h2><ol>
 <li>Connect the old phone or tablet to wifi. No SIM card is needed.</li>
 <li>Open the WifiPhone Lite link, or scan its QR code with the camera.</li>
 <li>Add it to the Home Screen. iPhone: Share, then Add to Home Screen. Android: menu, then Install app or Add to Home screen.</li>
@@ -83,8 +83,8 @@ if(ios)document.getElementById("getappbtn").textContent="📲 Add to Home Screen
 <div id="call"><video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted></video><audio id="ra" autoplay></audio>
 <div class="in"><div id="cwho"></div><div id="cstate"></div>
 <button class="btn green" id="ans" style="font-size:28px;padding:24px">ANSWER</button><button class="btn red" id="dec" style="font-size:28px;padding:24px">DECLINE</button><button class="btn red" id="hang" style="font-size:24px">End call</button></div></div>
-<script src="peerjs.min.js" defer></script><script src="app.js" defer></script><script>window.CBSIM_KIND="lite"</script><script src="qrcode.min.js" defer></script><script src="plus.js" defer></script>
-<script src="e000.js" data-key="cbl_e000" data-anchor="#e000anchor"></script><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
+<script src="../../oneapp-phone/peerjs.min.js" defer></script><script src="app.js" defer></script><script>window.CBSIM_KIND="lite"</script><script src="../../oneapp-phone/qrcode.min.js" defer></script><script src="../wifisim-plus/plus.js" defer></script>
+<script src="../../wifiphone-jumbo/e000.js" data-key="cbl_e000" data-anchor="#e000anchor"></script><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
 <p><a href="../../" style="color:#d6336c">&larr; Back to the Coffeebreak hub</a></p>
 <p><b>&#9749; Free to use &mdash; tip if you like:</b> PayID <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.</p>
 <p><small><b>Disclaimer:</b> Provided as is for personal and entertainment use; not professional, medical, legal or financial advice. Coffeebreak and app names are trademarks of Karen O'Brien. Other brands belong to their owners.</small></p>

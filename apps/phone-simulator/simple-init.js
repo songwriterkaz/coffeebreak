@@ -30,7 +30,7 @@ async function hello(ctx){
  else ctx.warn(c.name+' is not online right now. Try again later.')}
 function mine(ctx){ctx.say('Your number is CB '+pretty(MYNUM)+'.',{icon:'help',sub:'Tell your friends this number so they can call you.'})}
 CBS.init({
- title:'Coffeebreak Phone',sub:'Free Wi-Fi calls',logo:'assets/hero.png',theme:{bg:'#fdf1f4'},
+ title:'Coffeebreak Phone',sub:'Free Wi-Fi calls',logo:'../../radio-scanner/assets/hero.png',theme:{bg:'#fdf1f4'},
  hello:'Tap a big button.',resume:'All done. Tap a big button to go again.',
  disclaimer:'CB numbers are Coffeebreak app numbers, not real mobile numbers. This phone only calls other people using the Coffeebreak Phone app over Wi-Fi or the internet. It cannot call normal phone numbers or emergency services. In an emergency call 000 from a real phone.',
  hide:['#cb2b-fab','#cbfs-btn','#cbStrip','#cb2b-ov'],

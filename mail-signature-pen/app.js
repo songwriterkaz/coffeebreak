@@ -263,7 +263,7 @@ $('#movDrive').onclick=async()=>{const fs=(await dbAll()).filter(f=>f.type.start
 /* ---------- VR LOUNGE ---------- */
 const VR={on:false,ready:false,pause(){if(VR.vid)VR.vid.pause()}};
 function initVR(){if(!isPro())return;if(VR.ready){VR.on=true;if(VR.vid)VR.vid.play().catch(()=>{});return}
- const boxEl=$('#vrbox');if(!window.THREE){boxEl.innerHTML='<p style="color:#fff;padding:20px">3D is loading.</p>';const s=document.createElement('script');s.src='assets/three.min.js';s.onload=initVR;s.onerror=()=>boxEl.innerHTML='<p style="color:#fff;padding:20px">The 3D lounge could not load on this device.</p>';document.head.appendChild(s);return}
+ const boxEl=$('#vrbox');if(!window.THREE){boxEl.innerHTML='<p style="color:#fff;padding:20px">3D is loading.</p>';const s=document.createElement('script');s.src='../apps/silicone-skin-wig/three.min.js';s.onload=initVR;s.onerror=()=>boxEl.innerHTML='<p style="color:#fff;padding:20px">The 3D lounge could not load on this device.</p>';document.head.appendChild(s);return}
  const T=window.THREE;let R;try{R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})}catch(e){boxEl.innerHTML='<p style="color:#fff;padding:20px">This device does not support 3D graphics, so the lounge cannot open here.</p>';return}
  boxEl.innerHTML='';VR.ready=true;VR.on=true;VR.R=R;R.setPixelRatio(Math.min(2,devicePixelRatio));R.xr.enabled=true;boxEl.appendChild(R.domElement);
  const sc=new T.Scene();sc.background=new T.Color(0x3a0a2c);sc.fog=new T.Fog(0x3a0a2c,8,26);

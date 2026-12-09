@@ -3,7 +3,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var J = window.CBGhostJournal;
   if (!J) {
-    document.body.insertAdjacentHTML('afterbegin', '<p style="color:#f66;padding:12px">ghost-journal.js failed to load.</p>');
+    document.body.insertAdjacentHTML('afterbegin', '<p style="color:#f66;padding:12px">../../cb-ghost-scanner/ghost-journal.js failed to load.</p>');
     return;
   }
 

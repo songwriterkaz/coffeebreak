@@ -3,7 +3,7 @@
     {
       "id": "d9f3cc6b-d720-4391-8782-d1600bf71922",
       "title": "A Delicious Disaster",
-      "file": "../../../../radio/music/a-delicious-disaster.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/a-delicious-disaster.mp3",
       "dur": 104.8,
       "sync": "timed",
       "lines": [
@@ -67,7 +67,7 @@
     {
       "id": "ada068c8-4aa5-47c3-af33-1d3a02842b80",
       "title": "Coffeebreak",
-      "file": "../../../../radio/music/coffeebreak.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/coffeebreak.mp3",
       "dur": 127.6,
       "sync": "heard",
       "lines": [
@@ -231,7 +231,7 @@
     {
       "id": "20d8e61b-1491-464f-ba5f-c5e678f0e753",
       "title": "Coffeebreak Generator",
-      "file": "../../../../radio/music/coffeebreak-generator.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/coffeebreak-generator.mp3",
       "dur": 127.6,
       "sync": "heard",
       "lines": [
@@ -355,7 +355,7 @@
     {
       "id": "86ad2723-7114-40b8-978c-2505d7646fa4",
       "title": "Coffeebreak Grind",
-      "file": "../../../../radio/music/coffeebreak-grind.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/coffeebreak-grind.mp3",
       "dur": 91.3,
       "sync": "timed",
       "lines": [
@@ -429,7 +429,7 @@
     {
       "id": "26a0652d-5651-487d-9f56-f3fdc4422303",
       "title": "Coffeebreak Moments",
-      "file": "../../../../radio/music/coffeebreak-moments.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/coffeebreak-moments.mp3",
       "dur": 163.2,
       "sync": "timed",
       "lines": [
@@ -848,7 +848,7 @@
     {
       "id": "8a0da4ee-b2b7-4122-bfe6-28af5a173731",
       "title": "Drip Drip Drip Country (version 1)",
-      "file": "../../../../radio-scanner/assets/music/suno-drip-drip-drip-country-v5.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio-scanner/assets/music/suno-drip-drip-drip-country-v5.mp3",
       "dur": 124.5,
       "sync": "timed",
       "lines": [
@@ -937,7 +937,7 @@
     {
       "id": "57ed9d0b-1040-407b-93b4-4210db11c13f",
       "title": "Drip Drip Drip Country (version 2)",
-      "file": "../../../../radio-scanner/assets/music/suno-drip-drip-drip-country-v1.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/apps/chat/tracks/drip-drip-drip-country.mp3",
       "dur": 127.6,
       "sync": "timed",
       "lines": [
@@ -1026,7 +1026,7 @@
     {
       "id": "40915f19-7cfb-4993-ae72-59c241bfae3e",
       "title": "Drip Drip Drip Country (version 3)",
-      "file": "../../../../radio/music/drip-drip-drip-country.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/drip-drip-drip-country.mp3",
       "dur": 163.5,
       "sync": "timed",
       "lines": [
@@ -1298,7 +1298,7 @@
     {
       "id": "41e6c57f-7f2d-4211-860b-f5844486efb2",
       "title": "Fussell St",
-      "file": "../../../../radio/music/fussell-st.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/fussell-st.mp3",
       "dur": 98.7,
       "sync": "instrumental",
       "lines": []
@@ -1306,7 +1306,7 @@
     {
       "id": "5c5e2661-805e-4883-b453-34022902b51f",
       "title": "Kicking Marshmallows Up the Mud",
-      "file": "../../../../radio/music/kicking-marshmallows-up-the-mud.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/kicking-marshmallows-up-the-mud.mp3",
       "dur": 174.0,
       "sync": "timed",
       "lines": [
@@ -1858,7 +1858,7 @@
     {
       "id": "5fdb702e-2032-4be0-a0e4-cc720901146f",
       "title": "Sweet Juices Cotton Candy (version 1)",
-      "file": "../../../../radio-scanner/assets/music/suno-sweet-juices-cotton-candy-v9.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio-scanner/assets/music/suno-sweet-juices-cotton-candy-v9.mp3",
       "dur": 75.4,
       "sync": "timed",
       "lines": [
@@ -1947,7 +1947,7 @@
     {
       "id": "14933c53-4633-4132-9bc9-be99be992840",
       "title": "Sweet Juices Cotton Candy (version 2)",
-      "file": "../../../../radio-scanner/assets/music/suno-sweet-juices-cotton-candy-v1.mp3",
+      "file": "../../../../radio-scanner/assets/music/user-upload-1.mp3",
       "dur": 50.8,
       "sync": "timed",
       "lines": [
@@ -2125,7 +2125,7 @@
     {
       "id": "4a5f8b79-0f23-4511-a832-3aaa370ba07d",
       "title": "Sweet Juices Cotton Candy (version 4)",
-      "file": "../../../../radio-scanner/assets/music/suno-sweet-juices-cotton-candy-v3.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio-scanner/assets/music/suno-sweet-juices-cotton-candy-v3.mp3",
       "dur": 94.0,
       "sync": "timed",
       "lines": [
@@ -2219,7 +2219,7 @@
     {
       "id": "1d0825d0-05f4-4842-8ab8-f0d0d3ed2b04",
       "title": "Sweet Juices Cotton Candy (version 5)",
-      "file": "../../../../radio-scanner/assets/music/suno-sweet-juices-cotton-candy-v4.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio-scanner/assets/music/suno-sweet-juices-cotton-candy-v4.mp3",
       "dur": 81.7,
       "sync": "timed",
       "lines": [
@@ -2417,7 +2417,7 @@
     {
       "id": "b2e102bc-0ee5-48b4-a9a4-92e8bef6b772",
       "title": "Sweet Juices Cotton Candy (version 7)",
-      "file": "../../../../radio-scanner/assets/music/suno-sweet-juices-cotton-candy-v6.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio-scanner/assets/music/suno-sweet-juices-cotton-candy-v6.mp3",
       "dur": 96.8,
       "sync": "timed",
       "lines": [
@@ -2506,7 +2506,7 @@
     {
       "id": "e582b9f6-4bb0-46e7-858b-8b855c949b4e",
       "title": "Sweet Juices Cotton Candy (version 8)",
-      "file": "../../../../radio/music/sweet-juices-cotton-candy.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/sweet-juices-cotton-candy.mp3",
       "dur": 131.6,
       "sync": "timed",
       "lines": [
@@ -2600,7 +2600,7 @@
     {
       "id": "7b45d85a-b7d1-437b-a975-77bbf48399a6",
       "title": "Sweet Juices Cotton Candy (version 9)",
-      "file": "../../../../radio-scanner/assets/music/suno-sweet-juices-cotton-candy-v8.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio-scanner/assets/music/suno-sweet-juices-cotton-candy-v8.mp3",
       "dur": 82.0,
       "sync": "timed",
       "lines": [
@@ -2689,7 +2689,7 @@
     {
       "id": "3a2b12c9-addf-43b7-abbf-025cfd7ac00e",
       "title": "Talk Is Cheap",
-      "file": "../../../../radio/music/talk-is-cheap.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/talk-is-cheap.mp3",
       "dur": 105.7,
       "sync": "timed",
       "lines": [
@@ -3131,7 +3131,7 @@
     {
       "id": "5fb52a4c-7ffb-4460-9bef-55333f1b0c5a",
       "title": "That's My Naughty Girl (Hip Hop) (version 2)",
-      "file": "../../../../radio/music/thats-my-naughty-girl-hip-hop.mp3",
+      "file": "https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/thats-my-naughty-girl-hip-hop.mp3",
       "dur": 128.0,
       "sync": "timed",
       "lines": [

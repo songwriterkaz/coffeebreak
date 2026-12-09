@@ -147,7 +147,7 @@ function up(e){if(!down)return;var p=pos(e);if(S.tool=='shape'){var x=L[cur].x;s
 view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
 function composite(){var c=el('canvas',{width:W,height:H}),x=c.getContext('2d');paperFill(x);L.forEach(function(l){if(l.vis){x.globalAlpha=l.op;x.drawImage(l.c,0,0)}});x.globalAlpha=1;return c}
 function savePNG(){var c=composite(),x=c.getContext('2d'),lg=new Image();function fin(){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,H-44,W,44);x.fillStyle='#fff';x.font='bold 22px system-ui';x.fillText('Made with '+NAME+' · Coffeebreak · coffeebreaks.itch.io',16,H-15);var a=el('a',{download:'coffeebreak-pro-studio.png',href:c.toDataURL('image/png')});document.body.append(a);a.click();a.remove();say('Saved')}
- if(window.CBPlus||document.querySelector('script[src*="cb-plus"]')){fin();return}lg.onload=function(){x.drawImage(lg,W-120,H-164,110,110);fin()};lg.onerror=fin;lg.src='cb-logo.jpg'}
+ if(window.CBPlus||document.querySelector('script[src*="cb-plus"]')){fin();return}lg.onload=function(){x.drawImage(lg,W-120,H-164,110,110);fin()};lg.onerror=fin;lg.src='../../shoes/cb-logo.jpg'}
 function autosave(){try{localStorage.cbspArt=composite().toDataURL('image/jpeg',.7)}catch(e){}}
 function restore(){var d=localStorage.cbspArt;if(!d)return;var im=new Image();im.onload=function(){L[0].x.drawImage(im,0,0);render()};im.src=d}
 document.addEventListener('keydown',function(e){if(!root.classList.contains('on'))return;if((e.ctrlKey||e.metaKey)&&e.key=='z'){e.preventDefault();e.shiftKey?redo():undo()}if((e.ctrlKey||e.metaKey)&&e.key=='y'){e.preventDefault();redo()}if(e.key=='Escape')root.classList.remove('on')});

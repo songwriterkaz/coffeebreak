@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Coffeebreak Titanic: Iceberg Escape</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="common.css">
+<title>Coffeebreak Titanic: Iceberg Escape</title><link rel="icon" href="../projector-games/logo.png"><link rel="stylesheet" href="../titanic-grand-cruise/common.css">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<img id="logo" src="logo.png" alt="Coffeebreak"><div id="hud"></div>
-<div id="menu"><img src="logo.png" alt="Coffeebreak"><h1>Coffeebreak Titanic: Iceberg Escape</h1>
+<img id="logo" src="../projector-games/logo.png" alt="Coffeebreak"><div id="hud"></div>
+<div id="menu"><img src="../projector-games/logo.png" alt="Coffeebreak"><h1>Coffeebreak Titanic: Iceberg Escape</h1>
 <p>Steer the great ship through the icy sea. Dodge the icebergs and collect pink Coffeebreak cups for bonus points. The sea gets faster the further you sail.</p>
 <p>Mac: A and D or arrow keys. Phone: hold the left or right side of the screen.</p><p id="best"></p>
 <button class="btn" id="play">Set sail</button></div>
-<script src="common.js"></script>
+<script src="../titanic-grand-cruise/common.js"></script>
 <script type="module">
 import * as THREE from 'three';import {makeShip} from './shipmodel.js';
 const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);document.body.appendChild(R.domElement);
@@ -43,7 +43,7 @@ function end(){const s=Math.floor(score);if(s>best){best=s;localStorage.cbIceBes
  m.querySelector('h1').textContent='The ship touched an iceberg';m.querySelector('p').textContent='Everyone is safe and warm with a cup of Coffeebreak cocoa. Your score was '+s+'.';
  document.getElementById('best').textContent='Best score '+best;document.getElementById('play').textContent='Sail again'}
 loop();addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
-</script><script src="cbreport.js"></script><script src="cb-plus.js" data-app="Coffeebreak Coffeebreak Titanic Iceberg Escape" data-url="https://coffeebreaks.itch.io" data-kind="game" data-howto=""></script><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
+</script><script src="../../shoes/cbreport.js"></script><script src="../../shoes/cb-plus.js" data-app="Coffeebreak Coffeebreak Titanic Iceberg Escape" data-url="https://coffeebreaks.itch.io" data-kind="game" data-howto=""></script><div id="cb-hubbar" style="max-width:900px;margin:24px auto;padding:14px;border-radius:14px;background:#fff0f6;color:#4a1030;font:14px system-ui,sans-serif">
 <p><a href="../../" style="color:#d6336c">&larr; Back to the Coffeebreak hub</a></p>
 <p><b>&#9749; Free to use &mdash; tip if you like:</b> PayID <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.</p>
 <p><small><b>Disclaimer:</b> Provided as is for personal and entertainment use; not professional, medical, legal or financial advice. Coffeebreak and app names are trademarks of Karen O'Brien. Other brands belong to their owners.</small></p>

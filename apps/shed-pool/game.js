@@ -12,7 +12,7 @@ function startMusic(){started=true;if(musicOK&&!muted&&music.paused)music.play()
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=muted?'1':'0';music.muted=muted;$('mute').textContent=muted?'🔇 Muted':'🔊 Music';if(!muted)startMusic()};
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ---- Coffeebreak Shed Pool ----
-const W=900,H=600,TX=110,TY=125,TW=680,TH=360,R=10,PR=19;window.HERO_SRC='assets/hero.png';
+const W=900,H=600,TX=110,TY=125,TW=680,TH=360,R=10,PR=19;window.HERO_SRC='../../radio-scanner/assets/hero.png';
 const POCK=[[TX,TY],[TX+TW/2,TY-4],[TX+TW,TY],[TX,TY+TH],[TX+TW/2,TY+TH+4],[TX+TW,TY+TH]];
 const COL=['#fff','#f2c230','#2a5ad8','#d83030','#6a2a9a','#f07a20','#2a9a4a','#8a2020','#111'];
 const DEMO=()=>!!window.DEMO;

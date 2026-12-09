@@ -25,12 +25,12 @@ li:hover,li.on{background:#f1d29d;color:#fff}.pg{display:flex;gap:8px;align-item
 #ov{position:fixed;inset:0;background:#ffb3d1ee;display:none;align-items:center;justify-content:center;z-index:9}
 #ov button{font-size:2.2em;padding:28px 48px;border-radius:50px;box-shadow:0 6px 20px #c0306f88}
 footer{text-align:center;padding:16px;opacity:.7}
-</style><script src="cb-fullscreen.js"></script><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
+</style><script src="../../coffee-stack/cb-fullscreen.js"></script><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
 <div id="ov"><button id="big">▶ Play Coffeebreak</button></div>
-<header><img src="logo.png" alt="Coffeebreak logo"><div><h1>Coffeebreak Radio</h1><div>All my Suno songs – <span id="cnt"></span></div></div></header>
+<header><img src="../app-finder/logo.png" alt="Coffeebreak logo"><div><h1>Coffeebreak Radio</h1><div>All my Suno songs – <span id="cnt"></span></div></div></header>
 <div class="warn">⚠️ Some music may contain adult themes or language. Listener discretion advised.</div>
-<div id="now"><img id="char" src="character.png" onerror="this.onerror=null;this.src='logo.png'" alt="Coffeebreak character" style="width:110px;height:110px;object-fit:contain"><img id="cover" src="logo.png" alt=""><div style="flex:1"><div id="ntitle">Coffeebreak</div><div id="nmeta"></div><audio id="au" controls preload="none"></audio></div></div>
+<div id="now"><img id="char" src="character.png" onerror="this.onerror=null;this.src='../app-finder/logo.png'" alt="Coffeebreak character" style="width:110px;height:110px;object-fit:contain"><img id="cover" src="../app-finder/logo.png" alt=""><div style="flex:1"><div id="ntitle">Coffeebreak</div><div id="nmeta"></div><audio id="au" controls preload="none"></audio></div></div>
 <div id="embed"></div>
 <div class="ctrl"><button id="all">▶ Play All</button><button id="shuf">🔀 Shuffle</button><button id="prev">⏮</button><button id="next">⏭</button><input id="q" placeholder="Search songs…"></div>
 <ul id="list"></ul><div class="pg" style="display:none"><button id="pp">‹ Prev</button><span id="pi"></span><button id="np">Next ›</button></div>
@@ -53,7 +53,7 @@ function render(){const q=$('q').value.toLowerCase();view=q?S.map((_,i)=>i).filt
  $('pi').textContent=`Page ${page+1} of ${pages} (${view.length.toLocaleString()})`;}
 function play(p){pos=(p+order.length)%order.length;const s=S[order[pos]],id=s[0];clearTimeout(timer);
  $('ntitle').textContent=s[1];$('nmeta').textContent=`Song ${(pos+1).toLocaleString()} of ${order.length.toLocaleString()} · ${fmt(s[2])}`;
- const c=$('cover');c.onerror=()=>{c.onerror=null;c.src='logo.png'};c.src=`https://cdn2.suno.ai/image_${id}.jpeg`;
+ const c=$('cover');c.onerror=()=>{c.onerror=null;c.src='../app-finder/logo.png'};c.src=`https://cdn2.suno.ai/image_${id}.jpeg`;
  document.title=s[1]+' – Coffeebreak';render();const on=document.querySelector('li.on');if(on)on.scrollIntoView({block:'nearest'});
  if(mode==='audio'){au.src=`https://cdn1.suno.ai/${id}.mp3`;
   return au.play().then(()=>{started=true;$('ov').style.display='none'}).catch(e=>{
@@ -70,7 +70,7 @@ $('pp').onclick=()=>{if(page>0){page--;render()}};$('np').onclick=()=>{page++;re
 $('q').oninput=()=>{page=0;render()};
 $('list').onclick=e=>{const li=e.target.closest('li');if(!li)return;const i=+li.dataset.i,k=order.indexOf(i);play(k)};
 render();play(0);
-</script><script src="cb-earnings.js"></script>
+</script><script src="../../shoes/cb-earnings.js"></script>
 <!--cb-contact-start-->
 <section id="cb-contact" aria-label="Email me"><h2>✉ Email me</h2><p class="cbc-sub">Questions, custom orders or anything else? Send me a message.</p>
 <form id="cbc-form" novalidate><input type="hidden" name="_subject" value="Coffeebreak Radio enquiry"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">

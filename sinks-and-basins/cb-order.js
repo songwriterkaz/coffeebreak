@@ -28,7 +28,7 @@ function text(o){
  L.push('');L.push('CHECKLIST');L.push('1. Match the stock ref in the private file 2. Add to the order 3. Ship to the customer address above 4. Pay 5. Email the customer the tracking');
  return L.join('\n');}
 function mail(subject,body,email){var u='mailto:'+(email||'darkokaz@gmx.com')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);window.__lastMail=u;(window.__cbNav?window.__cbNav(u):location.href=u)}
-function logo(){try{if(document.getElementById('cb-logo'))return;var h=document.querySelector('header');if(!h||h.querySelector('img[alt*="Coffeebreak"]'))return;var i=document.createElement('img');i.id='cb-logo';i.src='cb-logo.jpg';i.alt='Coffeebreak logo';i.style.cssText='height:64px;width:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px';h.insertBefore(i,h.firstChild)}catch(e){}}
+function logo(){try{if(document.getElementById('cb-logo'))return;var h=document.querySelector('header');if(!h||h.querySelector('img[alt*="Coffeebreak"]'))return;var i=document.createElement('img');i.id='cb-logo';i.src='../shoes/cb-logo.jpg';i.alt='Coffeebreak logo';i.style.cssText='height:64px;width:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px';h.insertBefore(i,h.firstChild)}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',logo);else logo();
 window.CBOrder={EMAIL:'darkokaz@gmx.com',MIN_PROFIT:MIN,sale:sale,text:text,mail:mail,money:money};
 })();

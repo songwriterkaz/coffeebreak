@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coffeebreak Tube</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<title>Coffeebreak Tube</title><link rel="manifest" href="manifest.json"><link rel="icon" href="../../pay/icon-192.png">
 <style>
 :root{--bg:#1b1230;--card:#2a1d47;--acc:#e8a33d;--acc2:#6b3fa0;--tx:#f5eee6;--mu:#bfb3d6}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx)}
@@ -21,9 +21,9 @@ footer{padding:16px;text-align:center;font-size:13px;color:var(--mu)}footer a{co
 .warn{background:#ff6b6b22;border-left:4px solid #ff8a8a}.small{font-size:12px;padding:4px 8px}progress{width:100%;height:14px}.cm{border-top:1px solid #fff1;padding:6px 0}code{background:#0004;padding:2px 6px;border-radius:5px;word-break:break-all}
 </style><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<header><img src="logo.png" alt="Coffeebreak logo"><h1>Coffeebreak Tube</h1><input id="q" placeholder="Search videos and channels" aria-label="Search"><span id="who" class="mu"></span><span id="mode" class="pr"></span></header>
+<header><img src="../../pay/logo.png" alt="Coffeebreak logo"><h1>Coffeebreak Tube</h1><input id="q" placeholder="Search videos and channels" aria-label="Search"><span id="who" class="mu"></span><span id="mode" class="pr"></span></header>
 <nav id="nav"></nav><main id="m"></main>
-<footer><img src="logo.png" alt="Coffeebreak logo" style="height:40px"><br>Coffeebreak Tube by Coffeebreak. More apps at <a href="https://coffeebreaks.itch.io" target="_blank">https://coffeebreaks.itch.io</a><br>
+<footer><img src="../../pay/logo.png" alt="Coffeebreak logo" style="height:40px"><br>Coffeebreak Tube by Coffeebreak. More apps at <a href="https://coffeebreaks.itch.io" target="_blank">https://coffeebreaks.itch.io</a><br>
 <a href="#" data-go="rules">Community rules</a><br>Karen keeps all rights to her products, designs, apps, name and logo. You may resell physical items you buy, but you may not copy them or make your own versions.</footer>
 <script>
 const API=(new URLSearchParams(location.search).get('api'))||'https://coffeebreak-tube-share.pages.dev/api';
@@ -159,5 +159,5 @@ if(d.cm){const c=$('#ct').value.trim();if(c){privCheck(c);t.disabled=true;await 
 if(d.delv&&confirm('Delete this video?')){await st.remove(id);go('mych')}}}catch(x){t.disabled=false;err(x)}});
 $('#q').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.value.trim())go('search',e.target.value.trim())});
 async function start(){try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const r=await fetch(API+'?a=ping',{signal:c.signal});SHARED=r.ok&&(await r.json()).ok===true}catch(e){SHARED=false}go(S.view||'home')}
-openDB().then(d=>{db=d;start()});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+openDB().then(d=>{db=d;start()});if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
 </script></body></html>

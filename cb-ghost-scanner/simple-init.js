@@ -39,7 +39,7 @@ async function friend(ctx){
 return {talk:talk,hello:hello,friend:friend,onAir:onAir,reset:function(){talking=false}}
 })();
 CBS.init({
- title:'Coffeebreak Phone',sub:'Radio and calls',logo:'logo.jpg',theme:{bg:'#eaf1f7'},
+ title:'Coffeebreak Phone',sub:'Radio and calls',logo:'../shoes/cb-logo.jpg',theme:{bg:'#eaf1f7'},
  hello:'Tap a big button.',resume:'All done. Tap a big button to go again.',
  disclaimer:'Free Wi-Fi radio and calls between Coffeebreak phones. Not a phone company SIM. It cannot call 000.',
  overlays:['#cbc.on'],

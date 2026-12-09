@@ -24,7 +24,7 @@ var css=document.createElement('style');css.textContent=
 '@media (min-width:1000px) and (orientation:landscape){body{max-width:980px!important}}';
 document.head.appendChild(css);
 // header bar
-var bar=document.createElement('div');bar.id='simbar';bar.innerHTML='<div class="chip" aria-hidden="true"></div><img src="logo.png" alt="Coffeebreak"><div><div style="font-size:13px">Coffeebreak WifiSIM'+(KIND==='lite'?' Lite':'')+'</div><div id="simword" class="off">Turning on your WifiSIM</div><div id="simwho" style="font-size:14px"></div></div>';
+var bar=document.createElement('div');bar.id='simbar';bar.innerHTML='<div class="chip" aria-hidden="true"></div><img src="../../wifiphone-jumbo/logo.png" alt="Coffeebreak"><div><div style="font-size:13px">Coffeebreak WifiSIM'+(KIND==='lite'?' Lite':'')+'</div><div id="simword" class="off">Turning on your WifiSIM</div><div id="simwho" style="font-size:14px"></div></div>';
 document.body.insertBefore(bar,document.body.firstChild);
 // controls
 var box=document.createElement('div');box.innerHTML='<button class="sbtn" id="simconn">📱 Connect a phone</button><div id="simrow"><button class="sbtn" id="simmute">🎤 Mute</button><button class="sbtn" id="simpause">⏸ Pause calls</button></div>'+
@@ -32,9 +32,9 @@ var box=document.createElement('div');box.innerHTML='<button class="sbtn" id="si
 '<div id="simbook"><h3>📒 Phone book</h3><div id="simlist"></div></div>';
 bar.after(box);
 var foot=document.createElement('p');foot.id='simfoot';foot.textContent='© Karen O\u2019Brien (Coffeebreak). All designs, music, art and content remain the property of Karen O\u2019Brien. Your purchase gives you a personal-use licence only. It doesn\u2019t transfer ownership or allow resale, copying or redistribution.';document.body.appendChild(foot);
-var ov=document.createElement('div');ov.id='simov';ov.setAttribute('role','dialog');ov.innerHTML='<img src="logo.png" alt="" style="width:60px;border-radius:10px;background:#fff"><h2 style="margin:6px">Scan to connect</h2><div id="simqr"></div><div>Or type this code on the other phone</div><div id="simcode">......</div>'+
+var ov=document.createElement('div');ov.id='simov';ov.setAttribute('role','dialog');ov.innerHTML='<img src="../../wifiphone-jumbo/logo.png" alt="" style="width:60px;border-radius:10px;background:#fff"><h2 style="margin:6px">Scan to connect</h2><div id="simqr"></div><div>Or type this code on the other phone</div><div id="simcode">......</div>'+
 '<input id="simin" inputmode="numeric" maxlength="6" placeholder="Their 6-digit code"><button class="sbtn" id="simgo" style="background:#e91e63">Connect</button><div id="simst" style="font-weight:800;min-height:28px;font-size:20px"></div><button class="sbtn" id="simx" style="background:#6b4226">Close</button>';document.body.appendChild(ov);
-var nm=document.createElement('div');nm.id='simname';nm.innerHTML='<div class="chip" style="width:90px;height:66px;border-radius:12px;background:linear-gradient(135deg,#ffe082,#c8a24a)"></div><img src="logo.png" alt="Coffeebreak" style="width:90px;border-radius:14px;background:#fff;margin:10px"><h1 style="margin:4px">Coffeebreak WifiSIM</h1><p style="font-size:20px">Type your name. That is all.</p><input id="simnm" autocomplete="name" placeholder="Your name"><button class="sbtn" id="simnmgo" style="background:#e91e63">Turn on my WifiSIM</button>';document.body.appendChild(nm);
+var nm=document.createElement('div');nm.id='simname';nm.innerHTML='<div class="chip" style="width:90px;height:66px;border-radius:12px;background:linear-gradient(135deg,#ffe082,#c8a24a)"></div><img src="../../wifiphone-jumbo/logo.png" alt="Coffeebreak" style="width:90px;border-radius:14px;background:#fff;margin:10px"><h1 style="margin:4px">Coffeebreak WifiSIM</h1><p style="font-size:20px">Type your name. That is all.</p><input id="simnm" autocomplete="name" placeholder="Your name"><button class="sbtn" id="simnmgo" style="background:#e91e63">Turn on my WifiSIM</button>';document.body.appendChild(nm);
 // name only
 function setName(n){p('name',n);try{if(KIND==='full'){localStorage.setItem('cb_myname',JSON.stringify(n));window.__cb&&window.__cb.setName(n)}}catch(e){}}
 if(!g('name','')){nm.classList.add('show');setTimeout(function(){$('#simnm').focus()},300)}
@@ -99,7 +99,7 @@ function codePeer(){if(cp&&!cp.destroyed)return;code=String(100000+Math.floor(Ma
  cp.on('connection',function(c){c.on('data',function(d){if(d&&d.num){add(d.num,d.name);hello(d.num);$('#simst').textContent='✓ Connected with '+(d.name||d.num)}});c.on('open',function(){c.send({num:me(),name:g('name','')})})})}catch(e){}}
 function hello(n){if(KIND==='full'&&window.__cb){window.__cb.helloTo(n)}else{var t=$('#to');if(t){t.value=n;t.dispatchEvent(new Event('input'))}try{window.__lite.sendTo(n,'Hi, it is '+(g('name','')||'me')+'. We are connected.')}catch(e){}}}
 function showQR(){var el=$('#simqr');el.innerHTML='';try{new QRCode(el,{text:(window.__link?window.__link.myLink():link()),width:420,height:420,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent=link()}}
-function loadQR(){return window.QRCode?Promise.resolve():new Promise(function(r,j){var s=document.createElement('script');s.src='qrcode.min.js';s.onload=r;s.onerror=j;document.head.appendChild(s)})}
+function loadQR(){return window.QRCode?Promise.resolve():new Promise(function(r,j){var s=document.createElement('script');s.src='../../oneapp-phone/qrcode.min.js';s.onload=r;s.onerror=j;document.head.appendChild(s)})}
 $('#simconn').onclick=function(){ov.classList.add('show');$('#simst').textContent='';loadQR().then(showQR).catch(function(){$('#simqr').textContent=link()});codePeer()};
 $('#simx').onclick=function(){ov.classList.remove('show')};
 $('#simgo').onclick=function(){var v=$('#simin').value.replace(/\D/g,'');if(v.length!==6){$('#simst').textContent='Type the 6 numbers from the other phone';return}$('#simst').textContent='Connecting';

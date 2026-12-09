@@ -12,7 +12,7 @@ function startMusic(){started=true;if(musicOK&&!muted&&music.paused)music.play()
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=muted?'1':'0';music.muted=muted;$('mute').textContent=muted?'🔇 Muted':'🔊 Music';if(!muted)startMusic()};
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ---- Coffeebreak Free Treats ----
-const W=900,H=600;window.HERO_SRC='assets/hero.png';const hero=new Image();hero.src='assets/hero.png';
+const W=900,H=600;window.HERO_SRC='../../radio-scanner/assets/hero.png';const hero=new Image();hero.src='../../radio-scanner/assets/hero.png';
 const GOOD=[['🍩',10],['🧁',15],['🍡',20],['☕',10],['🍬',5],['🍭',10],['🍪',10]],BAD=['🍞','🥦','💣'],PW=[['🧲','magnet'],['✖️2','double'],['⏳','slow'],['💖','life']];
 const G={state:'title',score:0,level:1,lives:3,best:+localStorage.ftBest||0,combo:0,caught:0,need:0,pw:{magnet:0,double:0,slow:0},msg:'',msgT:0};window.G=G;
 let items=[],parts=[],pops=[],bx=W/2,tx=W/2,spawnT=0,t=0,shake=0;const BTN={};

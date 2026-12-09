@@ -23,7 +23,7 @@ function h(t,a,c){var e=document.createElement(t);for(var k in a||{})e[k]=a[k];(
 var root=h('div',{id:'cbbs'});
 var bar=h('div',{className:'bar'}),tray=h('div',{className:'tray'}),tray2=h('div',{className:'tray'}),wrap=h('div',{className:'wrap'});
 var cv=h('canvas'),ln=h('canvas'),msg=h('div',{className:'msg'});
-var logo=h('img',{className:'logo',src:'cb-logo.jpg',alt:'Coffeebreak'});
+var logo=h('img',{className:'logo',src:'../../shoes/cb-logo.jpg',alt:'Coffeebreak'});
 wrap.append(cv,ln,logo,msg);root.append(bar,tray,tray2,wrap);
 var ob=h('button',{id:'cbbs-open',textContent:'Big Studio'});
 document.addEventListener('DOMContentLoaded',function(){document.body.append(root,ob)});

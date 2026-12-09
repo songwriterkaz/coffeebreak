@@ -3,7 +3,7 @@ NOT a medical device. Not for diagnosis or treatment. No medical accuracy is cla
 
 FILES
   index.html   whole app (HTML, CSS, JS inline)
-  logo.png     Coffeebreak logo
+  ../../two-plates/logo.png     Coffeebreak logo
   Zip: /workspace/pulse-scanner-flat.zip (index.html at the zip root)
 
 HOW TO TEST ON A PHONE

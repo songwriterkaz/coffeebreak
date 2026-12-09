@@ -23,7 +23,7 @@ let filt='all',q='';
 
 // list UI
 const box=document.createElement('div');box.id='cbx';
-box.innerHTML=`<div style="display:flex;align-items:center;gap:8px"><img src="logo.png" alt="Coffeebreak" style="height:30px"><b style="flex:1">My contacts</b><button class="btn" id="cbnew">＋ Add</button></div>
+box.innerHTML=`<div style="display:flex;align-items:center;gap:8px"><img src="../wifiphone-jumbo/logo.png" alt="Coffeebreak" style="height:30px"><b style="flex:1">My contacts</b><button class="btn" id="cbnew">＋ Add</button></div>
 <div class="cbr" id="cbme"></div>
 <div class="bar"><input id="cbq" placeholder="🔍 Search name, number, email"></div>
 <div class="fl"><button data-f="all" class="on">A to Z</button><button data-f="fav">★ Favourites</button></div><div id="cbl"></div>`;
@@ -47,7 +47,7 @@ box.addEventListener('click',e=>{if(e.target.closest('[data-call],a'))return;con
 const pv=document.createElement('div');pv.id='cbp';document.body.appendChild(pv);
 const close=()=>pv.classList.remove('show');
 function show(i){const c=P()[i];if(!c)return;const cb=cbOf(c),tel=telOf(c);
- pv.innerHTML=`<div class="top"><button class="btn" id="cbb">‹ Back</button><h3 style="text-align:center"><img src="logo.png" alt="Coffeebreak" style="height:34px"></h3><button class="cbstar ${c.fav?'on':''}" id="cbs" aria-label="Favourite">★</button></div>
+ pv.innerHTML=`<div class="top"><button class="btn" id="cbb">‹ Back</button><h3 style="text-align:center"><img src="../wifiphone-jumbo/logo.png" alt="Coffeebreak" style="height:34px"></h3><button class="cbstar ${c.fav?'on':''}" id="cbs" aria-label="Favourite">★</button></div>
  ${av(c,'big')}<h2 style="text-align:center;margin:4px">${esc(c.name||'')}</h2>
  <div class="acts">${cb?`<button data-pc="call">📞<small>Call</small></button><button data-pc="vid">🎥<small>Video</small></button><button data-pc="msg">💬<small>Message</small></button><button data-pc="wk">📻<small>Walkie</small></button>`:`<a href="tel:${esc(tel)}">📞<small>Call</small></a><button data-pc="novid">🎥<small>Video</small></button><a href="sms:${esc(tel)}">💬<small>Message</small></a><button data-pc="nowk">📻<small>Walkie</small></button>`}</div>
  ${cb?`<div class="inf"><span>Coffeebreak WiFi number</span>${esc(cb)}</div>`:''}
@@ -83,7 +83,7 @@ function edit(i){const c=i==null?{name:'',num:'',fav:false}:P()[i];let photo=c.p
  pv.classList.add('show')}
 
 function mine(){const m=myP();const link=((location.protocol.startsWith('http')&&!/itch\.zone|hwcdn|itch\.io|localhost/.test(location.host))?location.origin+location.pathname:'https://coffeebreaks.itch.io/coffeebreak-wifiphone')+'?add='+me;
- pv.innerHTML=`<div class="top"><button class="btn" id="cbb">‹ Back</button><h3>My profile</h3></div><div style="text-align:center"><img src="logo.png" alt="Coffeebreak" style="height:40px"></div>
+ pv.innerHTML=`<div class="top"><button class="btn" id="cbb">‹ Back</button><h3>My profile</h3></div><div style="text-align:center"><img src="../wifiphone-jumbo/logo.png" alt="Coffeebreak" style="height:40px"></div>
  <div id="cbph">${av(m,'big')}</div><button class="btn pb" id="cbpu">📷 Change my photo</button><p>My name<input id="fn" value="${esc(m.name||'')}"></p>
  <div class="inf" style="text-align:center;font-size:22px"><span>My Coffeebreak WiFi number</span><b>${esc(me)}</b></div>
  <div id="cbqr" style="display:flex;justify-content:center;margin:10px"></div><p style="text-align:center;font-size:13px">Friends scan this to add you</p>

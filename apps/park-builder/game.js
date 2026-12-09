@@ -8,9 +8,9 @@ const C = { Pink: 0xff8cc8, HotPink: 0xff3caa, Purple: 0x9646dc, Lilac: 0xd7b4f5
 // Full Coffee Break, I'm Weak and Knee Deep files are not in this repo (those paths 404).
 // Playlist uses songs that exist. Coffee Break and I'm Weak are the 30 second previews, looped.
 const TRACKS = [
-  { name: 'Sweet Juices Cotton Candy', file: '../../radio/music/sweet-juices-cotton-candy.mp3' },
-  { name: 'Drip Drip Drip (Country)', file: '../../radio/music/drip-drip-drip-country.mp3' },
-  { name: 'Coffeebreak', file: '../../radio/music/coffeebreak.mp3' },
+  { name: 'Sweet Juices Cotton Candy', file: 'https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/sweet-juices-cotton-candy.mp3' },
+  { name: 'Drip Drip Drip (Country)', file: 'https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/drip-drip-drip-country.mp3' },
+  { name: 'Coffeebreak', file: 'https://raw.githubusercontent.com/songwriterkaz/coffeebreak/bc40066604cd2d3bc9c75eaf61e4dd75d108c3d4/radio/music/coffeebreak.mp3' },
   { name: 'Coffee Break', file: '../../records-store/previews/coffee-break.mp3' },
   { name: "I'm Weak", file: '../../records-store/previews/im-weak-you-control-my-body-now.mp3' },
 ];
@@ -71,7 +71,7 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 
 const loader = new THREE.TextureLoader();
 const tex = url => { const t = loader.load(url); t.colorSpace = THREE.SRGBColorSpace; return t; };
-const logoTex = tex('assets/logo.png');
+const logoTex = tex('../sensory-room/logo.png');
 const girlTex = [1, 2, 3, 4, 5].map(i => tex(`assets/girl-${i}.png`));
 const matCache = {};
 function mat(color, neon) {

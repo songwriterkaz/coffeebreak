@@ -75,7 +75,7 @@ ul.q li .tm{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.8rem
 <script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head>
 <body>
-<header><img src="img/logo.webp" alt="Coffeebreak logo"><h1>Coffeebreak Radio<small>Make your own channel</small></h1>
+<header><img src="../raffle/img/logo.webp" alt="Coffeebreak logo"><h1>Coffeebreak Radio<small>Make your own channel</small></h1>
 <div class="mini"><span class="live off" id="miniLive"><i></i>OFF AIR</span><span id="miniNow">Nothing playing</span><button class="sm" id="miniPlay" title="Play or pause">Play</button><button class="sm ghost" id="miniNext" title="Next song">Next</button></div>
 <nav id="nav"><button data-t="air" class="on">On Air</button><button data-t="lib">Songs</button><button data-t="sched">Schedule</button><button data-t="chans">Channels</button><button data-t="share">Share</button></nav></header>
 <main>
@@ -2558,7 +2558,7 @@ function tick(d){if(d!==decks[di])return;const a=d.a;if(a.duration){$('prog').fi
  const cf=+S.cf||0;if(cf>0&&!fading&&playing&&a.duration-a.currentTime<=cf&&a.duration>cf*2){next()}}}
 $('prog').onclick=e=>{const a=decks[di]&&decks[di].a;if(a&&a.duration){const r=e.currentTarget.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration}};
 function showNow(){$('npTitle').textContent=nowT.title;$('npArtist').textContent=nowT.artist||cur.name;$('miniNow').textContent=nowT.title+(nowT.artist?' · '+nowT.artist:'');document.title=nowT.title+' · '+cur.name;
- if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:nowT.title,artist:nowT.artist||cur.name,album:cur.name,artwork:[{src:cur.logo||'img/logo.webp',sizes:'512x512'}]});navigator.mediaSession.setActionHandler('nexttrack',()=>next(true));navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',pause)}catch(e){}}}
+ if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:nowT.title,artist:nowT.artist||cur.name,album:cur.name,artwork:[{src:cur.logo||'../raffle/img/logo.webp',sizes:'512x512'}]});navigator.mediaSession.setActionHandler('nexttrack',()=>next(true));navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',pause)}catch(e){}}}
 function liveUI(){['airLive','miniLive'].forEach(i=>{$(i).classList.toggle('off',!playing);$(i).lastChild.textContent=playing?'ON AIR':'OFF AIR'});$('bPlay').textContent=playing?'Pause':'Play';$('miniPlay').textContent=playing?'Pause':'Play'}
 function flashJingle(txt){const j=$('jingle');j.textContent=txt;j.classList.add('flash');setTimeout(()=>j.classList.remove('flash'),2500)}
 function setDuck(v){duck=v;const d=decks[di];if(!d||fading)return;const n=ac.currentTime;d.g.gain.cancelScheduledValues(n);d.g.gain.setValueAtTime(d.g.gain.value,n);d.g.gain.linearRampToValueAtTime(v,n+.4)}
@@ -2604,7 +2604,7 @@ $('impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
   await put('channels',c);channels.push(c);await selectCh(c.id);$('impNote').textContent=`Imported ${c.name} with ${c.order.length} songs.`}catch(err){$('impNote').textContent='Import failed: '+err.message}};
 
 /* ---------- Share ---------- */
-const brand=new Image();brand.src='img/logo.webp';brand.onload=()=>renderShare();
+const brand=new Image();brand.src='../raffle/img/logo.webp';brand.onload=()=>renderShare();
 let chImg=new Image(),chImgSrc='';
 function shareText(){const o=ordered();const tot=o.reduce((a,s)=>a+(s.dur||0),0);return `Tune in to ${cur.name} on Coffeebreak Radio.\n${cur.desc?cur.desc+'\n':''}${o.length} songs, ${fmt(tot)} of music.\n${$('qLink').value}\nMake your own channel at https://coffeebreaks.itch.io`}
 function wrap(x,t,X,Y,maxW,lh,maxL){const w=t.split(/\s+/);let line='',n=0;for(const k of w){const tt=line?line+' '+k:k;if(x.measureText(tt).width>maxW&&line){x.fillText(line,X,Y+n*lh);n++;line=k;if(n>=maxL)return}else line=tt}if(line&&n<maxL)x.fillText(line,X,Y+n*lh)}

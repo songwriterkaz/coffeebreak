@@ -13,7 +13,7 @@ function sbox(w,h,d,x,y,z,mat,rx){const b=new CANNON.Body({mass:0,material:mat||
 box(30,.1,50,0,-.05,-15,M(0x2b1a10));sbox(30,.1,50,0,-.05,-15);
 box(30,8,.3,0,4,-40,M(0x3b2414));box(.3,8,50,-15,4,-15,M(0x3b2414));box(.3,8,50,15,4,-15,M(0x3b2414));box(30,8,.3,0,4,10,M(0x3b2414));
 for(let i=0;i<4;i++){box(.08,.08,50,-14.8,1+i*1.6,-15,M(0,NEON[i]));box(.08,.08,50,14.8,1+i*1.6,-15,M(0,NEON[(i+2)%4]))}
-const lt=new THREE.TextureLoader().load('cb-logo.jpg');const logo=new THREE.Mesh(new THREE.CircleGeometry(2,40),new THREE.MeshBasicMaterial({map:lt}));logo.position.set(0,5.2,-39.8);S.add(logo);
+const lt=new THREE.TextureLoader().load('../../shoes/cb-logo.jpg');const logo=new THREE.Mesh(new THREE.CircleGeometry(2,40),new THREE.MeshBasicMaterial({map:lt}));logo.position.set(0,5.2,-39.8);S.add(logo);
 function sign(txt,x,y,z,ry,col){const c=document.createElement('canvas');c.width=1024;c.height=200;const g=c.getContext('2d');g.font='bold 110px sans-serif';g.textAlign='center';g.shadowColor=col;g.shadowBlur=30;g.fillStyle=col;g.fillText(txt,512,140);const m=new THREE.Mesh(new THREE.PlaneGeometry(5,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));m.position.set(x,y,z);m.rotation.y=ry||0;S.add(m)}
 sign('COFFEEBREAK BOWL',0,6.6,-39.7,0,'#f1c76a');sign('SKEE-BALL',8,3.5,-7.5,0,'#29d3e8');sign('HOOPS',-8,4.6,-7.6,0,'#ff8a1e');sign('PRIZE COUNTER',-14.7,3,2,Math.PI/2,'#7cff6b');
 // lane: x 0, foul line z 0, head pin z -18.29

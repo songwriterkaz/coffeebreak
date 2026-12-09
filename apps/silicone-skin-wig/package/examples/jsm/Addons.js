@@ -12,7 +12,7 @@ export * from './controls/DragControls.js';
 export * from './controls/FirstPersonControls.js';
 export * from './controls/FlyControls.js';
 export * from './controls/MapControls.js';
-export * from './controls/OrbitControls.js';
+export * from '../../../../dental-3d-print/vendor/OrbitControls.js';
 export * from './controls/PointerLockControls.js';
 export * from './controls/TrackballControls.js';
 export * from './controls/TransformControls.js';
@@ -44,7 +44,7 @@ export * from './exporters/KTX2Exporter.js';
 export * from './exporters/MMDExporter.js';
 export * from './exporters/OBJExporter.js';
 export * from './exporters/PLYExporter.js';
-export * from './exporters/STLExporter.js';
+export * from '../../../../prosthetic-leg-store/legmaker/lib/STLExporter.js';
 export * from './exporters/USDZExporter.js';
 
 export * from './geometries/BoxLineGeometry.js';

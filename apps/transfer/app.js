@@ -9,7 +9,7 @@ function validPayID(p){p=p.trim();if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p))return
 function copy(t,btn){const done=()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fb());else fb();
  function fb(){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done();}}
-function card(r){return `<div class="card"><div class="top"><img src="logo.png" alt="CB"><div><b>Coffeebreak Transfer</b><br><small>PayID request</small></div></div>
+function card(r){return `<div class="card"><div class="top"><img src="../sim-3/logo.png" alt="CB"><div><b>Coffeebreak Transfer</b><br><small>PayID request</small></div></div>
 <div class="amt">$${Number(r.a).toFixed(2)} AUD</div><div>To: <b>${esc(r.n)}</b></div>${r.o?`<div>For: ${esc(r.o)}</div>`:''}
 <div class="fld"><span>PayID: <b>${esc(r.p)}</b></span><button data-c="p">Copy PayID</button></div>
 <div class="fld"><span>Amount: <b>${Number(r.a).toFixed(2)}</b></span><button data-c="a">Copy amount</button></div></div>`;}

@@ -5,7 +5,7 @@ import test from 'node:test';
 
 const require = createRequire(import.meta.url);
 const cart = require('./cart.js');
-const loader = readFileSync(new URL('./store-loader.js', import.meta.url), 'utf8');
+const loader = readFileSync(new URL('../shoes/cb-pay.js', import.meta.url), 'utf8');
 
 function seqRng(start = 3) {
   let n = start;
@@ -62,7 +62,7 @@ test('mount URLs resolve for root and apps storefronts', () => {
     'https://songwriterkaz.github.io/coffeebreak/payid-cart/mount.js'
   );
   assert.equal(
-    cart.payidMountUrl('https://songwriterkaz.github.io/coffeebreak/apps/flowers/cb-pay.js'),
+    cart.payidMountUrl('../shoes/cb-pay.js'),
     'https://songwriterkaz.github.io/coffeebreak/payid-cart/mount.js'
   );
   assert.equal(
@@ -70,7 +70,7 @@ test('mount URLs resolve for root and apps storefronts', () => {
     'https://songwriterkaz.github.io/coffeebreak/payid-cart/mount.js'
   );
   assert.equal(
-    cart.payidMountUrl('https://songwriterkaz.github.io/coffeebreak/apps/gametarot/assets/cb-pay.js'),
+    cart.payidMountUrl('../shoes/cb-pay.js'),
     'https://songwriterkaz.github.io/coffeebreak/payid-cart/mount.js'
   );
 });

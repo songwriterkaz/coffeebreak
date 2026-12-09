@@ -26,7 +26,7 @@ textarea,input,select{width:100%;padding:10px;border:2px solid #f7a8c0;border-ra
 .meter{height:22px;background:#fbd3de;border-radius:11px;overflow:hidden}.meter div{height:100%;background:linear-gradient(90deg,#f7a8c0,#c0496f);width:0;transition:width 1.2s}
 </style><script id="cb-pages-bar-script" src="https://songwriterkaz.github.io/coffeebreak/pages/cb-pages-bar.js" defer></script>
 </head><body>
-<header><img src="logo.jpg" alt="Coffeebreak"><div><h1>Coffeebreak Secret Confession</h1><small>I Have a Crush &middot; just for fun</small></div></header>
+<header><img src="../shoes/cb-logo.jpg" alt="Coffeebreak"><div><h1>Coffeebreak Secret Confession</h1><small>I Have a Crush &middot; just for fun</small></div></header>
 <nav id="nav"><button data-s="diary">Diary</button><button data-s="meter">Crush Meter</button><button data-s="note">Love Note</button><button data-s="tell">Tell Them?</button><button data-s="stars">Coffee Stars</button></nav>
 <main>
 <section class="scr" id="diary">
@@ -89,9 +89,9 @@ x.font='60px serif';['💗','☕','💕','💖'].forEach((h,i)=>x.fillText(h,[40
 x.fillStyle='#ffd6e2';x.font='bold 40px Georgia';x.fillText('Coffeebreak',170,75);x.font='24px Georgia';x.fillText('A little love note',170,115);
 x.fillStyle='#4a2c1a';x.font='30px Georgia';let y=340;$('noteOut').textContent.split('\n').forEach(l=>{let w='';l.split(' ').forEach(word=>{if(x.measureText(w+word).width>620){x.fillText(w,90,y);y+=46;w=''}w+=word+' '});x.fillText(w,90,y);y+=56});
 const done=()=>{const a=document.createElement('a');a.download='coffeebreak-love-note.png';a.href=c.toDataURL('image/png');a.click()};
-const im=new Image();im.onload=()=>{x.save();x.beginPath();x.arc(85,75,55,0,7);x.clip();x.drawImage(im,30,20,110,110);x.restore();done()};im.onerror=done;im.src='logo.jpg'}
+const im=new Image();im.onload=()=>{x.save();x.beginPath();x.arc(85,75,55,0,7);x.clip();x.drawImage(im,30,20,110,110);x.restore();done()};im.onerror=done;im.src='../shoes/cb-logo.jpg'}
 // stars
 const S=[['Aries','Bold espresso - your crush loves a little spark.'],['Taurus','Honey latte - slow, sweet and cosy.'],['Gemini','Half and half flat white - two moods, both lovely.'],['Cancer','Warm hot chocolate - they melt for kindness.'],['Leo','Golden caramel macchiato - shower them with compliments.'],['Virgo','Perfect pour-over - they notice little thoughtful things.'],['Libra','Rose latte - pretty, balanced and charming.'],['Scorpio','Dark mocha - deep, mysterious and loyal.'],['Sagittarius','Iced cold brew - they love an adventure date.'],['Capricorn','Classic long black - steady and dependable.'],['Aquarius','Lavender oat latte - quirky and one of a kind.'],['Pisces','Vanilla cappuccino - dreamy and soft hearted.']];
 $('sign').innerHTML=S.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
 function star(){const s=S[$('sign').value];$('sres').innerHTML=`<b>${s[0]}</b><br>Lucky coffee: ${s[1]}<br><small>Lucky number: ${(+$('sign').value*7%9)+1} &middot; just for fun</small>`;hearts(8)}
-</script><script src="cbreport.js"></script><script src="cb-plus.js" data-app="Coffeebreak Secret Confession" data-url="https://coffeebreaks.itch.io" data-kind="app" data-howto=""></script><div style="max-width:760px;margin:20px auto;padding:16px 20px;background:#fff0f6;border:2px solid #ff4f9a;border-radius:18px;font-family:system-ui,sans-serif;color:#4a1030;text-align:center"><b>Free for now.</b> Enjoying this app? &#9749; Send Karen a coffee tip by PayID <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.</div></body></html>
+</script><script src="../shoes/cbreport.js"></script><script src="../shoes/cb-plus.js" data-app="Coffeebreak Secret Confession" data-url="https://coffeebreaks.itch.io" data-kind="app" data-howto=""></script><div style="max-width:760px;margin:20px auto;padding:16px 20px;background:#fff0f6;border:2px solid #ff4f9a;border-radius:18px;font-family:system-ui,sans-serif;color:#4a1030;text-align:center"><b>Free for now.</b> Enjoying this app? &#9749; Send Karen a coffee tip by PayID <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.</div></body></html>

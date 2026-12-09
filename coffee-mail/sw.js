@@ -4,7 +4,7 @@ const ASSETS = [
   './',
   './index.html',
   './cb-logo.png',
-  './cbreport.js',
+  '../shoes/cbreport.js',
   '../mail-signature-pen/mail-routing.mjs'
 ];
 

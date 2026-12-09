@@ -93,7 +93,7 @@ btn('🗑️ Delete','',function(){if(confirm('Delete '+c.n+'?'))merge([{k:c.k,n
 var camS,scanT;
 function stopScan(){clearTimeout(scanT);if(camS)camS.getTracks().forEach(function(t){t.stop()});camS=null}
 function gotCode(txt){var s=clean(txt);stopScan();if(!s){st('Not a SIM code');return}upsert(s,s,'');target=s;fill();link();st('Added '+s,true);show('pContacts')}
-function loadJsQR(f){if(window.jsQR)return f();var sc=document.createElement('script');sc.src='jsQR.js';sc.onload=f;document.head.appendChild(sc)}
+function loadJsQR(f){if(window.jsQR)return f();var sc=document.createElement('script');sc.src='../../oneapp-phone/jsqr.js';sc.onload=f;document.head.appendChild(sc)}
 $('#bScan').onclick=function(){show('pScan');if($('#pScan').classList.contains('hide'))return;var v=$('#cam');
 navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){camS=s;v.srcObject=s;v.play();
 var det=('BarcodeDetector' in window)?new BarcodeDetector({formats:['qr_code']}):null,cv=document.createElement('canvas'),cx=cv.getContext('2d');

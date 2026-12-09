@@ -2,7 +2,7 @@
    Everything stays in this browser (localStorage). No uploads to any server, no paid services. */
 (function(){
 var KEY='cbCustomRing',PAYID='Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com',MAILTO='darkokaz@gmx.com';
-var LOGO='cb-plus-logo.png',MAXIMG=3;
+var LOGO='../../shoes/cb-plus-logo.png',MAXIMG=3;
 var METALS=['Sterling silver','Yellow gold','Rose gold','White gold','Platinum','Palladium','Titanium','Tungsten','Stainless steel','Black rhodium','Champagne gold','Two-tone (tell us in notes)','Not sure yet'];
 var STONES=['No stone','Diamond','Lab-grown diamond','Moissanite','Ruby','Sapphire','Emerald','Amethyst','Morganite','Aquamarine','Black diamond','Pink sapphire','Birthstone (tell us in notes)','Not sure yet'];
 var SHAPES=['Not sure yet','Round','Princess (square)','Oval','Emerald cut','Pear','Heart','Marquise','Cushion','Channel set band','Pavé (small stones all round)'];

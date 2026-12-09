@@ -4,7 +4,7 @@ var SOSDIS='SOS may not work. The Coffeebreak Phone is Wi-Fi only with no SIM, s
 var beat=false;
 function med(){var b=q('#mMed');if(b&&!q('#mMed.on'))b.click()}
 CBS.init({
- title:'Coffeebreak Paramedic Phone',sub:'First aid help',logo:'logo.jpg',theme:{bg:'#eef3f1'},
+ title:'Coffeebreak Paramedic Phone',sub:'First aid help',logo:'../../shoes/cb-logo.jpg',theme:{bg:'#eef3f1'},
  hello:'Tap a big button.',resume:'All done. Tap a big button to go again.',
  disclaimer:'First aid information only. Not a medical device. In an emergency call 000. '+SOSDIS,
  overlays:['#pWhite:not([hidden])'],

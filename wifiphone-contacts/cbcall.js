@@ -16,7 +16,7 @@ const css=`#cbc{position:fixed;inset:0;z-index:9999;background:#fff7ea;color:#4a
 #cbopen{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));z-index:9998;border:0;border-radius:30px;padding:14px 22px;font-size:20px;font-weight:800;background:#1d9a4b;color:#fff;box-shadow:0 3px 10px #0006}
 #cbqr{background:#fff;padding:8px;display:inline-block}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-const logo=(document.querySelector('img[src*="logo"]')||{}).src||'logo.png';
+const logo=(document.querySelector('img[src*="logo"]')||{}).src||'../wifiphone-jumbo/logo.png';
 const el=document.createElement('div');el.id='cbc';el.innerHTML=`<img class="lg" src="${logo}" alt="Coffeebreak logo"><div class="sm">App-to-app calls over wifi or data. Not a phone network.</div>
 <div class="sm">My phone ID</div><div class="id" id="cbme"></div><div id="cbst" class="sm">Connecting...</div>
 <div id="cbdial" style="display:contents"><input id="cbnum" inputmode="numeric" placeholder="Their ID" maxlength="6"><div class="pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'C'].map(k=>`<button class="lt" data-k="${k}" style="font-size:24px">${k}</button>`).join('')}</div>

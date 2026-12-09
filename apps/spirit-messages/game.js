@@ -12,7 +12,7 @@ function startMusic(){started=true;if(musicOK&&!muted&&music.paused)music.play()
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;localStorage.hsMuted=muted?'1':'0';music.muted=muted;$('mute').textContent=muted?'🔇 Muted':'🔊 Music';if(!muted)startMusic()};
 music.muted=muted;if(muted)$('mute').textContent='🔇 Muted';
 // ---- Coffeebreak Spirit Messages ----
-const S=$('stage'),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));window.HERO_SRC='assets/hero.png';
+const S=$('stage'),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));window.HERO_SRC='../../radio-scanner/assets/hero.png';
 const DEMO=!!window.DEMO,DISC='<div class="ent">For entertainment and comfort only. These messages are imaginative reflections, not real contact with anyone who has passed.</div>';
 const REL=['Mum','Dad','Nan','Pop','Grandma','Grandpa','Partner','Husband','Wife','Sister','Brother','Son','Daughter','Aunt','Uncle','Cousin','Best friend','Friend','Pet'];
 const TR=['kind','funny','strong','gentle','brave','cheeky','wise','creative','loving','generous'];
