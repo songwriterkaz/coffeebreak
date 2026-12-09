@@ -145,18 +145,40 @@
     }
 
     function statusText() {
-      if (!session.streaming) return 'Go live with your camera and microphone. The preview stays in this browser.';
+      if (!session.streaming) return 'Go live with your camera and microphone. People can watch with the share link.';
       var n = session.calls.length;
       var count = n + (n === 1 ? ' person connected' : ' people connected');
-      if (session.peerStatus === 'connecting') return 'Camera preview is on. Opening a peer link so other people can watch.';
-      if (session.peerStatus === 'open' && session.postId && !session.postDevice) {
-        return 'You are live. ' + count + '. The listing is on the shared wall.';
+      if (session.peerStatus === 'connecting') return 'Camera preview is on. Opening a peer link for the share link.';
+      if (session.peerStatus === 'open') return 'You are live. ' + count + '. People can watch with the share link.';
+      return 'Camera preview is on. The peer link is not ready yet, so the share link is not ready.';
+    }
+
+    function shareUrl() {
+      if (!session.peerId) return '';
+      var url = new URL('./', location.href);
+      url.search = '';
+      url.hash = '';
+      url.searchParams.set('watch', session.peerId);
+      return url.toString();
+    }
+
+    function copyShareLink() {
+      var link = shareUrl();
+      if (!link) { toast('The share link is not ready yet.'); return; }
+      var data = { title: 'Coffeebreak', text: (session.title || 'Live') + ' · Coffeebreak', url: link };
+      function copied() { toast('Live link copied. People can watch with the share link.'); }
+      if (navigator.share) {
+        navigator.share(data).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(copied).catch(function () { toast(link); });
+          } else toast(link);
+        });
+        return;
       }
-      if (session.peerStatus === 'open' && session.postId && session.postDevice) {
-        return 'You are live on this device. ' + count + '. Other browsers will not see this listing until the shared live wall accepts it.';
-      }
-      if (session.peerStatus === 'open') return 'Camera preview is on. ' + count + '. The listing is not saved yet.';
-      return 'Camera preview is on. The peer link did not open, so other people cannot watch this video.';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(copied).catch(function () { toast(link); });
+      } else toast(link);
     }
 
     function renderStatus() {
@@ -170,6 +192,14 @@
       if (end) end.hidden = !session.streaming;
       if (title) title.disabled = session.streaming;
       if (name) name.disabled = session.streaming;
+      var ready = !!(session.streaming && session.peerStatus === 'open' && session.peerId);
+      var share = document.getElementById('live-share');
+      var shareBox = document.getElementById('live-share-url');
+      if (share) share.hidden = !ready;
+      if (shareBox) {
+        shareBox.hidden = !ready;
+        if (ready) shareBox.value = shareUrl();
+      }
     }
 
     function attachPreview() {
@@ -222,8 +252,8 @@
         var meta;
         if (item.local) {
           meta = item.viewers == null
-            ? 'Your camera preview. Other people cannot watch yet.'
-            : 'Your camera preview. ' + item.viewers + (item.viewers === 1 ? ' person connected.' : ' people connected.');
+            ? 'Your camera preview. The share link is not ready yet.'
+            : 'Your camera preview. ' + item.viewers + (item.viewers === 1 ? ' person connected.' : ' people connected.') + ' People can watch with the share link.';
         } else if (item.device) {
           meta = 'Listed on this device. Watch tries a real peer call.';
         } else {
@@ -337,7 +367,9 @@
         '<label>Display name<input id="live-name" type="text" maxlength="24" autocomplete="nickname" value="' + esc(session.name) + '"></label>' +
         '<label class="check"><input id="live-clean" type="checkbox"' + (cleanOn ? ' checked' : '') + '> Clean vocal on the mic</label>' +
         '<div class="row"><button type="button" class="btn" id="live-go">Go Live</button>' +
-        '<button type="button" class="btn ghost" id="live-end"' + (session.streaming ? '' : ' hidden') + '>End live</button></div>' +
+        '<button type="button" class="btn ghost" id="live-end"' + (session.streaming ? '' : ' hidden') + '>End live</button>' +
+        '<button type="button" class="btn" id="live-share" hidden>Share live link</button></div>' +
+        '<input id="live-share-url" type="text" readonly hidden aria-label="Share live link">' +
         '<p class="note" id="live-status"></p>' +
         '<div class="live-stage" id="live-stage"><p class="live-wait" id="live-wait">Camera preview appears here after you go live.</p>' +
         '<video id="live-preview" playsinline autoplay muted hidden></video></div>' +
@@ -432,7 +464,7 @@
           if (my !== liveGen) { finish(false); return; }
           if (session.peerStatus !== 'open') session.peerStatus = 'failed';
           finish(session.peerStatus === 'open');
-        }, 8000);
+        }, 15000);
         peer.on('open', function (id) {
           clearTimeout(timer);
           if (my !== liveGen) { try { peer.destroy(); } catch (e) {} finish(false); return; }
@@ -692,8 +724,40 @@
       }
     }
 
+    function linkPeerId() {
+      var id = '';
+      try { id = new URLSearchParams(location.search).get('watch') || ''; } catch (e) { return ''; }
+      if (!/^[A-Za-z0-9]{4,32}$/.test(id)) return '';
+      if (session.peerId && id === session.peerId) return '';
+      return id;
+    }
+
+    function withLink(items) {
+      var id = linkPeerId();
+      var next = items || [];
+      if (!id) return next;
+      var card = { id: 'link-' + id, title: 'Live', peerId: id, name: 'Live link', device: false, started: Date.now() };
+      next = next.filter(function (item) { return item.peerId !== id && item.id !== card.id; });
+      next.unshift(card);
+      return next;
+    }
+
+    function watchFromUrl() {
+      var id = linkPeerId();
+      if (!id) return;
+      session.listings = withLink(session.listings);
+      renderList();
+      var cardId = 'link-' + id;
+      if (session.watching === cardId && (session.remoteStream || session.viewerPeer)) {
+        renderWatch();
+        return;
+      }
+      watch(cardId);
+    }
+
     function refresh() {
       if (!visible || !walls) {
+        session.listings = withLink(session.listings);
         renderList();
         return Promise.resolve();
       }
@@ -714,10 +778,11 @@
         })).then(function (rows) {
           var byId = {};
           rows.forEach(function (row) { byId[row.id] = row.comments; });
-          session.listings = listingsFrom(posts, now, hidden, byId);
+          session.listings = withLink(listingsFrom(posts, now, hidden, byId));
           if (visible) renderList();
         });
       }, function () {
+        session.listings = withLink(session.listings);
         if (visible) renderList();
       });
     }
@@ -748,6 +813,8 @@
       var view = document.getElementById('view');
       if (go) go.onclick = goLive;
       if (endBtn) endBtn.onclick = function () { end(); };
+      var shareBtn = document.getElementById('live-share');
+      if (shareBtn) shareBtn.onclick = copyShareLink;
       if (clean && root.CBCleanVocal && root.CBCleanVocal.setOn) {
         clean.onchange = function () { root.CBCleanVocal.setOn(clean.checked); };
       }
@@ -767,6 +834,7 @@
       renderStatus();
       renderList();
       renderWatch();
+      watchFromUrl();
       if (session.reportFor) renderReport();
       if (listTimer) clearInterval(listTimer);
       listTimer = setInterval(refresh, 15000);

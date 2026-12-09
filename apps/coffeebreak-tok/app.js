@@ -155,6 +155,8 @@
     var clip = q.get('clip');
     var song = q.get('song');
     var v = q.get('view');
+    var watchId = q.get('watch');
+    if (watchId && /^[A-Za-z0-9]{4,32}$/.test(watchId)) { view = 'live'; return; }
     if (clip) {
       view = 'feed';
       var list = feed();
@@ -441,8 +443,8 @@
     document.getElementById('view').innerHTML = '<div class="scroll"><h2>About</h2><div class="card"><p>Swipe up or down to move through clips. On a desktop, use the mouse wheel or the arrow keys. In the Meta Quest browser, point and click the arrows, or drag up and down.</p>' +
       '<p>To install, use Install in the header, or the browser menu, then Add to Home Screen or Install app.</p>' +
       '<p class="warn">No nudity. Do not post nude, sexual or private photos or video. Comments with banned words are blocked. Use Report to hide a clip on this device.</p>' +
-      '<p>Live turns on your camera and microphone in this browser. Clean vocal runs on the mic when that box is ticked. Other people can watch only when a real peer link opens and the shared wall lists the stream. If either of those is missing, you still see your own preview, and the page does not invent viewers or streams.</p>' +
-      '<p class="note">Posts you make, and your likes, comments and saves, stay on this device. Coffeebreak looked at the Vocal Social walls and the PeerJS calls already used by Coffeebreak phones. This browser session cannot deploy a new worker. Until the live wall channel is accepted on the server, live listings stay on this device. Coffeebreak Live does not send the camera to other people, so this Live tab does not copy a viewer badge from it.</p>' +
+      '<p>Live turns on your camera and microphone in this browser. Clean vocal runs on the mic when that box is ticked. Share live link copies a watch address. Anyone who opens it sees your camera through a peer call. A shared wall listing is also tried, and it stays on this device if the wall does not accept it.</p>' +
+      '<p class="note">Posts you make, and your likes, comments and saves, stay on this device. Coffeebreak looked at the Vocal Social walls and the PeerJS calls already used by Coffeebreak phones. Watching uses the share link and does not need a new worker. Coffeebreak Live does not send the camera to other people, so this Live tab does not copy a viewer badge from it.</p>' +
       '<button type="button" class="btn ghost" id="clear-hidden">Show reported clips and streams again</button></div>' +
       footerHTML() + '</div>';
     var btn = document.getElementById('clear-hidden');
