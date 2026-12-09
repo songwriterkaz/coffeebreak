@@ -112,5 +112,48 @@ try { await blocked.walls.remove('w-other'); } catch (err) { rejected = err; }
 ok(rejected && rejected.message === 'You can only delete your own posts.', 'server refusal is surfaced: ' + (rejected && rejected.message));
 ok(!/!/.test(rejected ? rejected.message : ''), 'delete error text has no exclamation');
 
+const guestCalls = [];
+const guest = boot((url, options) => {
+  guestCalls.push({ url: String(url), options: options || {} });
+  const path = String(url).replace('https://example.test', '');
+  if (path === '/api/walls/capabilities') return jsonRes(200, { walls: true, shared: true });
+  if (path === '/api/profiles') return jsonRes(401, { error: 'Make a profile first.' });
+  if (options && options.method === 'POST') return jsonRes(401, { error: 'Make a profile first.' });
+  return jsonRes(404, { error: 'Not found.' });
+});
+const guestPost = await guest.walls.publish('Hello with no profile', 'You');
+ok(guestPost && guestPost.device && guestPost.text === 'Hello with no profile', 'a visitor with no profile still gets a saved post');
+ok(JSON.parse(guest.store['cb-walls-vocal-v1']).posts.some(p => p.id === guestPost.id), 'guest post is stored on this device');
+ok(!guest.store['cb-vocal-social-v2'], 'guest post does not invent a profile token');
+
+const edited = await offline.walls.publish('Edit me', 'You');
+const changed = await offline.walls.edit(edited.id, 'Edited line');
+ok(changed && changed.ok && changed.device, 'device edit stays on the device');
+ok(JSON.parse(offline.store['cb-walls-vocal-v1']).posts.some(p => p.id === edited.id && p.text === 'Edited line'), 'device edit updates localStorage');
+
+const patchCalls = [];
+const patcher = boot((url, options) => {
+  patchCalls.push({ url: String(url), options: options || {} });
+  const path = String(url).replace('https://example.test', '');
+  if (path === '/api/walls/capabilities') return jsonRes(200, { walls: true, shared: true });
+  if (options && options.method === 'PATCH') return jsonRes(200, { ok: true, post: { id: 'w-mine', text: 'Updated on the server', device: false } });
+  return jsonRes(404, { error: 'Not found.' });
+});
+patcher.store['cb-vocal-social-v2'] = JSON.stringify({ token: 't'.repeat(24), profile: { id: 'user-me', handle: 'you', name: 'You' } });
+patcher.store['cb-walls-vocal-v1'] = JSON.stringify({ posts: [{ id: 'w-mine', device: false, text: 'cached', author: { id: 'user-me', handle: 'you' }, wall: { id: 'user-me', handle: 'you' } }] });
+const patched = await patcher.walls.edit('w-mine', 'Updated on the server');
+ok(patched && patched.ok, 'shared edit resolves');
+const patch = patchCalls.find(c => c.options.method === 'PATCH');
+ok(!!patch && patch.url.endsWith('/api/walls/w-mine'), 'shared edit calls the walls API');
+ok(patch && patch.options.headers && patch.options.headers.Authorization === 'Bearer ' + 't'.repeat(24), 'shared edit sends the owner token');
+ok(JSON.parse(patcher.store['cb-walls-vocal-v1']).posts.some(p => p.id === 'w-mine' && p.text === 'Updated on the server'), 'shared edit also updates localStorage');
+
+ok(html.includes('<title>Coffeebreak</title>'), 'page title is Coffeebreak');
+ok(html.includes('<strong>Coffeebreak</strong>'), 'wordmark is Coffeebreak');
+ok(!/tiktok|reels/i.test(html + streamJs), 'no other short-video platform names');
+ok(streamJs.includes('Saved on this device'), 'saved-on-device note');
+ok(streamJs.includes('UCNuPovMUFJDrl9fhztDgy4w'), 'live channel id from the repo');
+ok(streamJs.includes('indexedDB.open'), 'pictures and video use IndexedDB');
+
 console.log(fails ? fails + ' FAILED' : 'ALL PASSED');
 process.exit(fails ? 1 : 0);

@@ -22,3 +22,20 @@ input,textarea,select{width:100%;font:inherit;color:var(--ink);background:#140e0
 .legal{padding:18px;background:#1c130f;color:var(--muted);border-top:3px solid var(--gold)}
 .cta{display:flex;flex-wrap:wrap;gap:8px}
 audio{width:100%;margin-top:8px}
+.note{color:var(--muted);margin:0 0 8px}
+.file{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.media-card video,.media-card img,.preview{width:100%;max-height:72dvh;object-fit:contain;background:#000;border-radius:12px;display:block}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumb{display:flex;flex-direction:column;gap:4px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:#140e0b;color:var(--ink);min-height:44px;cursor:pointer}
+.thumb.on{border-color:var(--gold)}
+.thumb video,.thumb img{width:100%;height:96px;object-fit:cover;background:#000}
+.thumb .caption{font-size:.75rem;padding:0 4px 6px;text-align:left}
+.live-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin:8px 0}
+.live-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.media-edit{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+#chat-log p{margin:0 0 6px}
+@media (max-width:640px){
+  .top{position:sticky;top:0;z-index:4}
+  main{padding:12px}
+  nav a,.btn{font-size:.95rem}
+}
