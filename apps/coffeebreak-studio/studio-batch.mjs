@@ -1,4 +1,4 @@
-import { isQuotaError } from "./studio-core.js";
+import { isQuotaError, QUOTA_RECHECK_MS } from "./studio-core.js";
 import {
   DAILY_TARGET,
   KEEP_DEFAULT,
@@ -122,7 +122,22 @@ export async function commitSong(store, fields, produced, now) {
   await store.putAudio(fields.id, packed.bytes);
   await store.putSong(record);
   await noteSongMade(store, when);
+  await noteEngineMade(store, (produced && produced.backend) || (produced && produced.engineKind) || "In-browser engine", when);
   return record;
+}
+
+export function noteEngineMade(store, name, now) {
+  const run = madeChain.then(async () => {
+    const key = todayKey(clock(now));
+    const current = await store.getMeta("engineCounts");
+    const record = current && current.key === key ? { key, counts: Object.assign({}, current.counts) } : { key, counts: {} };
+    const label = name || "Remote engine";
+    record.counts[label] = (record.counts[label] || 0) + 1;
+    await store.setMeta("engineCounts", record);
+    return record;
+  });
+  madeChain = run.then(() => {}, () => {});
+  return run;
 }
 
 async function tidyIfNeeded(store, opts) {
@@ -144,7 +159,7 @@ export async function runBatch(store, opts = {}) {
   const maxJobs = opts.maxJobs || Infinity;
   const tick = () => clock(opts.now);
   await resumeRunning(store);
-  let remoteBlocked = (await store.getMeta("remoteBlockedDay")) === todayKey(tick());
+  let remoteResumeAt = Number(await store.getMeta("remoteResumeAt")) || 0;
   let started = 0;
   const active = new Set();
 
@@ -158,17 +173,20 @@ export async function runBatch(store, opts = {}) {
         instrumental: job.instrumental,
       };
       let produced = null;
-      let useBrowser = remoteBlocked;
+      let useBrowser = remoteResumeAt > tick();
       if (!useBrowser) {
         try {
           produced = await opts.makeRemote(song, job);
         } catch (err) {
           const message = (err && (err.message || String(err))) || "remote engine failed";
           if ((err && err.quota) || isQuotaError(message)) {
-            remoteBlocked = true;
-            await store.setMeta("remoteBlockedDay", todayKey(tick()));
+            remoteResumeAt = (err && err.resumeAt) || (tick() + QUOTA_RECHECK_MS);
+            await store.setMeta("remoteResumeAt", remoteResumeAt);
             useBrowser = true;
-            if (opts.onRemoteBlocked) await opts.onRemoteBlocked(message);
+            if (opts.onRemoteBlocked) await opts.onRemoteBlocked(err);
+          } else if (err && err.busy) {
+            useBrowser = true;
+            if (opts.onRemoteBusy) await opts.onRemoteBusy(err);
           } else {
             job.status = "failed";
             job.error = message;

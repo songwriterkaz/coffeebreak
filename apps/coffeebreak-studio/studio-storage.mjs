@@ -7,11 +7,11 @@ export const PAGE_SIZE = 40;
 export const ROW_HEIGHT = 148;
 
 export const REMOTE_LIMIT_COPY =
-  "The remote ACE-Step engines have their own daily limit, often about one song a day on a free connection without a token. A Hugging Face token can raise that allowance, but these public servers will not make 12,000 remote-quality songs in a day. This batch uses the remote engine until that daily limit or a rate limit hits, then keeps going on the in-browser engine. In-browser songs are simple on-device arrangements, not remote-model songs. Each song is labelled with the engine that made it.";
+  "These free Spaces share one GPU allowance. A live check used about 3 seconds for a 10-second ACE-Step Jam song, and ACE-Step 1.5 asks for 180 seconds, so a full allowance is dozens of short Jam songs or about one 1.5 song. A free Hugging Face key raises the shared allowance to about 5 minutes. The public servers will not make 12,000 remote-quality songs in a day. When an allowance or a full queue hits, the batch tries the next Space, checks again about every 15 minutes, and keeps going on the in-browser engine. Each song is labelled with the engine that made it.";
 
 export const ENGINE_RATES = {
-  remoteFree: "about 1 song a day per internet connection",
-  remoteToken: "a larger allowance on the public servers, still well short of 12,000 remote-quality songs",
+  remoteFree: "about 3 seconds of shared GPU per 10-second ACE-Step Jam song, or one ACE-Step 1.5 song when 180 seconds are free. Not 12,000.",
+  remoteToken: "about 5 minutes of shared GPU a day with a free read key (Hugging Face's published free-account figure). Still one pool for every Space, not 12,000 remote-quality songs.",
   browser: "about 12,000 songs a day while this tab stays open, at on-device quality",
 };
 

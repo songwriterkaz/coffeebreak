@@ -14,7 +14,7 @@
   <img class="cup" src="../cb-logo.png" alt="Coffeebreak cup" width="84" height="84">
   <h1>☕ Coffeebreak Studio</h1>
   <p class="tag">Type a style and your lyrics. Get back a full song <b>with vocals</b>.</p>
-  <p class="small">The remote engine has its own daily limit, often about one song a day per internet connection without a token. A batch can keep going on the in-browser engine after that. 12,000 is the in-browser target, not a promise of 12,000 remote-quality songs.</p>
+  <p class="small">The free Spaces share one GPU allowance. A 10-second ACE-Step Jam song used about 3 seconds of it in a live check. ACE-Step 1.5 asks for 180 seconds. A free Hugging Face key raises the shared allowance to about 5 minutes. These servers will not make 12,000 remote-quality songs in a day.</p>
   <p class="free">Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com</p>
 </header>
 
@@ -58,13 +58,11 @@ Coffeebreak with a happy beat</textarea>
   <p id="status" class="status" role="status" aria-live="polite">Ready when you are.</p>
 
   <details class="adv">
-    <summary>Making lots of songs? (optional)</summary>
-    <p>The free music engine gives each internet connection a small daily allowance &mdash; often only <b>about one song a day</b> without a token. If it says the free allowance is used up,
-    you can make a free Hugging Face account, create a <b>read</b> token at
-    <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">huggingface.co/settings/tokens</a>, and paste it here for a bigger allowance.
-    It is saved only in this browser and sent only to Hugging Face. Public servers will not make 12,000 remote-quality songs in a day.</p>
+    <summary>Settings</summary>
+    <label for="token">Free Hugging Face key</label>
+    <p class="small">Create a free read key at <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">huggingface.co/settings/tokens</a>. It stays in this browser and is sent only to huggingface.co.</p>
     <input id="token" type="password" placeholder="hf_..." autocomplete="off">
-    <button id="saveToken" class="small" type="button">Save token</button> <button id="clearToken" class="small ghost" type="button">Remove</button>
+    <button id="saveToken" class="small" type="button">Save key</button> <button id="clearToken" class="small ghost" type="button">Remove</button>
   </details>
 </section>
 
@@ -73,6 +71,7 @@ Coffeebreak with a happy beat</textarea>
   <p id="remoteLimit" class="honest"></p>
   <ul id="engineRates"></ul>
   <p id="todayCount" class="today" role="status" aria-live="polite">Songs made today: 0 / 12,000</p>
+  <ul id="engineToday"></ul>
   <p id="remotePause" class="status err" hidden></p>
   <button id="tryRemote" class="small ghost" type="button" hidden>Try the remote engine again</button>
 

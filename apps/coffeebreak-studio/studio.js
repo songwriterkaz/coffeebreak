@@ -1,4 +1,4 @@
-import { makeSong, isQuotaError } from "./studio-core.js";
+import { makeSong, isQuotaError, formatResume, allowanceStatus, QUOTA_RECHECK_MS } from "./studio-core.js";
 import { mixToWavBlob, wavFilename, wavProgressText, WAV_DONE_TEXT, WAV_FAIL_TEXT, WAV_EMPTY_TEXT } from "./wav-export.mjs";
 import {
   DAILY_TARGET, ENGINE_RATES, KEEP_DEFAULT, MAX_BATCH, PAGE_SIZE, REMOTE_LIMIT_COPY, ROW_HEIGHT,
@@ -170,6 +170,14 @@ $("dlWav").onclick = async function () {
 };
 
 async function toBlob(url) {
+  if (typeof url === "string" && url.startsWith("data:")) {
+    const match = url.match(/^data:([^;,]+)?;base64,(.+)$/);
+    if (!match) throw new Error("The music engine sent an unreadable song.");
+    const bin = atob(match[2]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: match[1] || "audio/wav" });
+  }
   const r = await fetch(url);
   if (!r.ok) throw new Error("download failed " + r.status);
   return r.blob();
@@ -189,11 +197,20 @@ async function makeRemote(song, onStatus) {
   if (CBTEST) {
     const err = new Error("ZeroGPU quota exceeded");
     err.quota = true;
+    err.resumeAt = Date.now() + QUOTA_RECHECK_MS;
     throw err;
   }
   const mod = await loadClient();
   const token = localStorage.getItem(TOKEN_KEY) || "";
-  const res = await makeSong(mod.Client, song, onStatus || (() => {}), token);
+  const pool = (await store.getMeta("enginePool")) || { cursor: 0, blocks: {} };
+  let res;
+  try {
+    res = await makeSong(mod.Client, song, onStatus || (() => {}), token, undefined, pool);
+  } catch (err) {
+    if (err && err.pool) await store.setMeta("enginePool", err.pool);
+    throw err;
+  }
+  if (res.pool) await store.setMeta("enginePool", res.pool);
   let blob = await toBlob(res.url);
   if (cleanOn() && window.CBCleanVocal && typeof window.CBCleanVocal.polishSongBlob === "function") {
     try { blob = await window.CBCleanVocal.polishSongBlob(blob); } catch (e) { /* keep the engine audio */ }
@@ -257,14 +274,29 @@ async function refreshStorage() {
 async function refreshToday() {
   const n = shownToday(await store.getMeta("madeDay"), Date.now());
   $("todayCount").textContent = "Songs made today: " + n + " / " + DAILY_TARGET.toLocaleString("en-US");
+  const counts = await store.getMeta("engineCounts");
+  const list = $("engineToday");
+  list.replaceChildren();
+  const today = counts && counts.key === todayKey(Date.now()) ? counts.counts : null;
+  if (!today) return;
+  Object.keys(today).sort().forEach((name) => {
+    const li = document.createElement("li");
+    li.textContent = name + ": " + today[name] + " today";
+    list.appendChild(li);
+  });
+}
+
+function resumeLabel(ts) {
+  return formatResume(ts || Date.now() + QUOTA_RECHECK_MS, Date.now());
 }
 
 async function renderRemoteNote() {
-  const blocked = (await store.getMeta("remoteBlockedDay")) === todayKey(Date.now());
+  const resumeAt = Number(await store.getMeta("remoteResumeAt")) || 0;
+  const blocked = resumeAt > Date.now();
   $("remotePause").hidden = !blocked;
   $("tryRemote").hidden = !blocked;
   $("remotePause").textContent = blocked
-    ? "Remote engine paused for today after its daily limit or a rate limit. New songs use the in-browser engine until you try the remote engine again."
+    ? allowanceStatus(resumeLabel(resumeAt)) + " Until that check, new songs use the in-browser engine."
     : "";
 }
 
@@ -388,9 +420,12 @@ function ensureBatch() {
     shouldStop: () => stopRequested,
     makeRemote: (song) => makeRemote(song, (message) => setBatchStatus(message, "busy")),
     makeBrowser,
-    onRemoteBlocked: async () => {
-      setBatchStatus("Remote daily limit or rate limit hit. The rest of this batch uses the in-browser engine.", "err");
+    onRemoteBlocked: async (err) => {
+      setBatchStatus(allowanceStatus(resumeLabel(err && (err.displayAt || err.resumeAt))) + " Until that check, songs use the in-browser engine.", "err");
       await renderRemoteNote();
+    },
+    onRemoteBusy: async () => {
+      setBatchStatus("Busy (retrying). The free Spaces' queues are full, so this song uses the in-browser engine.", "err");
     },
     onTidyWait: async () => {
       setBatchStatus("Paused so you can export older songs before they are removed.");
@@ -430,25 +465,28 @@ $("go").onclick = async () => {
   setStatus("Starting...", "busy");
   try {
     await requestPersistentStorage(navigator.storage).catch(() => {});
-    const blocked = (await store.getMeta("remoteBlockedDay")) === todayKey(Date.now());
+    const resumeAt = Number(await store.getMeta("remoteResumeAt")) || 0;
     let produced;
-    if (!blocked) {
+    if (resumeAt <= Date.now()) {
       try {
-        setStatus("Starting the remote music engine...", "busy");
+        setStatus("Working. Starting a free music Space.", "busy");
         produced = await makeRemote(song, (message) => setStatus(message, "busy"));
       } catch (err) {
         const message = (err && (err.message || String(err))) || "";
         if ((err && err.quota) || isQuotaError(message)) {
-          await store.setMeta("remoteBlockedDay", todayKey(Date.now()));
-          setStatus("The remote daily limit or a rate limit was hit, so this song is being made with the in-browser engine.", "busy");
+          await store.setMeta("remoteResumeAt", (err && err.resumeAt) || Date.now() + QUOTA_RECHECK_MS);
+          setStatus(allowanceStatus(resumeLabel(err && (err.displayAt || err.resumeAt))) + " This song uses the in-browser engine.", "busy");
           produced = await makeBrowser(song);
           await renderRemoteNote();
+        } else if (err && err.busy) {
+          setStatus("Busy (retrying). The free Spaces' queues are full, so this song uses the in-browser engine.", "busy");
+          produced = await makeBrowser(song);
         } else {
           throw err;
         }
       }
     } else {
-      setStatus("Remote engine is paused today. Making this song with the in-browser engine.", "busy");
+      setStatus(allowanceStatus(resumeLabel(resumeAt)) + " This song uses the in-browser engine.", "busy");
       produced = await makeBrowser(song);
     }
     const id = "s" + Date.now();
@@ -508,9 +546,10 @@ $("batchStop").onclick = () => {
 
 $("tryRemote").onclick = async () => {
   await booted;
-  await store.setMeta("remoteBlockedDay", "");
+  await store.setMeta("remoteResumeAt", 0);
+  await store.setMeta("enginePool", { cursor: 0, blocks: {} });
   await renderRemoteNote();
-  setBatchStatus("The remote engine will be tried again. If its daily limit is still used up, songs return to the in-browser engine.");
+  setBatchStatus("Working. The free Spaces will be tried again. A full queue retries on its own. An allowance check is about every 15 minutes.");
 };
 
 $("keepN").onchange = async () => {

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import { isQuotaError } from './studio-core.js';
+import { isQuotaError, isQueueFullError, makeSong, planEngineWait, QUOTA_RECHECK_MS, allowanceStatus } from './studio-core.js';
 
 const require = createRequire(import.meta.url);
 const clean = require('../../shared/clean-vocal.js');
@@ -16,6 +16,72 @@ test('a rate limit is the same kind of stop as a daily quota', () => {
   assert.equal(isQuotaError('HTTP 429 too many requests'), true);
   assert.equal(isQuotaError('rate limit reached'), true);
   assert.equal(isQuotaError('the engine is warming up'), false);
+  assert.equal(isQuotaError('The queue is full.'), false);
+  assert.equal(isQueueFullError('The queue is full.'), true);
+});
+
+function songEvents(events) {
+  return {
+    async *[Symbol.asyncIterator]() {
+      for (const event of events) yield event;
+    },
+    cancel() {},
+  };
+}
+
+test('a full queue moves to the next Space and a quota recheck is about 15 minutes', async () => {
+  const seen = [];
+  const client = {
+    async connect(id) {
+      seen.push(id);
+      return {
+        submit() {
+          if (id === 'a') return songEvents([{ type: 'status', stage: 'error', message: 'The queue is full.' }]);
+          return songEvents([{ type: 'data', data: ['https://example.com/song.mp3'] }]);
+        },
+      };
+    },
+  };
+  const song = { style: 'pop', lyrics: 'la', duration: 10, lang: 'en' };
+  const made = await makeSong(client, song, () => {}, '', [
+    { id: 'a', name: 'Engine A', kind: 'jam' },
+    { id: 'b', name: 'Engine B', kind: 'jam' },
+  ], { cursor: 0, blocks: {}, sleep: async () => {} });
+  assert.deepEqual(seen, ['a', 'b']);
+  assert.equal(made.backend, 'Engine B');
+  assert.equal(made.pool.blocks.a.kind, 'queue');
+  const quotaPlan = planEngineWait('quota', 'Try again in 01:02:03.', 1_000_000, 0);
+  assert.equal(quotaPlan.until - 1_000_000, QUOTA_RECHECK_MS);
+  assert.equal(quotaPlan.displayAt - 1_000_000, (1 * 3600 + 2 * 60 + 3) * 1000);
+  assert.equal(allowanceStatus('6:13 pm'), 'Allowance used up (resumes about 6:13 pm).');
+});
+
+test('when every Space is out of allowance the pool is tried before the browser', async () => {
+  const seen = [];
+  const client = {
+    async connect(id) {
+      seen.push(id);
+      return {
+        submit() {
+          return songEvents([{ type: 'status', stage: 'error', message: 'You have exceeded your ZeroGPU quota. Try again in 23:00:00.' }]);
+        },
+      };
+    },
+  };
+  await assert.rejects(
+    () => makeSong(client, { style: 'pop', lyrics: 'la', duration: 10, lang: 'en' }, () => {}, '', [
+      { id: 'a', name: 'Engine A', kind: 'jam' },
+      { id: 'b', name: 'Engine B', kind: 'jam' },
+    ], { cursor: 0, blocks: {}, sleep: async () => {} }),
+    (err) => {
+      assert.equal(err.quota, true);
+      assert.match(err.message, /Allowance used up \(resumes about /);
+      assert.ok(err.resumeAt - Date.now() <= QUOTA_RECHECK_MS + 1000);
+      assert.ok(err.displayAt - Date.now() > 20 * 60 * 60 * 1000);
+      return true;
+    }
+  );
+  assert.deepEqual(seen, ['a', 'b']);
 });
 
 test('audio is stored as a compressed blob and unpacks to the same bytes', async () => {
@@ -225,13 +291,25 @@ test('clean up removes weights, temp audio, failed songs, empty songs and duplic
   assert.match(storage.formatBytes(report.freed), /B|KB/);
 });
 
+test('each engine keeps its own today count', async () => {
+  const store = storage.createMemoryStore();
+  const now = Date.now();
+  await batch.noteEngineMade(store, 'ACE-Step Jam', now);
+  await batch.noteEngineMade(store, 'ACE-Step Jam', now);
+  await batch.noteEngineMade(store, 'DiffRhythm 2', now);
+  const counts = await store.getMeta('engineCounts');
+  assert.equal(counts.counts['ACE-Step Jam'], 2);
+  assert.equal(counts.counts['DiffRhythm 2'], 1);
+});
+
 test('the page tells the truth about the remote daily limit', () => {
   assert.match(storage.REMOTE_LIMIT_COPY, /12,000/);
   assert.match(storage.REMOTE_LIMIT_COPY, /in-browser/i);
   assert.match(storage.REMOTE_LIMIT_COPY, /will not make 12,000 remote-quality songs/i);
-  assert.match(storage.REMOTE_LIMIT_COPY, /one song a day|daily limit/i);
+  assert.match(storage.REMOTE_LIMIT_COPY, /15 minutes/);
   assert.match(storage.ENGINE_RATES.browser, /12,000/);
-  assert.match(storage.ENGINE_RATES.remoteFree, /1 song a day/);
+  assert.match(storage.ENGINE_RATES.remoteFree, /3 seconds/);
+  assert.match(storage.ENGINE_RATES.remoteToken, /5 minutes/);
   const html = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
   assert.match(html, /Pay by PayID \(Teachers Mutual Bank\): darkokaz@gmx.com/);
   assert.match(html, /cb-logo\.png/);
