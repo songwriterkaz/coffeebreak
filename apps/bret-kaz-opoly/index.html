@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff4f9a">
+<meta name="description" content="Bret and Kaz Opoly, a small birthday track game by Karen O'Brien. Kaz collects hearts and meets Bret at Birthday Palace.">
+<title>Bret and Kaz Opoly</title>
+<link rel="icon" href="../cb-logo.png">
+<style>
+:root { --ink:#4a1030; --pink:#ff4f9a; --deep:#d6336c; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.45 system-ui, Segoe UI, sans-serif; color: var(--ink); background: linear-gradient(165deg, #ffe0ef, #f4e9ff 48%, #e8f6ea); }
+a { color: var(--deep); }
+header.top, .layout, footer { width: min(1100px, calc(100% - 20px)); margin: 0 auto; }
+header.top { display: flex; gap: 12px; align-items: center; padding: 14px 0 6px; }
+header.top img { width: 72px; height: auto; background: #fff; border-radius: 12px; }
+header.top h1 { margin: 0; font-size: 1.45rem; color: var(--deep); }
+header.top p { margin: 2px 0 0; font-size: .92rem; }
+.rules { background: #fff; border-radius: 14px; padding: 10px 12px; margin: 8px 0 12px; box-shadow: 0 4px 16px #ff69b422; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 12px; align-items: start; padding-bottom: 18px; }
+.board { display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "s0 s1 s2 s3" "s7 s6 s5 s4" "s8 s9 s10 s10"; }
+.space { grid-area: var(--area); background: #fff; border: 2px solid var(--tint); border-radius: 14px; padding: 8px; min-height: 104px; box-shadow: 0 3px 0 #4a103014; }
+.space.on { box-shadow: 0 0 0 3px var(--pink); }
+.space .num { font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.space strong { display: block; font-size: .95rem; }
+.space .blurb { margin: 3px 0 6px; font-size: .78rem; color: #7a3a58; }
+.tokens { display: flex; flex-wrap: wrap; gap: 4px; min-height: 26px; }
+.token { display: inline-flex; align-items: center; gap: 3px; border-radius: 999px; padding: 1px 7px 1px 3px; font-size: .75rem; font-weight: 800; }
+.token.kaz { background: var(--pink); color: #fff; }
+.token.bret { background: #2a2208; color: #f6e27a; }
+.token svg { display: block; }
+.panel { background: #fff; border-radius: 16px; padding: 12px; box-shadow: 0 4px 16px #ff69b422; }
+.hearts { font-weight: 800; margin: 0 0 8px; }
+.die { width: 72px; height: 72px; margin: 4px auto 8px; border-radius: 14px; border: 3px solid var(--deep); display: grid; place-items: center; font: 800 32px/1 system-ui, sans-serif; background: #fff7fb; }
+.die.spin { animation: tumble .7s linear; }
+@keyframes tumble { 50% { transform: rotate(180deg) scale(1.06); } 100% { transform: rotate(360deg); } }
+button { font: 700 16px/1.2 system-ui, sans-serif; border: 0; border-radius: 999px; padding: 10px 14px; background: var(--deep); color: #fff; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+button.ghost { background: #ffe0ef; color: var(--ink); }
+.row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.row button { flex: 1; }
+button[aria-pressed="true"] { outline: 3px solid var(--pink); }
+#status { min-height: 2.6em; margin: 8px 0; font-size: .92rem; }
+#log { max-height: 240px; overflow: auto; margin: 0; padding-left: 18px; font-size: .85rem; }
+#log li { margin: 0 0 6px; }
+#prompt, #celebrate { position: fixed; inset: 0; z-index: 100000; background: #4a1030cc; display: flex; align-items: center; justify-content: center; padding: 16px; }
+#prompt[hidden], #celebrate[hidden] { display: none; }
+.card { background: #fff; color: var(--ink); border-radius: 18px; padding: 16px; max-width: 420px; width: 100%; text-align: center; position: relative; }
+.card h2 { margin: 0 0 8px; color: var(--deep); }
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: 18px; }
+.confetti i { position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px; animation: fall 2.6s linear infinite; }
+@keyframes fall { to { transform: translateY(70vh) rotate(200deg); } }
+footer { padding: 8px 0 28px; font-size: .86rem; text-align: center; }
+footer img { width: 120px; height: auto; background: #fff; border-radius: 12px; }
+.pay { background: #fff0f6; border-radius: 14px; padding: 10px 12px; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  .panel { position: sticky; bottom: 8px; z-index: 4; }
+  .board { grid-template-columns: 1fr 1fr; grid-template-areas: "s0 s1" "s3 s2" "s4 s5" "s7 s6" "s8 s9" "s10 s10"; }
+  header.top img { width: 52px; }
+  header.top h1 { font-size: 1.2rem; }
+  #log { max-height: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .die.spin, .confetti i { animation: none; }
+}
+</style>
+<script id="cb-pages-bar-script" src="../../pages/cb-pages-bar.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <img src="../cb-logo.png" alt="Coffeebreak logo" width="72">
+  <div>
+    <h1>Bret and Kaz Opoly</h1>
+    <p>A little birthday track by Karen O'Brien. Kaz is in pink. Bret waits in a top hat.</p>
+  </div>
+</header>
+<main class="layout">
+  <div>
+    <p class="rules">Roll a die from 1 to 6 and move. Spaces pay hearts, a song, a biscuit break, or a step back. Reach Birthday Palace with 5 or more hearts and the birthday begins. With fewer than 5, you loop back around from GO and keep collecting. One player: you are Kaz. Two players: Bret rolls too.</p>
+    <div class="board" id="board" aria-label="Track"></div>
+  </div>
+  <aside class="panel">
+    <p class="hearts" id="hearts"></p>
+    <div class="die" id="die" aria-live="polite" aria-label="Die">1</div>
+    <button type="button" id="roll">Roll</button>
+    <div class="row">
+      <button type="button" class="ghost" id="one" aria-pressed="true">One player</button>
+      <button type="button" class="ghost" id="two" aria-pressed="false">Two players</button>
+    </div>
+    <div class="row">
+      <button type="button" class="ghost" id="sound">Sound on</button>
+      <button type="button" class="ghost" id="again">New game</button>
+    </div>
+    <p id="status"></p>
+    <h2>Turn log</h2>
+    <ol id="log" aria-live="polite"></ol>
+  </aside>
+</main>
+<div id="prompt" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="promptText">
+    <p id="promptText"></p>
+    <button type="button" id="promptOk">I have sung</button>
+  </div>
+</div>
+<div id="celebrate" hidden>
+  <div class="card">
+    <div class="confetti" id="confetti"></div>
+    <h2>Happy birthday, Bret</h2>
+    <p id="winText"></p>
+    <button type="button" id="winAgain">Play again</button>
+  </div>
+</div>
+<footer>
+  <p><img src="../cb-logo.png" alt="Coffeebreak logo" width="120"></p>
+  <p><a href="../../">Back to the Coffeebreak hub</a></p>
+  <p class="pay"><b>&#9749; Free to use &mdash; tip if you like:</b> PayID <b>darkokaz@gmx.com</b> (Teachers Mutual Bank). Put the app name in the reference.</p>
+  <p>&copy; Karen O'Brien (Coffeebreak). Karen keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical products they bought, but may not copy them or make their own versions. Karen claims no ownership of any third-party brands named here, which belong to their owners and are used only to describe items.</p>
+  <p>Disclaimer: Provided as is for personal and entertainment use. It is not professional, medical, legal or financial advice. Coffeebreak and app names are trademarks of Karen O'Brien.</p>
+  <p>AI disclosure: AI tools helped build this game. The words are by Karen O'Brien (Coffeebreak).</p>
+  <p>Made in Newcastle NSW by Coffeebreak. Supporting the future with <a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla</a> and <a href="https://www.starlink.com" target="_blank" rel="noopener">Starlink</a>.</p>
+</footer>
+<script>
+(function () {
+  var SPACES = [
+    { name: 'GO', blurb: 'Start. Collect a kiss.', kind: 'go', tint: '#e2b340' },
+    { name: 'Kiss Avenue', blurb: 'Collect 1 heart.', kind: 'heart', n: 1, tint: '#ff8fb8' },
+    { name: 'Tea Party Lane', blurb: 'Sing a song.', kind: 'song', tint: '#7dae78' },
+    { name: 'Cheshire Cat', blurb: 'Go back 2 spaces.', kind: 'back', tint: '#8d74c4' },
+    { name: 'Grateful Street', blurb: 'Collect 2 hearts.', kind: 'heart', n: 2, tint: '#e08a4f' },
+    { name: 'Biscuit Boulevard', blurb: 'Eat a biscuit and take a break.', kind: 'skip', tint: '#c4a574' },
+    { name: 'Detective Kaz Square', blurb: 'You are being careful. Collect 1 heart.', kind: 'heart', n: 1, tint: '#5d7eaa' },
+    { name: 'Honky-Tonk Highway', blurb: 'Vocals from scratch. Collect 3 hearts.', kind: 'honky', n: 3, tint: '#d4564e' },
+    { name: 'Mad Hatter Tax', blurb: 'Pay 1 heart.', kind: 'tax', tint: '#a34b86' },
+    { name: 'Sleepy Lane', blurb: 'Night, birthday boy. Rest here.', kind: 'rest', tint: '#5c6494' },
+    { name: 'Birthday Palace', blurb: 'The finish.', kind: 'finish', tint: '#d4af37' }
+  ];
+  var RABBIT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><ellipse cx="7" cy="6" rx="2.2" ry="4.2" fill="#fff"/><ellipse cx="17" cy="6" rx="2.2" ry="4.2" fill="#fff"/><circle cx="12" cy="14" r="7" fill="#fff"/><circle cx="9.5" cy="13.2" r="1" fill="#4a1030"/><circle cx="14.5" cy="13.2" r="1" fill="#4a1030"/></svg>';
+  var HAT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="3" width="8" height="8" rx="1" fill="#f6e27a"/><path d="M4 12 h16 v3 h-16 z" fill="#f6e27a"/><circle cx="12" cy="19" r="3" fill="#f6e27a"/></svg>';
+  var state, epoch = 0, rolls = [], logLines = [], audio, muted = false;
+
+  function $(id) { return document.getElementById(id); }
+  function wait(ms) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ms = Math.min(ms, 30);
+    return new Promise(function (r) { setTimeout(r, ms); });
+  }
+  function player() { return state[state.turn]; }
+  function log(text) { logLines.unshift(text); if (logLines.length > 40) logLines.pop(); }
+  function word(n) { return n === 1 ? '1 heart' : n + ' hearts'; }
+
+  function buildBoard() {
+    var board = $('board');
+    SPACES.forEach(function (s, i) {
+      var el = document.createElement('article');
+      el.className = 'space';
+      el.id = 'sp' + i;
+      el.style.setProperty('--area', 's' + i);
+      el.style.setProperty('--tint', s.tint);
+      el.innerHTML = '<div class="num">' + (i === 0 ? 'GO' : String(i)) + '</div><strong></strong><p class="blurb"></p><div class="tokens"></div>';
+      el.querySelector('strong').textContent = s.name;
+      el.querySelector('.blurb').textContent = s.blurb;
+      board.appendChild(el);
+    });
+  }
+
+  function token(kind) {
+    var el = document.createElement('span');
+    el.className = 'token ' + kind;
+    el.innerHTML = (kind === 'kaz' ? RABBIT : HAT) + (kind === 'kaz' ? 'Kaz' : 'Bret');
+    return el;
+  }
+
+  function render() {
+    var k = state.kaz, b = state.bret;
+    $('hearts').textContent = state.two
+      ? 'Kaz: ' + k.hearts + ' of 5 hearts, ' + k.kisses + ' kisses. Bret: ' + b.hearts + ' of 5 hearts, ' + b.kisses + ' kisses.'
+      : 'Kaz: ' + k.hearts + ' of 5 hearts. Kisses: ' + k.kisses + '.';
+    var p = player();
+    var status = state.over
+      ? 'The birthday has begun.'
+      : (p.skip ? p.name + ' is on a biscuit break.' : (state.two ? p.name + ' to roll.' : 'Kaz to roll. Bret is waiting at the palace.'));
+    $('status').textContent = status;
+    var roll = $('roll');
+    roll.disabled = state.busy || state.over;
+    roll.textContent = state.busy ? 'Rolling' : (p.skip && !state.over ? 'Biscuit break' : 'Roll');
+    $('one').setAttribute('aria-pressed', state.two ? 'false' : 'true');
+    $('two').setAttribute('aria-pressed', state.two ? 'true' : 'false');
+    $('log').innerHTML = '';
+    logLines.forEach(function (line) {
+      var li = document.createElement('li');
+      li.textContent = line;
+      $('log').appendChild(li);
+    });
+    SPACES.forEach(function (_, i) {
+      var el = $('sp' + i);
+      var here = !state.over && p.pos === i;
+      el.classList.toggle('on', here);
+      var box = el.querySelector('.tokens');
+      box.innerHTML = '';
+      if (k.pos === i) box.appendChild(token('kaz'));
+      if (b.pos === i) box.appendChild(token('bret'));
+    });
+  }
+
+  function reset(two) {
+    epoch += 1;
+    state = {
+      two: !!two,
+      turn: 'kaz',
+      busy: false,
+      over: false,
+      kaz: { name: 'Kaz', pos: 0, hearts: 0, kisses: 1, skip: false },
+      bret: { name: 'Bret', pos: two ? 0 : 10, hearts: 0, kisses: two ? 1 : 0, skip: false }
+    };
+    logLines = [];
+    $('prompt').hidden = true;
+    $('celebrate').hidden = true;
+    $('die').textContent = '1';
+    if (two) log('Kaz and Bret start on GO and each collect a kiss. First to the palace with 5 hearts wins.');
+    else log('Kaz starts on GO and collects a kiss. Bret waits at Birthday Palace in his top hat.');
+    render();
+  }
+
+  function advance() {
+    if (state.two) state.turn = state.turn === 'kaz' ? 'bret' : 'kaz';
+  }
+
+  function tune(notes) {
+    if (muted) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!audio) audio = new AC();
+      if (audio.state === 'suspended') audio.resume();
+      var t = audio.currentTime + 0.04;
+      notes.forEach(function (n) {
+        var o = audio.createOscillator();
+        var g = audio.createGain();
+        o.type = 'triangle';
+        o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + n[1]);
+        o.connect(g); g.connect(audio.destination);
+        o.start(t); o.stop(t + n[1] + 0.02);
+        t += n[1];
+      });
+    } catch (e) {}
+  }
+
+  function ask(text) {
+    return new Promise(function (resolve) {
+      $('promptText').textContent = text;
+      $('prompt').hidden = false;
+      $('promptOk').onclick = function () {
+        $('prompt').hidden = true;
+        resolve();
+      };
+    });
+  }
+
+  function celebrate(p) {
+    state.over = true;
+    var n = p.hearts;
+    $('winText').textContent = p.name === 'Kaz'
+      ? 'Kaz reaches Birthday Palace with ' + n + ' hearts. Bret lifts his top hat. Happy birthday, Bret.'
+      : 'Bret reaches Birthday Palace with ' + n + ' hearts. Happy birthday, Bret.';
+    var box = $('confetti');
+    if (!box.childElementCount) {
+      var colours = ['#ff4f9a', '#ffd166', '#b497d6', '#fff', '#7dae78'];
+      for (var i = 0; i < 18; i++) {
+        var bit = document.createElement('i');
+        bit.style.left = (i * 5.5) + '%';
+        bit.style.background = colours[i % colours.length];
+        bit.style.animationDelay = (i % 6) * 0.15 + 's';
+        box.appendChild(bit);
+      }
+    }
+    $('celebrate').hidden = false;
+    log(p.name + ' wins the birthday with ' + word(n) + '.');
+  }
+
+  async function hop(p, pos) {
+    p.pos = pos;
+    render();
+    await wait(260);
+    if (pos === 0) {
+      p.kisses += 1;
+      log(p.name + ' collects a kiss on the cheek at GO.');
+      render();
+    }
+  }
+
+  async function land(p) {
+    var s = SPACES[p.pos];
+    if (s.kind === 'heart') {
+      p.hearts += s.n;
+      log(p.name + ' collects ' + word(s.n) + ' on ' + s.name + '.');
+    } else if (s.kind === 'song') {
+      tune([[523, 0.22], [659, 0.22], [784, 0.28], [659, 0.22], [523, 0.36]]);
+      await ask('Tea Party Lane. Sing a short song for the table. A happy birthday line is perfect.');
+      log(p.name + ' sings a little song on Tea Party Lane.');
+    } else if (s.kind === 'honky') {
+      tune([[392, 0.16], [494, 0.16], [587, 0.16], [784, 0.28], [587, 0.16], [494, 0.24]]);
+      await ask('Honky-Tonk Highway. Sing a line from scratch, in any words you like.');
+      p.hearts += s.n;
+      log(p.name + ' sings from scratch on Honky-Tonk Highway and collects ' + word(s.n) + '.');
+    } else if (s.kind === 'back') {
+      log(p.name + ' meets the Cheshire Cat and goes back 2 spaces.');
+      await hop(p, (p.pos + 11 - 2) % 11);
+      await land(p);
+    } else if (s.kind === 'skip') {
+      p.skip = true;
+      log(p.name + ' eats a biscuit on Biscuit Boulevard and will sit out the next turn.');
+    } else if (s.kind === 'tax') {
+      if (p.hearts > 0) {
+        p.hearts -= 1;
+        log(p.name + ' pays 1 heart for Mad Hatter Tax.');
+      } else log(p.name + ' has no heart for Mad Hatter Tax, so the Hatter lets it pass.');
+    } else if (s.kind === 'rest') {
+      log(p.name + ' rests on Sleepy Lane. Night, birthday boy.');
+    }
+    render();
+  }
+
+  async function travel(p, steps) {
+    for (var i = 0; i < steps; i++) {
+      var next = (p.pos + 1) % 11;
+      if (next === 10) {
+        await hop(p, 10);
+        if (p.hearts >= 5) {
+          celebrate(p);
+          return 'win';
+        }
+        log(p.name + ' reaches Birthday Palace with ' + p.hearts + ' hearts, so the path loops on from GO.');
+        if (i === steps - 1) {
+          await hop(p, 0);
+          await land(p);
+          return 'ok';
+        }
+        continue;
+      }
+      await hop(p, next);
+    }
+    await land(p);
+    return 'ok';
+  }
+
+  async function spin() {
+    var n = rolls.length ? rolls.shift() : 1 + Math.floor(Math.random() * 6);
+    var die = $('die');
+    die.classList.add('spin');
+    for (var i = 0; i < 8; i++) {
+      die.textContent = String(1 + Math.floor(Math.random() * 6));
+      await wait(70);
+    }
+    die.textContent = String(n);
+    die.classList.remove('spin');
+    return n;
+  }
+
+  async function onRoll() {
+    if (state.busy || state.over) return;
+    var stamp = epoch;
+    var p = player();
+    if (p.skip) {
+      p.skip = false;
+      log(p.name + ' sits out this turn with a biscuit.');
+      advance();
+      render();
+      return;
+    }
+    state.busy = true;
+    render();
+    var n = await spin();
+    if (stamp !== epoch) return;
+    log(p.name + ' rolls a ' + n + '.');
+    var result = await travel(p, n);
+    if (stamp !== epoch) return;
+    state.busy = false;
+    if (result !== 'win') advance();
+    render();
+  }
+
+  buildBoard();
+  reset(false);
+  $('roll').onclick = onRoll;
+  $('one').onclick = function () { if (!state.busy) reset(false); };
+  $('two').onclick = function () { if (!state.busy) reset(true); };
+  $('again').onclick = function () { reset(state.two); };
+  $('winAgain').onclick = function () { reset(state.two); };
+  $('sound').onclick = function () {
+    muted = !muted;
+    $('sound').textContent = muted ? 'Sound off' : 'Sound on';
+    $('sound').setAttribute('aria-pressed', muted ? 'true' : 'false');
+  };
+  window.BKO = {
+    queue: function (list) { rolls = list.slice(); },
+    roll: onRoll,
+    reset: reset
+  };
+})();
+</script>
+</body>
+</html>
