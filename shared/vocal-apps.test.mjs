@@ -40,9 +40,12 @@ const PAGES = [
   '/apps/kids-singing-school/index.html',
 ];
 
-test('twelve thousand vocal presets and the shared sound default to natural', () => {
+test('twelve thousand vocal presets and the shared sound default to Karen\'s voice', () => {
   assert.equal(vocals.COUNT, 12000);
-  assert.equal(sound.get(), 'natural');
+  assert.equal(sound.get(), 'karen');
+  assert.equal(sound.SOUNDS.karen.label, "Karen's voice");
+  assert.equal(sound.SOUNDS.original.label, 'Original demo sound');
+  assert.equal(sound.SOUNDS.honky.label, 'Honky tonk');
   const bright = sound.SOUNDS.bright;
   assert.ok(bright.presenceDb > 2);
   assert.ok(sound.SOUNDS.warm.lowDb > 1);

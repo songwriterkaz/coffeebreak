@@ -46,14 +46,31 @@ export function renderSong(song, opts = {}) {
       const freq = root * Math.pow(2, chord[(bar + k) % chord.length] / 12);
       sample += Math.sin(2 * Math.PI * freq * t) * 0.055;
     }
-    if (sing && words.length) {
-      const word = words[Math.floor(t / step) % words.length];
-      const degree = (word.charCodeAt(0) + word.length) % scale.length;
-      const freq = root * 2 * Math.pow(2, scale[degree] / 12);
-      const env = Math.sin(Math.PI * ((t % step) / step));
-      sample += Math.sin(2 * Math.PI * freq * t) * env * 0.24;
-    }
     mono[i] = clamp(sample);
+  }
+  const vocalId = (opts && opts.vocal) || "karen";
+  if (sing && words.length && vocalId === "karen") {
+    const karen = typeof globalThis !== "undefined" ? globalThis.CBKarenVoice : null;
+    if (karen && typeof karen.sing === "function" && typeof karen.decodeMono === "function") {
+      const notes = words.map(function (word, i) {
+        const degree = (word.charCodeAt(0) + word.length) % scale.length;
+        const freq = root * 2 * Math.pow(2, scale[degree] / 12);
+        const midi = Math.round(69 + 12 * Math.log(freq / 440) / Math.LN2);
+        return { w: word, p: midi, t: i * step, d: step * 0.9 };
+      });
+      try {
+        const wav = karen.sing({ notes: notes, seconds: seconds });
+        const dec = karen.decodeMono(wav);
+        for (let i = 0; i < frames; i++) {
+          const src = i * dec.sampleRate / sr;
+          const a = src | 0;
+          const frac = src - a;
+          const s0 = dec.samples[a] || 0;
+          const s1 = dec.samples[Math.min(dec.samples.length - 1, a + 1)] || 0;
+          mono[i] = clamp(mono[i] + (s0 * (1 - frac) + s1 * frac) * 0.9);
+        }
+      } catch (e) { /* backing still plays if the sample is missing */ }
+    }
   }
   const right = new Float32Array(frames);
   const delay = Math.max(1, Math.floor(sr * 0.012));
