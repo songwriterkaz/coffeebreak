@@ -914,7 +914,7 @@ apps/coffeebreak-pool-snacks/icon-192.png -> apps/coffeebreak-pool/icon-192.png
 apps/coffeebreak-pool-snacks/icon-512.png -> apps/coffeebreak-pool/icon-512.png
 apps/coffeebreak-pool-snacks/logo.png -> song-maker/logo.png
 apps/coffeebreak-pool/logo.png -> song-maker/logo.png
-apps/coffeebreak-tok/cb-logo.png -> apps/cb-logo.png
+apps/coffeebreak/cb-logo.png -> apps/cb-logo.png
 apps/coffeebreaks-bakery/cb-earnings.js -> shoes/cb-earnings.js
 apps/coffeebreaks-bakery/cb-logo.jpg -> shoes/cb-logo.jpg
 apps/coffeebreaks-bakery/cb-order.js -> apps/movies/cb-order.js

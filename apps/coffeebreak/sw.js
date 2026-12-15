@@ -30,7 +30,7 @@ self.addEventListener('fetch', function (event) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.indexOf('/apps/coffeebreak-tok/') === -1 && url.pathname.indexOf('/coffeebreak-tok/') === -1) return;
+  if (url.pathname.indexOf('/apps/coffeebreak/') === -1) return;
   event.respondWith(fetch(req).then(function (res) {
     var copy = res.clone();
     caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
