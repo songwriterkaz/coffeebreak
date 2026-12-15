@@ -1098,7 +1098,7 @@
             const voice = typ === 'vfric' ? vf * env * 0.16 : 0;
             mono[o] += voice + noise * env;
           } else {
-            mono[o] += y * env * 0.2;
+            mono[o] += y * env * 0.62;
           }
         } else {
           if (typ === 'fric' && seg.ph === 'HH' && seg.restBreath) {

@@ -1,5 +1,5 @@
 /* Coffeebreak Vocal Studio Simple - lyrics, create, playback, and download.
-   Default singing voice is Twirling Bean. Voice 2, the clear studio voice, baritone voices, Country Lisp Honky Tonk, and Speak stay available. */
+   Default singing voice is Honky tonk. Voice 2, the clear studio voice, baritone voices, Twirling Bean, and Speak stay available. Original demo sound is selected from the shared Vocal sound control. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var PAY_LABEL = 'Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com';
@@ -29,18 +29,22 @@
 
   function selectedVoiceId() {
     var el = $('voicePick');
-    var v = el ? el.value : 'twirl';
+    var v = el ? el.value : 'honky';
     if (v === 'clear' || v === 'voice2' || v === 'bariwarm' || v === 'baricountry' || v === 'honky' || v === 'twirl') return v;
-    return 'twirl';
+    return 'honky';
   }
 
   function currentVoice() {
+    if (window.CBVocalSound && typeof window.CBVocalSound.get === 'function' && window.CBVocalSound.get() === 'original' && window.CBOriginalDemo) {
+      return window.CBOriginalDemo;
+    }
     var id = selectedVoiceId();
     if (id === 'clear' && window.CBVoiceClear) return window.CBVoiceClear;
     if (id === 'voice2') return window.CBVoice2 || window.CBVoice;
     if (id === 'bariwarm' || id === 'baricountry') return window.CBVoiceBaritone || window.CBVoice;
     if (id === 'honky') return window.CBVoiceHonky || window.CBVoice;
-    return window.CBVoiceTwirl || window.CBVoice;
+    if (id === 'twirl') return window.CBVoiceTwirl || window.CBVoice;
+    return window.CBVoiceHonky || window.CBVoice;
   }
 
   function voiceLabel(id) {
@@ -165,7 +169,7 @@
     opts = opts || {};
     if (opts.voiceId && $('voicePick')) {
       var allowed = { twirl: 1, voice2: 1, clear: 1, bariwarm: 1, baricountry: 1, honky: 1 };
-      $('voicePick').value = allowed[opts.voiceId] ? opts.voiceId : 'twirl';
+      $('voicePick').value = allowed[opts.voiceId] ? opts.voiceId : 'honky';
     }
     var voice = currentVoice();
     if (!voice) throw new Error('The Coffeebreak voice could not be loaded.');
