@@ -23,6 +23,15 @@ test('the Coffeebreak voice sings a non-silent note at the written pitch', () =>
   }
 });
 
+test('original demo sound still sings the written pitch', () => {
+  const wav = voice.sing(held(69, 1.2), { seed: 2, style: { engine: 'original', id: 'original' } });
+  const dec = voice.decodeMono(wav);
+  assert.ok(voice.peakOf(dec.samples) > 0.05);
+  const got = voice.detectPitch(dec.samples, dec.sampleRate, 300, 600);
+  const cents = 1200 * Math.log2(got.hz / 440);
+  assert.ok(Math.abs(cents) < 40, cents.toFixed(1));
+});
+
 test('a short lyric phrase keeps audible level', () => {
   const score = {
     seconds: 3.2,
