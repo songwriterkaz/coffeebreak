@@ -624,9 +624,40 @@
     return null;
   }
 
+  function karenApi() {
+    const g = typeof globalThis !== 'undefined' ? globalThis : null;
+    if (g && g.CBKarenVoice && typeof g.CBKarenVoice.sing === 'function') return g.CBKarenVoice;
+    if (typeof require === 'function') {
+      try { return require('../shared/karen-voice.js'); } catch (e) { return null; }
+    }
+    return null;
+  }
+
+  function originalApi() {
+    const g = typeof globalThis !== 'undefined' ? globalThis : null;
+    if (g && g.CBOriginalDemo && typeof g.CBOriginalDemo.sing === 'function') return g.CBOriginalDemo;
+    if (typeof require === 'function') {
+      try { return require('../shared/original-demo-voice.js'); } catch (e) { return null; }
+    }
+    return null;
+  }
+
   function sing(score, opts) {
     opts = opts || {};
     const given = opts.style || {};
+    const soundOn = opts.sound !== false ? soundApi() : null;
+    let chosen = 'karen';
+    if (given.engine) chosen = given.engine;
+    else if (given.id) chosen = given.id;
+    else if (soundOn && typeof soundOn.get === 'function') chosen = soundOn.get();
+    if (chosen === 'karen') {
+      const karen = karenApi();
+      if (karen) return karen.sing(score, opts);
+    }
+    if (chosen === 'original') {
+      const demo = originalApi();
+      if (demo) return demo.sing(score, { seed: opts.seed, sampleRate: opts.sampleRate, key: opts.key, bpm: opts.bpm });
+    }
     /* Softer than a flat synth: a little breath and vibrato, with the glide
        capped inside each note so the vowel center is the written pitch. */
     const SOFT = { formant: 0.98, vibrato: 0.9, breath: 1.05, scoop: 1, rd: -0.03, oq: 0.015 };
