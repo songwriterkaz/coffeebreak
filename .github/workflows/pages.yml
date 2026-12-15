@@ -1,0 +1,181 @@
+# Publishes the site from a build copy. Image files are recompressed only in that copy.
+# Source files in the repository are not changed.
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install image tools
+        run: sudo apt-get update && sudo apt-get install -y jpegoptim pngquant webp
+
+      - name: Copy the site and shrink images in the copy
+        run: |
+          python3 - << 'PY'
+          import os, shutil, subprocess, sys
+
+          root = os.environ["GITHUB_WORKSPACE"]
+          site = os.path.join(root, "_site")
+          limit = 950 * 1024 * 1024
+
+          if os.path.exists(site):
+              shutil.rmtree(site)
+
+          def skip_dev(directory, names):
+              rel = os.path.relpath(directory, root)
+              skipped = []
+              if rel == ".":
+                  for name in (".git", "_site"):
+                      if name in names:
+                          skipped.append(name)
+              if rel == "apps/vocal-social" and "server" in names:
+                  skipped.append("server")
+              return skipped
+
+          shutil.copytree(root, site, ignore=skip_dev)
+
+          def jpeg_size(data):
+              if len(data) < 4 or data[0:2] != b"\xff\xd8":
+                  return None
+              i = 2
+              n = len(data)
+              while i + 9 < n:
+                  if data[i] != 0xFF:
+                      i += 1
+                      continue
+                  marker = data[i + 1]
+                  if marker in (0xC0, 0xC1, 0xC2):
+                      h = int.from_bytes(data[i + 5:i + 7], "big")
+                      w = int.from_bytes(data[i + 7:i + 9], "big")
+                      return w, h
+                  if marker in (0xD8, 0xD9) or marker == 0x01 or 0xD0 <= marker <= 0xD7:
+                      i += 2
+                      continue
+                  if i + 4 > n:
+                      break
+                  seglen = int.from_bytes(data[i + 2:i + 4], "big")
+                  if seglen < 2:
+                      break
+                  i += 2 + seglen
+              return None
+
+          def smaller(path, new_path, before):
+              if os.path.exists(new_path) and 0 < os.path.getsize(new_path) < before:
+                  os.replace(new_path, path)
+                  return os.path.getsize(path)
+              if os.path.exists(new_path):
+                  os.remove(new_path)
+              return before
+
+          def shrink(path):
+              ext = path.lower().rsplit(".", 1)[-1]
+              before = os.path.getsize(path)
+              if ext in ("jpg", "jpeg"):
+                  with open(path, "rb") as handle:
+                      data = handle.read()
+                  if data[0:2] == b"\xff\xd8":
+                      wh = jpeg_size(data)
+                      if wh and max(wh) > 2000:
+                          scaled = path + ".scaled.jpg"
+                          vf = "scale=2000:-2" if wh[0] >= wh[1] else "scale=-2:2000"
+                          r = subprocess.run(
+                              ["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-vf", vf, "-q:v", "3", scaled],
+                              capture_output=True)
+                          if r.returncode == 0:
+                              smaller(path, scaled, before)
+                      subprocess.run(["jpegoptim", "--quiet", "--strip-all", "-m78", path], capture_output=True)
+                      now = os.path.getsize(path)
+                      with open(path, "rb") as handle:
+                          head = handle.read(2)
+                      if head != b"\xff\xd8" or now > before:
+                          with open(path, "wb") as handle:
+                              handle.write(data)
+                          now = before
+                      return before, now
+                  return before, before
+              if ext == "png" and before > 300 * 1024:
+                  out = path + ".quant.png"
+                  subprocess.run(
+                      ["pngquant", "--force", "--skip-if-larger", "--quality=65-85", "--output", out, path],
+                      capture_output=True)
+                  return before, smaller(path, out, before)
+              if ext == "webp" and before > 40 * 1024:
+                  out = path + ".q78.webp"
+                  r = subprocess.run(["cwebp", "-quiet", "-q", "78", path, "-o", out], capture_output=True)
+                  if r.returncode != 0:
+                      if os.path.exists(out):
+                          os.remove(out)
+                      return before, before
+                  return before, smaller(path, out, before)
+              return before, before
+
+          stats = {"jpg": [0, 0], "png": [0, 0], "webp": [0, 0]}
+          for dirpath, dirs, names in os.walk(site):
+              for name in names:
+                  ext = name.lower().rsplit(".", 1)[-1]
+                  if ext == "jpeg":
+                      ext = "jpg"
+                  if ext not in stats:
+                      continue
+                  path = os.path.join(dirpath, name)
+                  before, after = shrink(path)
+                  stats[ext][0] += before
+                  stats[ext][1] += after
+
+          total = 0
+          folders = {}
+          for dirpath, dirs, names in os.walk(site):
+              acc = 0
+              for name in names:
+                  acc += os.path.getsize(os.path.join(dirpath, name))
+              total += acc
+              rel = os.path.relpath(dirpath, site)
+              top = "." if rel == "." else rel.split(os.sep)[0]
+              folders[top] = folders.get(top, 0) + acc
+
+          print("Image bytes before and after, in the build copy only:")
+          for kind in ("jpg", "png", "webp"):
+              print("  %s  %d -> %d" % (kind, stats[kind][0], stats[kind][1]))
+          print("Artifact size: %d bytes (%.1f MB)" % (total, total / 1048576.0))
+          ranked = sorted(folders.items(), key=lambda item: item[1], reverse=True)[:15]
+          print("Largest folders in the build copy:")
+          for name, size in ranked:
+              print("  %s  %.1f MB" % (name, size / 1048576.0))
+          if total > limit:
+              print("Artifact is over 950 MB. Publishing stopped.")
+              sys.exit(1)
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
