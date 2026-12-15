@@ -56,8 +56,8 @@ ok(html.includes('cb-logo.png'), 'pink logo stays');
 ok(html.includes('clean-vocal.js') && liveSrc.includes('CBCleanVocal'), 'clean vocal is used for the mic');
 ok(html.includes('peerjs.min.js') && html.includes('walls.js'), 'peer and walls scripts are loaded');
 ok(worker.includes("'tok'") && worker.includes("b.type === 'wall'"), 'worker accepts the tok wall and wall reports');
-ok(hub.includes('apps/coffeebreak-tok/">Coffeebreak (free)'), 'hub link text');
-ok(pages.includes('/apps/coffeebreak-tok/","title":"Coffeebreak"'), 'pages listing title');
+ok(hub.includes('apps/coffeebreak/">Coffeebreak (free)'), 'hub link text');
+ok(pages.includes('/apps/coffeebreak/","title":"Coffeebreak"'), 'pages listing title');
 
 const sandbox = { console, Date, Math, JSON, Object, isFinite };
 sandbox.globalThis = sandbox;
