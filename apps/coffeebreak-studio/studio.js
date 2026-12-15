@@ -233,11 +233,7 @@ async function makeBrowser(song) {
       note: "On-device arrangement. This is not the remote ACE-Step model.",
     };
   }
-  let vocal = "honky";
-  try {
-    if (window.CBVocalSound && typeof window.CBVocalSound.get === "function") vocal = window.CBVocalSound.get();
-  } catch (e) { /* honky stays the default */ }
-  const rendered = renderSong(song, { clean: cleanOn(), cleanApi: window.CBCleanVocal, vocal: vocal });
+  const rendered = renderSong(song, { clean: cleanOn(), cleanApi: window.CBCleanVocal });
   return rendered;
 }
 

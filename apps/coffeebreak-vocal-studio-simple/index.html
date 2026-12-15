@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>Coffeebreak Vocal Studio Simple</title>
-<meta name="description" content="Coffeebreak Vocal Studio Simple sings lyrics in your browser, with the Honky tonk voice as the default.">
+<meta name="description" content="Coffeebreak Vocal Studio Simple sings lyrics in your browser, with the Twirling Bean voice as the default.">
 <link rel="icon" href="../cb-logo.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#fff5fa;color:#3a1028}
@@ -35,7 +35,7 @@ label.voice-pick{display:flex;gap:6px;align-items:center;font-size:14px}
 <img src="../cb-logo.png" alt="Coffeebreak logo">
 <div>
 <h1>Coffeebreak Vocal Studio Simple</h1>
-<p>Write lyrics, then sing them with the Honky tonk voice. Voice 2, the clear studio voice, a baritone voice and Twirling Bean stay available, or hear the words spoken in your browser.</p>
+<p>Write lyrics, then sing them with the Twirling Bean voice, Voice 2, the clear studio voice, a baritone voice or Country Lisp Honky Tonk, or hear them spoken in your browser.</p>
 </div>
 </header>
 <main>
@@ -44,12 +44,12 @@ label.voice-pick{display:flex;gap:6px;align-items:center;font-size:14px}
 <div class="row">
 <label class="voice-pick">Singing voice
 <select id="voicePick" aria-label="Singing voice">
-<option value="honky" selected>Honky tonk</option>
-<option value="twirl">Twirling Bean voice</option>
+<option value="twirl" selected>Twirling Bean voice</option>
 <option value="voice2">Voice 2</option>
 <option value="clear">Clear studio voice</option>
 <option value="bariwarm">Baritone Warm</option>
 <option value="baricountry">Baritone Country</option>
+<option value="honky">Country Lisp Honky Tonk</option>
 </select>
 </label>
 <label class="voice-pick"><input type="checkbox" id="backingPick" checked> Backing music</label>
@@ -58,7 +58,7 @@ label.voice-pick{display:flex;gap:6px;align-items:center;font-size:14px}
 <button type="button" id="downloadGo">Download wav</button>
 <span class="hint" id="status"></span>
 </div>
-<p class="hint" id="honest">Create vocal sings the lyrics in your browser. Honky tonk is the default: warm country twang, a gentle lisp, nasal brightness and slapback, with optional country-band backing. The Vocal sound control can switch to Original demo sound, the first in-browser voice. Baritone Warm and Baritone Country are lower male-range voices. Voice 2, Clear studio voice and Twirling Bean stay available. Speak reads the lyrics in your device's built-in speaking voice. No outside singing service is used. The spoken voice can be played here, but it cannot be saved as a wav. Download wav is for the sung vocal. The singing voices are made by the page, not a recording of a person.</p>
+<p class="hint" id="honest">Create vocal sings the lyrics in your browser. Twirling Bean voice is the default singing voice. Baritone Warm and Baritone Country are lower male-range voices. Country Lisp Honky Tonk is a country singer with a gentle lisp and twang, and an optional Country Band backing made in the page (drums, twangy guitar, pedal steel, bass and honky-tonk piano). Voice 2 and Clear studio voice are still available. Speak reads the lyrics in your device's built-in speaking voice. No outside singing service is used. The spoken voice can be played here, but it cannot be saved as a wav. Download wav is for the sung vocal. The singing voices are made by the page, not a recording of a person, and will not sound as finished as a paid singing service or the reference clip they were tuned toward.</p>
 <audio id="player" controls hidden></audio>
 <div class="paybox">
 <b>Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com</b><br>
@@ -86,7 +86,6 @@ $10 USD for Coffeebreak Vocal Studio Simple. Reference: <b data-pay-ref></b>.
 <script>window.CBVoiceBaritone = window.CBVoice;</script>
 <script src="voice-honkytonk.js"></script>
 <script>window.CBVoiceHonky = window.CBVoice;</script>
-<script src="../../shared/original-demo-voice.js"></script>
 <script src="studio.js"></script>
 <script src="../../shoes/cbreport.js" data-app="Coffeebreak Vocal Studio Simple" data-version="vocal-simple-bari-honky"></script>
 <!--cb-game-cart-start--><section id="cb-game-cart" data-store="apps/coffeebreak-vocal-studio-simple" aria-label="Cart"><style>#paypal-buttons,#paypal-button-container,#PayID-buttons{display:none}</style><script type="application/json" id="cb-game-cart-data">{"storeId":"apps/coffeebreak-vocal-studio-simple","currency":"USD","items":[{"id":"full","name":"Coffeebreak Vocal Studio Simple","amount":"10.00","currency":"USD"}]}</script></section><script src="../../payid-cart/cart.js"></script><script src="../../payid-cart/game-cart.js"></script><script src="../../payid-cart/game-mount.js"></script><!--cb-game-cart-end--><script src="../../shared/clean-vocal.js" data-install></script><script src="../../shared/voice-memo.js" data-cb-voice-memo></script></body>

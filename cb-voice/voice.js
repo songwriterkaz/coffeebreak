@@ -624,27 +624,9 @@
     return null;
   }
 
-  function originalApi() {
-    const g = typeof globalThis !== 'undefined' ? globalThis : null;
-    if (g && g.CBOriginalDemo && typeof g.CBOriginalDemo.sing === 'function') return g.CBOriginalDemo;
-    if (typeof require === 'function') {
-      try { return require('../shared/original-demo-voice.js'); } catch (e) { return null; }
-    }
-    return null;
-  }
-
   function sing(score, opts) {
     opts = opts || {};
     const given = opts.style || {};
-    const sound = opts.sound === false ? null : soundApi();
-    const chosen = (given.engine === 'original' || given.id === 'original')
-      ? 'original'
-      : (sound && typeof sound.get === 'function' ? sound.get() : (given.engine || 'honky'));
-    if (chosen === 'original') {
-      const demo = originalApi();
-      if (demo) return demo.sing(score, { seed: opts.seed, sampleRate: opts.sampleRate, key: opts.key, bpm: opts.bpm });
-    }
-    const honky = chosen === 'honky' || given.engine === 'honky';
     /* Softer than a flat synth: a little breath and vibrato, with the glide
        capped inside each note so the vowel center is the written pitch. */
     const SOFT = { formant: 0.98, vibrato: 0.9, breath: 1.05, scoop: 1, rd: -0.03, oq: 0.015 };
@@ -656,7 +638,10 @@
       rd: given.rd != null ? +given.rd : SOFT.rd,
       oq: given.oq != null ? +given.oq : SOFT.oq
     };
-    if (sound) st = sound.style(st);
+    if (opts.sound !== false) {
+      const sound = soundApi();
+      if (sound) st = sound.style(st);
+    }
     const formant = st.formant > 0 ? +st.formant : 1;
     const vibScale = st.vibrato != null ? +st.vibrato : 1;
     const breathScale = st.breath != null ? +st.breath : 1;
@@ -724,11 +709,6 @@
         x = sRes.tick(w) * 0.55 + sRes2.tick(w) * 0.7 + sRes3.tick(w) * 0.35;
         hpS += 0.18 * (x - hpS);
         x = x - hpS;
-        if (honky) {
-          airLp += 0.08 * (w - airLp);
-          const th = (w - airLp) * 0.62 + thRes.tick(w) * 0.5;
-          x = th * 0.72 + x * 0.28;
-        }
       } else if (kind === 'SH' || kind === 'ZH' || kind === 'CH' || kind === 'JH') {
         x = shRes.tick(w) * 0.7 + shRes2.tick(w) * 0.45;
         if (kind === 'CH' || kind === 'JH') x = 0.6 * x + 0.4 * (tRes.tick(rand() * 2 - 1) + tRes2.tick(rand() * 2 - 1) * 0.5);
@@ -779,8 +759,7 @@
       const vibDelay = 0.17 + rand() * 0.13;
       const vibGrow = 0.32 + rand() * 0.28;
           const vibRate0 = 4.7 + rand() * 0.55;
-      const held = seg.d > 0.32;
-      const vibDepth0 = (0.01 + rand() * 0.006) * Math.max(0, vibScale) * (honky && !held ? 0.3 : 1);
+      const vibDepth0 = (0.012 + rand() * 0.008) * Math.max(0, vibScale);
       const vibRateJit = 0.12 + rand() * 0.1;
       const vibDepthJit = 0.18 + rand() * 0.12;
       const vibPhase = rand() * Math.PI * 2;
@@ -874,7 +853,6 @@
             + singer.tick(source) * (typ === 'nasal' ? 0.1 : 0.3)
             + chest.tick(source) * (typ === 'nasal' ? 0.22 : 0.1);
           if (typ === 'nasal') vf = vf * 0.75 + nasalRes.tick(source) * 0.55;
-          else if (honky && typ === 'vowel') vf = vf * 0.84 + nasalRes.tick(source) * 0.22;
           if (typ === 'vstop' && i >= closeN + burstN) y += vf * 0.8;
           else if (typ !== 'stop' && typ !== 'vstop' && typ !== 'vfric' && typ !== 'fric') y = vf;
 
@@ -892,7 +870,7 @@
             const voice = typ === 'vfric' ? vf * env * 0.16 : 0;
             mono[o] += voice + noise * env;
           } else {
-            mono[o] += y * env * 0.62;
+            mono[o] += y * env * 0.2;
           }
         } else {
           if (typ === 'fric' && seg.ph === 'HH' && seg.restBreath) {
@@ -910,6 +888,7 @@
       for (let i = 0; i < n; i++) mono[i] *= g;
     }
     vocalChain(mono, sr);
+    const sound = opts.sound === false ? null : soundApi();
     const tone = sound && sound.tone ? sound.tone() : null;
     if (tone && (Math.abs(tone.lowDb || 0) > 0.05 || Math.abs(tone.presenceDb || 0) > 0.05)) {
       const low = biquad('lowshelf', 220, 0.7, tone.lowDb || 0, sr);
@@ -924,23 +903,20 @@
 
     const left = new Float32Array(n);
     const right = new Float32Array(n);
-    const wet = honky ? 0.08 : 0.1;
+    const wet = 0.1;
     const dry = 0.92;
     const preDelay = Math.round(0.018 * sr);
-    const slapN = honky ? Math.round(0.088 * sr) : 0;
-    const slapG = honky ? 0.2 : 0;
     for (let i = 0; i < n; i++) {
       const dryS = mono[i];
       const delayed = i >= preDelay ? mono[i - preDelay] : 0;
-      const slap = slapN && i >= slapN ? mono[i - slapN] * slapG : 0;
       let accL = 0;
       let accR = 0;
       for (let c = 0; c < combsL.length; c++) accL += tickComb(combsL[c], delayed);
       for (let c = 0; c < combsR.length; c++) accR += tickComb(combsR[c], delayed);
       accL = tickAllpass(apL2, tickAllpass(apL1, accL / combsL.length));
       accR = tickAllpass(apR2, tickAllpass(apR1, accR / combsR.length));
-      left[i] = dryS * dry + accL * wet + slap;
-      right[i] = dryS * dry * 0.98 + accR * wet + slap * 0.85;
+      left[i] = dryS * dry + accL * wet;
+      right[i] = dryS * dry * 0.98 + accR * wet;
     }
 
     peak = Math.max(peakOf(left), peakOf(right));
