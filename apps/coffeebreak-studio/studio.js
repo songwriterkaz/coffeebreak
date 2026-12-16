@@ -7,7 +7,7 @@ import {
   requestPersistentStorage, todayKey, unpackAudio, visibleRows,
 } from "./studio-storage.mjs";
 import { commitSong, runBatch, seedBatch, shownToday } from "./studio-batch.mjs";
-import { renderSong } from "./browser-engine.mjs";
+import { renderSongAsync } from "./browser-engine.mjs?v=3min-vocal";
 import { openStudioStore } from "./studio-idb.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -237,7 +237,19 @@ async function makeBrowser(song) {
   try {
     if (window.CBVocalSound && typeof window.CBVocalSound.get === "function") vocal = window.CBVocalSound.get();
   } catch (e) { /* Karen's voice stays the default */ }
-  const rendered = renderSong(song, { clean: cleanOn(), cleanApi: window.CBCleanVocal, vocal: vocal });
+  if (!(window.CBKarenVoice && window.CBKarenVoice.sing) && !(window.CBVoice && window.CBVoice.sing)) {
+    throw new Error("Karen's voice did not load on this phone, so the song would have been instruments only. Reload the page and tap Make my song again.");
+  }
+  const rendered = await renderSongAsync(song, {
+    clean: cleanOn(),
+    cleanApi: window.CBCleanVocal,
+    vocal: vocal,
+    onProgress: (portion) => setStatus("Singing with Karen's voice, " + Math.round(portion * 100) + " percent.", "busy"),
+  });
+  const wantsVocal = !(song && song.instrumental) && !/^\[instrumental\]$/i.test(String((song && song.lyrics) || "").trim());
+  if (wantsVocal && !(rendered.vocalFrames > 20)) {
+    throw new Error("The vocal stem was silent, so nothing was saved. Reload the page and try again.");
+  }
   return rendered;
 }
 
@@ -465,34 +477,18 @@ $("go").onclick = async () => {
   const song = { style, lyrics, duration: Number($("duration").value), lang: $("lang").value, instrumental };
   const btn = $("go");
   btn.disabled = true;
-  btn.textContent = "🎶 Making your song...";
-  setStatus("Starting...", "busy");
+  btn.textContent = "Making your song...";
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      if (!window.__cbAudio) window.__cbAudio = new AC();
+      await window.__cbAudio.resume();
+    }
+  } catch (e) { /* playback still uses the audio element */ }
+  setStatus("Singing with Karen's voice on this device.", "busy");
   try {
     await requestPersistentStorage(navigator.storage).catch(() => {});
-    const resumeAt = Number(await store.getMeta("remoteResumeAt")) || 0;
-    let produced;
-    if (resumeAt <= Date.now()) {
-      try {
-        setStatus("Working. Starting a free music Space.", "busy");
-        produced = await makeRemote(song, (message) => setStatus(message, "busy"));
-      } catch (err) {
-        const message = (err && (err.message || String(err))) || "";
-        if ((err && err.quota) || isQuotaError(message)) {
-          await store.setMeta("remoteResumeAt", (err && err.resumeAt) || Date.now() + QUOTA_RECHECK_MS);
-          setStatus(allowanceStatus(resumeLabel(err && (err.displayAt || err.resumeAt))) + " This song uses the in-browser engine.", "busy");
-          produced = await makeBrowser(song);
-          await renderRemoteNote();
-        } else if (err && err.busy) {
-          setStatus("Busy (retrying). The free Spaces' queues are full, so this song uses the in-browser engine.", "busy");
-          produced = await makeBrowser(song);
-        } else {
-          throw err;
-        }
-      }
-    } else {
-      setStatus(allowanceStatus(resumeLabel(resumeAt)) + " This song uses the in-browser engine.", "busy");
-      produced = await makeBrowser(song);
-    }
+    const produced = await makeBrowser(song);
     const id = "s" + Date.now();
     try {
       await store.putTemp(id, produced.bytes || encodeWav(produced.channels || [new Float32Array([0])], produced.sampleRate || 16000));
@@ -501,19 +497,22 @@ $("go").onclick = async () => {
     if (store.deleteTemp) await store.deleteTemp(id);
     const blob = await blobFromProduced(id, produced);
     const info = engineLabel({ backend: produced.backend, engineKind: produced.engineKind }) + (produced.note ? ". " + produced.note : "");
-    if (blob) showSong(title, blob, info);
-    setStatus("Done! Your song is ready below.");
+    if (blob) {
+      showSong(title, blob, info);
+      const player = $("player");
+      player.muted = false;
+      player.volume = 1;
+      const started = player.play();
+      if (started && started.catch) started.catch(() => {});
+    }
+    setStatus("Done. Your song is ready below, with the vocal across the whole song.");
     await refreshToday();
     await renderList();
     await renderTidyNote();
     await refreshStorage();
   } catch (err) {
     const message = (err && err.message) || String(err);
-    if ((err && err.quota) || isQuotaError(message)) {
-      setStatus("The free music engine's daily allowance for your internet connection is used up. The batch maker can keep going on the in-browser engine.", "err");
-    } else {
-      setStatus("All the free music engines are busy or resting right now. Please try again in a few minutes. (" + message + ")", "err");
-    }
+    setStatus(message || "The song could not be made.", "err");
     if (err && err.all) console.warn("Coffeebreak Studio engine errors:", err.all);
   } finally {
     btn.disabled = false;

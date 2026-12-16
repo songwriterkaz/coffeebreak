@@ -86,8 +86,8 @@
 
   function clampSeconds(value) {
     const n = Math.round(+value);
-    if (!n) return 30;
-    return Math.max(10, Math.min(120, n));
+    if (!n) return 180;
+    return Math.max(10, Math.min(180, n));
   }
 
   function composePrompt(job) {

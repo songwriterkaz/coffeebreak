@@ -69,7 +69,7 @@ test('a personal library stores and removes songs', async () => {
 });
 
 test('Create song sings with the Coffeebreak voice at the written pitch', async () => {
-  assert.equal(core.vocalSeconds('sun is up on the hill'), 12);
+  assert.equal(core.vocalSeconds('sun is up on the hill'), 180);
   const notes = [
     { p: 69, s: 0, l: 2, v: 0.8 },
     { p: 69, s: 2, l: 2, v: 0.8 },
