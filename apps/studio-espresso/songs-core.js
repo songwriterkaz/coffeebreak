@@ -188,10 +188,8 @@
     return words.length ? [words.join(' ')] : [];
   }
 
-  function vocalSeconds(lyrics) {
-    const words = Math.max(2, wordsOf(lyrics).length);
-    const lines = Math.max(1, String(lyrics || '').split(/\n/).filter(s => s.trim()).length);
-    return Math.max(12, Math.min(28, Math.round(words * 0.45 + lines * 1.5)));
+  function vocalSeconds() {
+    return 180;
   }
 
   function defaultNotes(count, seed, key) {
@@ -227,7 +225,7 @@
     const notes = (opts.notes && opts.notes.length) ? opts.notes : defaultNotes(wordsOf(text).length, opts.seed, opts.key);
     const score = buildScore(text, notes, bpm);
     if (opts.seconds && score.seconds > 0.2) {
-      const limit = Math.max(1.2, Math.min(120, +opts.seconds));
+      const limit = Math.max(1.2, Math.min(180, +opts.seconds));
       const beat = 60 / bpm;
       if (score.seconds > limit + 0.05) {
         const kept = score.notes.filter(function (n) {

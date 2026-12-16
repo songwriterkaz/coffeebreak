@@ -141,7 +141,7 @@
       '<p>Type lyrics and a style, then press Create. The built-in synth voice sings them with drums, bass and chords. It plays on this page, and you can download it.</p>' +
       '<label for="cb-sung-lyrics">Lyrics</label><textarea id="cb-sung-lyrics" aria-label="Lyrics" placeholder="Paste or type the words to sing"></textarea>' +
       '<label for="cb-sung-style">Style</label><input id="cb-sung-style" type="text" aria-label="Style" placeholder="bright pop, clear vocal, live drums">' +
-      '<label for="cb-sung-seconds">Length in seconds, optional</label><input id="cb-sung-seconds" type="number" min="10" max="120" placeholder="30" aria-label="Length in seconds">' +
+      '<label for="cb-sung-seconds">Length in seconds, optional</label><input id="cb-sung-seconds" type="number" min="10" max="180" placeholder="180" aria-label="Length in seconds">' +
       '<label for="cb-sung-engine">Singer</label><select id="cb-sung-engine" aria-label="Singer"><option value="builtin" selected>In-browser voice</option><option value="ace">Studio quality (ACE-Step), when the free service is free</option></select>' +
       '<p class="hint" id="cb-sung-honest">The built-in synth voice sings your lyrics in this browser, on the beat and in key, with smoother glides, breath and vibrato. It is a synthesizer, not a recording of a person, and it does not need ACE-Step. Choose Studio quality only if you want to try that free service. If ACE-Step is busy, this page still sings with the built-in voice.</p>' +
       '<div><button type="button" id="cb-sung-go">Create</button><span class="hint" id="cb-sung-status"></span></div>' +

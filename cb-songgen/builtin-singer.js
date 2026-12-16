@@ -117,7 +117,7 @@
       throw err;
     }
     const feel = feelOf(input.prompt);
-    const seconds = Math.max(4, Math.min(120, Math.round(+input.seconds) || 12));
+    const seconds = Math.max(4, Math.min(180, Math.round(+input.seconds) || 180));
     const seed = input.seed == null ? 1 : (input.seed | 0) || 1;
     const rng = mulberry(seed);
     const scale = feel.minor ? MINOR : MAJOR;
@@ -126,16 +126,18 @@
     const lineGapSteps = 1;
     let degree = 4;
     let t = step;
-    const slot = Math.max(step * 2, (seconds * 0.72) / Math.max(1, syllables.length));
+    const tile = seconds >= 45;
+    const slot = tile ? step * 2 : Math.max(step * 2, (seconds * 0.72) / Math.max(1, syllables.length));
     const stepsEach = Math.max(2, Math.round(slot / step));
     const dur = +(stepsEach * step * 0.88).toFixed(4);
-    const notes = syllables.map(function (syl) {
+    const sections = ['verse', 'chorus', 'verse', 'chorus', 'bridge', 'chorus'];
+    function pushSyl(syl, lift) {
       if (syl.lineStart) t += lineGapSteps * step;
       t = Math.round(t / step) * step;
       degree = Math.max(0, Math.min(11, degree + Math.floor(rng() * 5) - 2));
-      let midi = scalePitch(feel.key, scale, degree, 60);
+      let midi = scalePitch(feel.key, scale, degree, 60) + (lift || 0);
       midi = Math.max(57, Math.min(76, midi));
-      const note = {
+      notes.push({
         text: syl.text,
         vowel: syl.vowel,
         onset: syl.onset ? syl.onset[0] : '',
@@ -143,10 +145,20 @@
         hz: +midiHz(midi).toFixed(2),
         start: +t.toFixed(4),
         dur: dur,
-      };
+      });
       t += stepsEach * step;
-      return note;
-    });
+    }
+    const notes = [];
+    syllables.forEach(function (syl) { pushSyl(syl, 0); });
+    let pass = 1;
+    while (tile && t < seconds - step && notes.length < 4000 && pass < 80) {
+      const name = sections[pass % sections.length];
+      const lift = name === 'chorus' ? 2 : name === 'bridge' ? 3 : 0;
+      syllables.forEach(function (syl) {
+        if (t < seconds - step) pushSyl(syl, lift);
+      });
+      pass += 1;
+    }
     const length = Math.max(seconds, t + 0.35);
     return {
       lyrics: lyrics,

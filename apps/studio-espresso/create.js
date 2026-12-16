@@ -483,7 +483,7 @@
       <label class="field-label" for="createStyle">Style</label>
       <input id="createStyle" type="text" aria-label="Style" placeholder="bright pop, clear vocal, live drums" style="width:min(520px,90vw)">
       <label class="field-label" for="createSeconds">Length in seconds, optional</label>
-      <input id="createSeconds" type="number" min="10" max="120" placeholder="30" aria-label="Length in seconds" style="width:120px">
+      <input id="createSeconds" type="number" min="10" max="180" placeholder="180" aria-label="Length in seconds" style="width:120px">
       <div class="vocal-action">
         <span class="field-label" id="vocalLabel">Full song</span>
         <div class="row"><button type="button" id="createGo" class="big">Create song</button><span id="createStatus" class="hint"></span></div>
