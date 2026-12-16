@@ -1,0 +1,40 @@
+Title: Coffeebreak Mount Sugarloaf VR Map
+Price: US$10
+Category: VR experience (immersive WebXR)
+Package: io.coffeebreak.sugarloafvr
+Short description: Walk or fly around Mount Sugarloaf near Newcastle NSW in 3D, or step inside with a VR headset.
+
+Long description:
+Coffeebreak Mount Sugarloaf VR Map
+
+Explore a stylised 3D model of Mount Sugarloaf (412 m) in the Sugarloaf State Conservation Area, near West Wallsend and about 25 km west of Newcastle NSW.
+
+What you get
+- Walk mode and fly mode with keyboard, touch pad or VR controllers
+- Five places to visit: summit lookout, main car park, western lookout, northern viewpoint and lower car park
+- Walking tracks, the summit transmitter towers and direction labels to Newcastle, Lake Macquarie, Maitland and Cessnock
+- Mini map, sunset mode, height exaggeration and a snow view for the 1965 snowfall
+- Enter VR on a WebXR headset
+
+This is an approximate model for fun and planning only. It is not a navigation map.
+
+Price: US$10 on the Meta Horizon Store.
+
+Karen O'Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical items they bought, but may not copy them or make their own versions. Coffeebreak claims no copyright or ownership of any third-party brands named; they belong to their owners and are named only for description.
+
+Supporting the future with Tesla and Starlink
+Tesla: https://www.tesla.com
+Starlink: https://www.starlink.com
+
+Donate to Karen on GoFundMe: https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st
+
+More Coffeebreak apps: https://songwriterkaz.github.io/coffeebreak/
+Coffeebreak on itch: https://coffeebreakmusican.itch.io
+
+Website: https://coffeebreak-quest.netlify.app/sugarloaf-vr/
+Privacy policy: https://coffeebreak-quest.netlify.app/sugarloaf-vr/privacy.html
+Support: songwriterkaz@gmail.com
+
+Store art (in this folder): store_icon.png (512x512), store-art/cover-landscape-2560x1440.png, store-art/cover-mini-landscape-1360x760.png, store-art/cover-square-1440x1440.png, store-art/cover-portrait-1008x1440.png, screenshots/shot-2560x1440.png
+
+Rights: All original music, art and content (c) Karen Elizabeth O'Brien (Coffeebreak). All rights reserved. Coffeebreak claims no ownership of any third-party brands, trademarks or names mentioned; they belong to their respective owners.
