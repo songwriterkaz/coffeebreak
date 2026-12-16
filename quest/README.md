@@ -43,6 +43,7 @@ The TikTok-style app formerly staged as `coffeebreak-tok` is now the slug `coffe
 | vr-footy | Coffeebreak VR Footy | io.coffeebreak.vrfooty | https://coffeebreak-quest.netlify.app/vr-footy/ |
 | titanic-vr-cruise | Coffeebreak Titanic VR Cruise | io.coffeebreak.titanicvrcruise | https://coffeebreak-quest.netlify.app/titanic-vr-cruise/ |
 | alice-vr-maze | Coffeebreak Alice in Wonderland VR Maze | io.coffeebreak.alicevrmaze | https://coffeebreak-quest.netlify.app/alice-vr-maze/ |
+| alice-haunted-house | Coffeebreak Alice: Haunted House | io.coffeebreak.alicehauntedhouse | https://songwriterkaz.github.io/coffeebreak/apps/alice-haunted-house/ |
 | vr-snack-vending | Coffeebreak VR Snack Vending | io.coffeebreak.vrsnackvending | https://coffeebreak-quest.netlify.app/vr-snack-vending/ |
 | mansion-vr | Coffeebreak Mansion VR | io.coffeebreak.mansionvr | https://coffeebreak-quest.netlify.app/mansion-vr/ |
 | pluck-it-vr | Coffeebreak Pluck It | io.coffeebreak.pluckitvr | https://coffeebreak-quest.netlify.app/pluck-it-vr/ |
@@ -55,6 +56,8 @@ The TikTok-style app formerly staged as `coffeebreak-tok` is now the slug `coffe
 | cblive | Coffeebreak Live | io.coffeebreak.cblive | https://coffeebreak-quest.netlify.app/cblive/ |
 | vocal-social-stream | Vocal Social Stream | io.coffeebreak.vocalsocialstream | https://coffeebreak-quest.netlify.app/vocal-social-stream/ |
 | coffeebreak | Coffeebreak | io.coffeebreak.coffeebreak | https://coffeebreak-quest.netlify.app/coffeebreak/ |
+
+alice-haunted-house is a browser WebXR page on GitHub Pages. It is not part of the signed APK set.
 
 ## GitHub release assets
 
