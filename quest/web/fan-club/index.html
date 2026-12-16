@@ -10,7 +10,7 @@ function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,nul
 list.forEach(function(t){var p=t.parentElement;if(!p||SKIP[p.tagName])return;var v=t.nodeValue;if(BAD.test(v)){hide(t);return}
 if(v.indexOf('!')>=0)t.nodeValue=v.replace(/!+/g,'.');});
 (root.querySelectorAll?root.querySelectorAll('a[href]'):[]).forEach(function(a){var h=a.getAttribute('href')||'';
-if(/coffeebreaks\.itch\.io/i.test(h))a.setAttribute('href','https://coffeebreakmusican.itch.io');if(/paypal|payid/i.test(h))hide(a)});
+if(/paypal|payid/i.test(h))hide(a)});
 (root.querySelectorAll?root.querySelectorAll('[placeholder],[title],[alt],[aria-label]'):[]).forEach(function(e){['placeholder','title','alt','aria-label'].forEach(function(k){var v=e.getAttribute(k);if(v&&v.indexOf('!')>=0)e.setAttribute(k,v.replace(/!+/g,'.'))})})}
 function run(){fix(document.body);if(document.title.indexOf('!')>=0)document.title=document.title.replace(/!+/g,'');
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)fix(n);else if(n.nodeType===3&&n.parentElement)fix(n.parentElement)});if(m.type==='characterData'&&m.target.parentElement){var v=m.target.nodeValue;if(BAD.test(v))hide(m.target);else if(v.indexOf('!')>=0)m.target.nodeValue=v.replace(/!+/g,'.')}})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
@@ -72,7 +72,7 @@ input,select,textarea{font:inherit;padding:9px;border:2px solid #ffd1e8;border-r
 <section id="songs"><h2>Songs and videos</h2>
 <div class="grid"><div class="card"><h3>Stream my music</h3><p>New Coffeebreak songs, prayers and country tracks on Suno.</p><a class="btn" href="https://suno.com/@coffeebreakkobs" id="sunoBtn" rel="noopener" target="_blank">♫ Listen on Suno</a></div>
 <div class="card"><h3>Coffeebreak TV Series</h3><p>Subscribe on YouTube for the series, music videos and live radio.</p><a class="btn" href="https://www.youtube.com/@coffeebreakTVSERIES?sub_confirmation=1" id="ytBtn" rel="noopener" style="background:#ff0033" target="_blank">▶ Subscribe</a></div>
-<div class="card"><h3>Coffeebreak apps</h3><p>Games, music tools and stores made by Coffeebreak.</p><a class="btn" href="https://coffeebreakmusican.itch.io" id="itchBtn" rel="noopener" target="_blank">Visit itch</a></div></div></section>
+<div class="card"><h3>Coffeebreak apps</h3><p>Games, music tools and stores made by Coffeebreak.</p><a class="btn" href="https://songwriterkaz.github.io/coffeebreak/quest/web/fan-club/" id="appBtn" rel="noopener" target="_blank">Open this app</a></div></div></section>
 <section id="wall"><div class="card"><h2>Fan wall</h2>
 <p style="font-size:13px">Posts on this wall are saved on this device. To share with other fans, post on <a href="https://cb-social-live.coffeebreaks.workers.dev/" rel="noopener" target="_blank">Coffeebreak Social</a>.</p>
 <form id="wf"><textarea id="wtext" maxlength="280" placeholder="Say something kind about a song you love" rows="3"></textarea>
@@ -81,7 +81,7 @@ input,select,textarea{font:inherit;padding:9px;border:2px solid #ffd1e8;border-r
 <footer class="cbf" id="cbfooter">
 <div class="btns"><a class="yt" href="https://www.youtube.com/@coffeebreakTVSERIES?sub_confirmation=1" rel="noopener" target="_blank">▶ Subscribe on YouTube</a>
 <span class="stream">Stream my music</span><a class="suno" href="https://suno.com/@coffeebreakkobs" rel="noopener" target="_blank">♫ Coffeebreak on Suno</a>
-<a class="itch" href="https://coffeebreakmusican.itch.io" rel="noopener" target="_blank">More Coffeebreak apps on itch</a></div>
+<a class="more" href="https://songwriterkaz.github.io/coffeebreak/quest/web/fan-club/" rel="noopener" target="_blank">Open this app</a></div>
 <p class="rights">© 2026 Karen O'Brien (Coffeebreak), Newcastle NSW. Karen O'Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical items they bought, but may not copy them or make their own versions. Coffeebreak claims no copyright or ownership of any third-party brands named; they belong to their owners and are named only for description.</p>
 <p class="tl"><a href="https://www.tesla.com" rel="noopener" target="_blank">Tesla</a> · <a href="https://www.starlink.com" rel="noopener" target="_blank">Starlink</a></p>
 </footer>
@@ -117,7 +117,7 @@ function drawCard(){const c=$('cardCv'),x=c.getContext('2d');const g=x.createLin
  x.fillStyle='#fff';x.font='800 54px system-ui,sans-serif';x.fillText('Coffeebreak Fan Club',280,120);x.font='600 26px system-ui,sans-serif';x.fillText('Official member card',284,165);
  const m=S.member;x.font='800 46px system-ui,sans-serif';x.fillText(m?m.name:'Join to get your card',60,340);x.font='600 26px system-ui,sans-serif';
  if(m){x.fillText('Member '+m.no,60,390);x.fillText('Joined '+m.date+'  |  Loves '+m.fav,60,430);const n=Object.keys(S.badges).length;x.fillText('Badges '+n+' of '+BADGES.length,60,470);}
- x.font='500 18px system-ui,sans-serif';x.fillText('https://coffeebreakmusican.itch.io',60,525);x.textAlign='right';x.fillText('Card design (c) Karen O\'Brien (Coffeebreak)',850,525);x.textAlign='left';
+ x.font='500 18px system-ui,sans-serif';x.fillText('https://songwriterkaz.github.io/coffeebreak/quest/web/fan-club/',60,525);x.textAlign='right';x.fillText('Card design (c) Karen O\'Brien (Coffeebreak)',850,525);x.textAlign='left';
  $('cardHint').textContent=m?'Download your card and share it with other fans.':'Join first to put your name on the card.';}
 $('dlCard').onclick=()=>{if(!S.member){show('join');return;}const a=document.createElement('a');a.download='coffeebreak-fan-card.png';a.href=$('cardCv').toDataURL('image/png');a.click();award('card');};
 $('sunoBtn').addEventListener('click',()=>award('listener'));$('ytBtn').addEventListener('click',()=>award('subscriber'));$('itchBtn').addEventListener('click',()=>award('explorer'));
@@ -141,6 +141,6 @@ window.CB_state=()=>({member:!!S.member,badges:Object.keys(S.badges).length,post
 <img alt="Coffeebreak logo" src="cb-logo.jpg" style="width:72px;height:72px;float:left;margin:0 10px 6px 0;border-radius:50%"/>
 <b>Coffeebreak Fan Club</b><br/>Coffeebreak app by Karen O'Brien. US$10 on the Meta Horizon Store.<br style="clear:both"/>
 <p style="margin:8px 0">Karen O'Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical items they bought, but may not copy them or make their own versions. Coffeebreak claims no copyright or ownership of any third-party brands named; they belong to their owners and are named only for description.</p>
-<p style="margin:8px 0"><a href="https://songwriterkaz.github.io/coffeebreak/" rel="noopener" target="_blank">More Coffeebreak apps</a> · <a href="https://coffeebreakmusican.itch.io" rel="noopener" target="_blank">Coffeebreak on itch</a> · <a href="privacy.html">Privacy</a></p>
+<p style="margin:8px 0"><a href="https://songwriterkaz.github.io/coffeebreak/" rel="noopener" target="_blank">More Coffeebreak apps</a> · <a href="privacy.html">Privacy</a></p>
 <p style="margin:8px 0"><a href="https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st" rel="noopener" target="_blank">Donate to Karen on GoFundMe</a></p>
 <p id="cbfooter" style="margin:8px 0">Supporting the future with <a href="https://www.tesla.com" rel="noopener" target="_blank">Tesla</a> and <a href="https://www.starlink.com" rel="noopener" target="_blank">Starlink</a></p></div></body></html>

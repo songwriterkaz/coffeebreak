@@ -22,7 +22,7 @@ Starlink: https://www.starlink.com
 Donate to Karen on GoFundMe: https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st
 
 More Coffeebreak apps: https://songwriterkaz.github.io/coffeebreak/
-Coffeebreak on itch: https://coffeebreakmusican.itch.io
+This app: https://songwriterkaz.github.io/coffeebreak/quest/web/past-life-reading/
 
 Website: https://coffeebreak-quest.netlify.app/past-life-reading/
 Privacy policy: https://coffeebreak-quest.netlify.app/past-life-reading/privacy.html

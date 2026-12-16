@@ -22,7 +22,7 @@ Starlink: https://www.starlink.com
 Donate to Karen on GoFundMe: https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st
 
 More Coffeebreak apps: https://songwriterkaz.github.io/coffeebreak/
-Coffeebreak on itch: https://coffeebreakmusican.itch.io
+This app: https://songwriterkaz.github.io/coffeebreak/quest/web/beat-tip-karaoke/
 
 Website: https://coffeebreak-quest.netlify.app/beat-tip-karaoke/
 Privacy policy: https://coffeebreak-quest.netlify.app/beat-tip-karaoke/privacy.html
