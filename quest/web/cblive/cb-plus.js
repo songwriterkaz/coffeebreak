@@ -4,7 +4,7 @@
 if(window.__cbplus)return;window.__cbplus=1;
 var D=document,s=D.currentScript||{},cfg=(s.dataset||{});
 var APP=cfg.app||(D.title||'Coffeebreak').replace(/\s*[|–-].*$/,'')||'Coffeebreak';
-var URL0=cfg.url||'https://coffeebreakmusican.itch.io';
+var URL0=cfg.url||'https://songwriterkaz.github.io/coffeebreak/quest/web/cblive/';
 var LOGO=cfg.logo||'cb-plus-logo.png';
 var KIND=cfg.kind||'product';
 var KIDS=cfg.kids=='1';
@@ -66,7 +66,7 @@ function howTo(){var md=D.querySelector('meta[name=description]');var intro=HOW|
  if(HOW)steps=HOW.split(/\s*\|\s*/);else{steps=[intro||('Welcome to '+APP+'.'),'Tap or click the buttons on the screen to play and explore.','Use the Aa Help button any time for bigger text, calm mode, read aloud, sharing or full screen.'];if(D.querySelector('canvas'))steps.splice(1,0,'Drag on the picture with a finger, mouse or stylus.')}
  steps.push('Something not working? Press the yellow ? button to send a report.');
  pop('How to play '+APP,'<ol>'+steps.map(function(x){return '<li>'+esc(fixStr(x))+'</li>'}).join('')+'</ol>')}
-function link(){return (location.protocol=='http:'||location.protocol=='https:')&&!/itch\.zone|hwcdn|localhost|127\.0/.test(location.host)?location.href:URL0}
+function link(){return (location.protocol=='http:'||location.protocol=='https:')&&!/hwcdn|localhost|127\.0/.test(location.host)?location.href:URL0}
 function share(){var u=link(),t=APP+' by Coffeebreak';
  if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){});return}
  pop('Share '+APP,'<p>Copy this link and send it to a friend.</p><p><input id="cbp-link" readonly style="width:100%;padding:8px;font:15px system-ui" value="'+esc(u)+'"></p><button type="button" id="cbp-copy">Copy link</button>');

@@ -10,7 +10,7 @@ function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,nul
 list.forEach(function(t){var p=t.parentElement;if(!p||SKIP[p.tagName])return;var v=t.nodeValue;if(BAD.test(v)){hide(t);return}
 if(v.indexOf('!')>=0)t.nodeValue=v.replace(/!+/g,'.');});
 (root.querySelectorAll?root.querySelectorAll('a[href]'):[]).forEach(function(a){var h=a.getAttribute('href')||'';
-if(/coffeebreaks\.itch\.io/i.test(h))a.setAttribute('href','https://coffeebreakmusican.itch.io');if(/paypal|payid/i.test(h))hide(a)});
+if(/paypal|payid/i.test(h))hide(a)});
 (root.querySelectorAll?root.querySelectorAll('[placeholder],[title],[alt],[aria-label]'):[]).forEach(function(e){['placeholder','title','alt','aria-label'].forEach(function(k){var v=e.getAttribute(k);if(v&&v.indexOf('!')>=0)e.setAttribute(k,v.replace(/!+/g,'.'))})})}
 function run(){fix(document.body);if(document.title.indexOf('!')>=0)document.title=document.title.replace(/!+/g,'');
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)fix(n);else if(n.nodeType===3&&n.parentElement)fix(n.parentElement)});if(m.type==='characterData'&&m.target.parentElement){var v=m.target.nodeValue;if(BAD.test(v))hide(m.target);else if(v.indexOf('!')>=0)m.target.nodeValue=v.replace(/!+/g,'.')}})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
@@ -232,7 +232,7 @@ var CLIPS=[
 var CB_LATEST=[["ceW3_h606u0", "Coffeebreak TV Series – Ep 4: Drip Drip Drip Country"], ["kjfpVkxYaSQ", "Blue Line: Port Calder – Thriller Cop Trailer"], ["uOkZIvij0d0", "Coffeebreak TV Series – New Clip 1"], ["TekWhzZh12k", "Coffeebreak TV Series – New Clip 2"], ["8VSuBtq_Gtc", "Coffeebreak TV Series – New Clip 3"], ["tJ5VlRTOjUo", "Coffeebreak TV Series – New Clip 4"], ["grtE6nTLNlM", "Coffeebreak TV Series – Track 1"], ["Nu7S61IId6A", "Coffeebreak TV Series – Track 2"], ["6QLGY7iXm6M", "Coffeebreak TV Series – Track 3"], ["c0TxRERlc24", "Coffeebreak TV Series – New Clip 5"], ["X3EBh9r1ImQ", "Coffeebreak TV Series – New Clip 6"], ["LwYNcyks4bk", "Coffeebreak TV Series – New Clip 7"], ["zB1WPyoSh-E", "Coffeebreak TV Series – Part 40"], ["moO9CRw7i8k", "Coffeebreak TV Series – Part 39"], ["cGB4p5tEIz8", "Coffeebreak TV Series – Part 38"], ["37nuGA9KiIs", "Coffeebreak TV Series – Part 37"], ["S253vuj66UY", "Coffeebreak TV Series – Part 36"], ["BFz84AWbcZk", "Coffeebreak TV Series – Part 35"], ["XuEfpiFR5Bk", "Coffeebreak TV Series – Part 26"], ["7X0aFJ18Av4", "Coffeebreak TV Series – Part 25"], ["L3AoMou8-60", "Coffeebreak TV Series – Part 24"], ["BTDts8f5blo", "Coffeebreak TV Series – Part 23"], ["nGymfHN2ZHo", "Coffeebreak TV Series – Part 22"], ["lBUHNnVXX3E", "Coffeebreak TV Series – Part 21"], ["bBGKsjUPD2Y", "Coffeebreak TV Series – Part 20"], ["QOeKdHogWy0", "Coffeebreak TV Series – New Clip 8"], ["NRZRGoI_xP8", "Coffeebreak TV Series – New Clip 9"], ["2AC0kg-nEHY", "Coffeebreak TV Series – New Clip 10"], ["0NMPZz0riwY", "Coffeebreak TV Series – New Clip 11"], ["o1M-NdyOBss", "Coffeebreak TV Series – New Clip 12"], ["x54-YNNhIW0", "Coffeebreak TV Series – New Clip 13"], ["mCxhbWlwXms", "Coffeebreak TV Series – New Clip 14"], ["t-ySj0h3JjQ", "Coffeebreak TV Series – New Clip 15"], ["Ov6tOXlbyX8", "Coffeebreak TV Series – New Clip 16"], ["Msz8wnuR1iw", "Coffeebreak TV Series – New Clip 17"]];
 
 var EMAIL="songwriterkaz@gmail.com",PAYL="";
-var ITCH="https://coffeebreakmusican.itch.io",PAGE=ITCH+"/coffeebreak-clips-tv";
+var HUB="https://songwriterkaz.github.io/coffeebreak/quest/",PAGE="https://songwriterkaz.github.io/coffeebreak/quest/web/clips-tv/";
 var SUB="https://www.youtube.com/@coffeebreakTVSERIES?sub_confirmation=1",RADIO="https://www.youtube.com/@coffeebreakTVSERIES/streams",CHAN="UCNuPovMUFJDrl9fhztDgy4w";
 var SPOT="https://open.spotify.com/artist/05R0I9sslP9GnbSg6KzEr7",APPLE="https://music.apple.com/au/artist/karen-obrien/535470355",YTM="https://music.youtube.com/channel/UCbI7BchGrNInUgjm0YqB_hg";
 var BIO="Coffeebreak songwriter and creator from Newcastle NSW";
@@ -247,16 +247,16 @@ var rest=cbShuf(nw.filter(function(c){return c!==f})).slice(0,6).concat(cbShuf(C
 var seen={};seen[f.id]=1;var all=[f];rest.forEach(function(c){if(!seen[c.id]){seen[c.id]=1;all.push(c)}});
 CLIPS=all;CLIPS.forEach(function(c){c.t=c.t.replace(/(COFFEEBREAK TV SERIES ?)+/gi,"Coffeebreak TV Series ").replace(/\s+/g," ").trim()||"Coffeebreak TV Series"})})();
 var APPS=[
-{n:"Sole Trader Log",d:"Track jobs, income and expenses.",u:ITCH+"/coffeebreak-sole-trader-log"},
-{n:"Radio Pitch Builder",d:"Pitch email, press release and bio for radio in five taps.",u:ITCH+"/coffeebreak-radio-pitch-builder"},
-{n:"Music Release Desk",d:"Plan and launch your next song release.",u:ITCH+"/coffeebreak-music-release-desk"},
-{n:"Royalty Splitter",d:"Split earnings fairly with your cast or band.",u:ITCH+"/coffeebreak-acting-royalties"},
-{n:"Magazine Issue 1",d:"The first Coffeebreak magazine.",u:ITCH+"/coffeebreak-magazine-issue-1"},
-{n:"Print Your Own Bricks",d:"Design your own printable bricks.",u:ITCH+"/coffeebreak-print-your-own-bricks"},
-{n:"Coffeebreak SIM",d:"Live the Coffeebreak life.",u:ITCH+"/coffeebreak-sim"},
-{n:"Inked with Pride",d:"A proud, stigma-free tattoo design store.",u:ITCH+"/coffeebreak-inked-with-pride"},
-{n:"Pluck It VR",d:"Write what you want gone and pluck it away.",u:ITCH+"/coffeebreak-pluck-it"},
-{n:"SPARKRUNNERS",d:"A fast arcade game made by Coffeebreak.",u:ITCH+"/sparkrunners"}];
+{n:"Sole Trader Log",d:"Track jobs, income and expenses.",u:HUB},
+{n:"Radio Pitch Builder",d:"Pitch email, press release and bio for radio in five taps.",u:HUB},
+{n:"Music Release Desk",d:"Plan and launch your next song release.",u:HUB},
+{n:"Royalty Splitter",d:"Split earnings fairly with your cast or band.",u:HUB},
+{n:"Magazine Issue 1",d:"The first Coffeebreak magazine.",u:HUB},
+{n:"Print Your Own Bricks",d:"Design your own printable bricks.",u:HUB},
+{n:"Coffeebreak SIM",d:"Live the Coffeebreak life.",u:HUB},
+{n:"Inked with Pride",d:"A proud, stigma-free tattoo design store.",u:HUB},
+{n:"Pluck It VR",d:"Write what you want gone and pluck it away.",u:HUB},
+{n:"SPARKRUNNERS",d:"A fast arcade game made by Coffeebreak.",u:HUB}];
 cbShuf(APPS);
 var TIPS=[2,5,10,20],TIERS=[{n:"Supporter",a:3,d:"Name on the Supporters list"},{n:"Super Supporter",a:5,d:"Supporters list + monthly shout-out on Coffeebreak Radio"},{n:"VIP",a:10,d:"All of the above + early access to new Coffeebreak apps"}];
 var BIZ=[[{n:"Sponsor card · 1 week",a:10},{n:"Sponsor card · 1 month",a:30}],[{n:"Shout-out on Clips TV",a:5},{n:"Feature your clip for 1 month",a:15}]];
@@ -278,7 +278,7 @@ function promoCard(n){
  if(n%4===1)return '<section class="promo"><div class="pc radio"><span class="tag">LIVE 24/7</span><h3>📻 Coffeebreak Radio</h3><p>Coffeebreak songs around the clock.</p><div data-radio="1"><button class="big" onclick="radioOn(this)">▶ Play Coffeebreak Radio here</button></div><a class="big x" href="'+RADIO+'" target="_blank" rel="noopener">Open on YouTube</a></div></section>';
  if(false)return '<section class="promo"><div class="pc"><img class="l" src="logo.jpg" alt="Coffeebreak"><h3>📣 Your business here</h3><p>Local business? Put your sponsor card in front of Coffeebreak watchers from AU$10 a week.</p><button class="big" onclick="openBiz(0)">Advertise with Coffeebreak</button><button class="big x" onclick="openBiz(1)">Creators: get your clip featured</button></div></section>';
  var a=APPS[(n>>1)%APPS.length];
- return '<section class="promo"><div class="pc"><img class="l" src="logo.jpg" alt="Coffeebreak"><span class="tag">COFFEEBREAK APP</span><h3>'+esc(a.n)+'</h3><p>'+esc(a.d)+'</p><a class="big" href="'+a.u+'" target="_blank" rel="noopener" onclick="once(\'app-'+a.n+'\',2)">Check it out on itch</a><a class="big x" href="'+ITCH+'" target="_blank" rel="noopener">See all Coffeebreak apps and stores</a><p style="font-size:12px;margin-top:10px">+2 points once a day each. Points have no cash value.</p></div></section>'}
+ return '<section class="promo"><div class="pc"><img class="l" src="logo.jpg" alt="Coffeebreak"><span class="tag">COFFEEBREAK APP</span><h3>'+esc(a.n)+'</h3><p>'+esc(a.d)+'</p><a class="big" href="'+a.u+'" target="_blank" rel="noopener" onclick="once(\'app-'+a.n+'\',2)">Open on Coffeebreak</a><a class="big x" href="'+HUB+'" target="_blank" rel="noopener">See all Coffeebreak apps and stores</a><p style="font-size:12px;margin-top:10px">+2 points once a day each. Points have no cash value.</p></div></section>'}
 function render(){Object.keys(players).forEach(killP);
  $("moods").innerHTML=MOODS.map(function(m){return '<button class="'+(m==mood?'on':'')+'">'+m+'</button>'}).join("");
  [].forEach.call($("moods").children,function(b){b.onclick=function(){mood=b.textContent;shown=PER;render()}});
@@ -289,7 +289,7 @@ function render(){Object.keys(players).forEach(killP);
   '<div class="side"><button class="hot" onclick="openSup(0)"><i>💖</i>Tip</button><button onclick="openSong('+i+')"><i>🎵</i>Song</button><button onclick="openShare()"><i>↗</i>Share</button><button onclick="showPts()"><i>⭐</i>Points</button></div></section>';
   if(i%5==4)h+=promoCard(n++)});
  h+='<section class="endsec"><div class="more">'+(list.length>shown?'<button class="b" onclick="moreClips()">Load more clips</button>':'')+
- '<div class="pc" style="margin:14px auto"><h3>Shop Coffeebreak</h3><p>'+BIO+'.</p><a class="big" href="'+ITCH+'" target="_blank" rel="noopener">Coffeebreak apps, games and stores</a><button class="big" onclick="openSup(1)">Become a Supporter from $3/month</button><button class="big x" onclick="$(\'earnD\').showModal()">Earn points and prizes</button></div></div>'+
+ '<div class="pc" style="margin:14px auto"><h3>Shop Coffeebreak</h3><p>'+BIO+'.</p><a class="big" href="'+HUB+'" target="_blank" rel="noopener">Coffeebreak apps, games and stores</a><button class="big" onclick="openSup(1)">Become a Supporter from $3/month</button><button class="big x" onclick="$(\'earnD\').showModal()">Earn points and prizes</button></div></div>'+
  '<p class="disc">© Karen Elizabeth O\'Brien (Coffeebreak). Karen keeps all rights to this app, its music, clips and artwork. Buyers may resell physical items they buy, but may not copy them. Brand names mentioned belong to their owners, and Coffeebreak claims no ownership of third-party brands. Points have no cash value. Prizes depend on real earnings and are never guaranteed.</p>'+
  '<footer id="cbFoot"><h3>🎵 Stream my music</h3><a class="m" style="background:#c4302b" href="'+RADIO+'" target="_blank" rel="noopener">📻 Coffeebreak Radio 24/7 (YouTube)</a><a class="m" style="background:#1db954" href="'+SPOT+'" target="_blank" rel="noopener">Listen on Spotify</a><a class="m" style="background:#fa2d48" href="'+APPLE+'" target="_blank" rel="noopener">Listen on Apple Music</a><a class="m" style="background:#212121" href="'+YTM+'" target="_blank" rel="noopener">Listen on YouTube Music</a>'+
  '<a class="sub" href="'+SUB+'" target="_blank" rel="noopener">▶ Subscribe to Coffeebreak TV Series</a><div class="tl"><a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla</a> · <a href="https://www.starlink.com" target="_blank" rel="noopener">Starlink</a></div></footer></section>';
@@ -356,6 +356,6 @@ setTimeout(function(){var s=document.createElement("script");s.src="https://www.
 <img alt="Coffeebreak logo" src="cb-logo.jpg" style="width:72px;height:72px;float:left;margin:0 10px 6px 0;border-radius:50%"/>
 <b>Coffeebreak Clips TV</b><br/>Coffeebreak app by Karen O'Brien. US$10 on the Meta Horizon Store.<br style="clear:both"/>
 <p style="margin:8px 0">Karen O'Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical items they bought, but may not copy them or make their own versions. Coffeebreak claims no copyright or ownership of any third-party brands named; they belong to their owners and are named only for description.</p>
-<p style="margin:8px 0"><a href="https://songwriterkaz.github.io/coffeebreak/" rel="noopener" target="_blank">More Coffeebreak apps</a> · <a href="https://coffeebreakmusican.itch.io" rel="noopener" target="_blank">Coffeebreak on itch</a> · <a href="privacy.html">Privacy</a></p>
+<p style="margin:8px 0"><a href="https://songwriterkaz.github.io/coffeebreak/" rel="noopener" target="_blank">More Coffeebreak apps</a> · <a href="privacy.html">Privacy</a></p>
 <p style="margin:8px 0"><a href="https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st" rel="noopener" target="_blank">Donate to Karen on GoFundMe</a></p>
 <p id="cbq-ai-note" style="margin:8px 0">AI disclosure: some pictures, video, music or text in this app were made with help from AI tools.</p><p id="cbfooter" style="margin:8px 0">Supporting the future with <a href="https://www.tesla.com" rel="noopener" target="_blank">Tesla</a> and <a href="https://www.starlink.com" rel="noopener" target="_blank">Starlink</a></p></div></body></html>
