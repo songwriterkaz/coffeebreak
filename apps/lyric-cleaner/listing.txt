@@ -18,6 +18,6 @@ Radio / Suno friendly mode also flags swearing and explicit words, with clean sw
 
 This is a helper, not legal advice. Always read your lyrics yourself.
 
-Made by Coffeebreak, Newcastle NSW: https://coffeebreaks.itch.io
+Made by Coffeebreak, Newcastle NSW: https://songwriterkaz.github.io/coffeebreak/
 
 Rights: Coffeebreak (Karen O'Brien) keeps all rights to this app and its designs. Buyers may resell physical items but may not copy them or make their own versions.

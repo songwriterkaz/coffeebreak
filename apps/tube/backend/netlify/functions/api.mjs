@@ -4,11 +4,11 @@ import { createHash, randomUUID } from 'node:crypto';
 const P = '8chc6tjv', DS = 'production', PRIVDS = 'orders', V = 'v2024-01-01';
 const TOKEN = process.env.SANITY_TOKEN;
 const MAX_CHUNK = 4 * 1024 * 1024, MAX_CHUNKS = 15, HIDE_AT = 3;
-const ORIGINS = [/^https:\/\/coffeebreaks\.itch\.io$/, /^https:\/\/[a-z0-9-]+\.itch\.zone$/, /^https:\/\/html-classic\.itch\.zone$/, /^https:\/\/coffeebreak-tube[a-z0-9-]*\.netlify\.app$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/, /^null$/];
+const ORIGINS = [/^https:\/\/coffeebreak-tube[a-z0-9-]*\.netlify\.app$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/, /^null$/];
 const hits = new Map();
 function cors(req) {
   const o = req.headers.get('origin') || '';
-  return { 'Access-Control-Allow-Origin': ORIGINS.some(r => r.test(o)) ? o : 'https://coffeebreaks.itch.io', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'content-type,x-cb-profile,x-cb-key', 'Vary': 'Origin' };
+  return { 'Access-Control-Allow-Origin': ORIGINS.some(r => r.test(o)) ? o : 'https://songwriterkaz.github.io/coffeebreak/', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'content-type,x-cb-profile,x-cb-key', 'Vary': 'Origin' };
 }
 const J = (req, data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...cors(req) } });
 const hash = s => createHash('sha256').update(String(s)).digest('hex');

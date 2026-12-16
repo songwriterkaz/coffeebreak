@@ -71,7 +71,7 @@ a{color:#ad1457;font-weight:700}
 <button class="btn br" id="bChg">Change my name</button><button class="btn br" id="bHome">Go back</button>
 <small><b>Disclaimer.</b> Coffeebreak WifiPhone Names is an app that needs WiFi or internet. It is not a mobile SIM and has no real phone number. It cannot call 000 or any emergency service, so always keep a real phone for emergencies. Calls go device to device and may not connect on some networks.</small>
 <small><b>Rights.</b> &copy; Coffeebreak. Coffeebreak keeps all rights to this product, its designs, app, name and logo. Buyers and fans may resell the items they bought, but may not copy the designs or the app, or make or sell their own versions.</small>
-<p><a href="https://coffeebreaks.itch.io" target="_blank" rel="noopener">Real Coffeebreak phones available</a></p></section>
+<p>Real Coffeebreak phones available</p></section>
 </main>
 <div id="call"><div class="av" id="cav"></div><div id="ct"></div><div id="cs"></div><div id="cb"></div></div>
 <audio id="ra" autoplay playsinline></audio>
@@ -212,15 +212,15 @@ s.stream=await media();if(S!==s){try{s.stream.getTracks().forEach(t=>t.stop())}c
 s.t=setTimeout(()=>fail('lost'),15000);try{s.dc.send({type:'accept'})}catch(e){fail('lost')}}
 
 /* QR to connect: my QR holds a link, and opening or scanning a link adds that name to the list */
-const ITCH='https://coffeebreaks.itch.io/coffeebreak-wifiphone-names';
+const ITCH='https://songwriterkaz.github.io/coffeebreak/apps/wifiphone-names/';
 let PEND=null;
-function baseUrl(){try{const h=location.hostname;if(/^https?:$/.test(location.protocol)&&!/itch\.zone|hwcdn|itch\.io/.test(h))return location.origin+location.pathname}catch(e){}return ITCH}
+function baseUrl(){try{const h=location.hostname;if(/^https?:$/.test(location.protocol)&&!/hwcdn/.test(h))return location.origin+location.pathname}catch(e){}return ITCH}
 function myLink(){return me&&me.n?baseUrl()+'?add='+encodeURIComponent(me.n):''}
 function addFrom(u){const m=/[?&#]add=([^&#]*)/.exec(String(u||''));if(!m)return '';let n='';try{n=decodeURIComponent(m[1].replace(/\+/g,' '))}catch(e){return ''}
  n=clean(n.slice(0,20));return n&&/[\p{L}\p{N}]/u.test(n)?n:''}
 function seenAdds(){return L.g('seen',[])}
 function grabAdd(){let n=addFrom(location.search)||addFrom(location.hash);let from='link';
- if(!n){try{if(document.referrer&&/itch\.io/.test(new URL(document.referrer).hostname))n=addFrom(document.referrer)}catch(e){}}
+ 
  try{history.replaceState(null,'',location.pathname)}catch(e){}
  if(!n)return;PEND={n,from}}
 function pendNote(){const e=$('pendNote');if(PEND){e.hidden=false;e.textContent=PEND.n+' shared a QR code with you. First pick your own name below, and then '+PEND.n+' will be added to your names.'}else e.hidden=true}
@@ -298,7 +298,7 @@ async function startScan(){tidy=0;show('sScan');scs('Opening the camera','wait')
   if(txt)gotLink(txt,1)}catch(e){}scanBusy=0},300)}
 $('homeAddB').onclick=()=>{const n=HOLD;HOLD=null;if(n){addName(n);const a=seenAdds();a.push(slug(n));L.s('seen',a.slice(-50))}homeCard()};
 function hmsg(t,cls){const e=$('homeMsg');e.textContent=t;e.className='note '+(cls||'')}
-function parseAny(t){t=String(t||'').trim();if(!t)return '';let n=addFrom(t);if(n)return n;if(/^(https?:\/\/|www\.)/i.test(t)||/itch\.io/i.test(t))return '';t=clean(t.slice(0,20));return t&&/[\p{L}\p{N}]/u.test(t)?t:''}
+function parseAny(t){t=String(t||'').trim();if(!t)return '';let n=addFrom(t);if(n)return n;if(/^(https?:\/\/|www\.)/i.test(t))return '';t=clean(t.slice(0,20));return t&&/[\p{L}\p{N}]/u.test(t)?t:''}
 $('homeGo').onclick=()=>{const t=$('inHome').value.trim();if(!t)return hmsg('Please type or paste a link or a name in the box first.','bad');const n=parseAny(t);if(!n)return hmsg('That link has no name in it. Ask your friend to show their QR code again and tap Copy link, or just type their name.','bad');
  const r=addName(n);if(r=='added'||r=='have'){const a=seenAdds();a.push(slug(n));L.s('seen',a.slice(-50));$('inHome').value='';hmsg(r=='added'?n+' is added.':n+' is already in your list.')}else if(r=='self')hmsg('That is your own name. Ask your friend for theirs.','bad')};
 $('inHome').onkeydown=e=>{if(e.key=='Enter')$('homeGo').click()};

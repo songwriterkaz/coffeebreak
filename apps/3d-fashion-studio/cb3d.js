@@ -63,11 +63,11 @@ CB.exportCount=0;
 CB.stlBytes=function(obj){obj.updateMatrixWorld(true);const ex=new T.STLExporter();const dv=ex.parse(obj,{binary:true});return dv;};
 CB.download=function(data,name){const b=new Blob([data],{type:'model/stl'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);};
 CB.exportSTL=function(obj,name){
-  if(CB.DEMO&&CB.exportCount>=3){CB.toast('The free demo saves 3 STL files per visit. Get the full version on itch.io for unlimited saves');return null;}
+  if(CB.DEMO&&CB.exportCount>=3){CB.toast('The free demo saves 3 STL files per visit. Get the full version for unlimited saves');return null;}
   const dv=CB.stlBytes(obj);CB.exportCount++;window.CB_LAST_STL=dv;CB.download(dv,name);
   const tris=dv.getUint32(80,true);CB.toast('Saved '+name+' ('+tris+' triangles)');return dv;};
 CB.toast=function(msg){let t=document.getElementById('cbtoast');if(!t){t=document.createElement('div');t.id='cbtoast';document.body.appendChild(t);}t.textContent=msg;t.className='show';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',3500);};
-CB.locked=function(feature){if(!CB.DEMO)return false;CB.toast(feature+' is in the full version on itch.io');return true;};
+CB.locked=function(feature){if(!CB.DEMO)return false;CB.toast(feature+' is in the full version');return true;};
 CB.dims=function(obj){const b=new T.Box3().setFromObject(obj);if(b.isEmpty())return '';const s=b.getSize(new T.Vector3());return s.x.toFixed(1)+' x '+s.y.toFixed(1)+' x '+s.z.toFixed(1)+' mm';};
 
 // Easy size picker: tabs of big tap buttons. tabs={Tab:[[label,value],...]}

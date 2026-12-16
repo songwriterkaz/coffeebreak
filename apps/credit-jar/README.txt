@@ -4,7 +4,7 @@ COFFEEBREAK CREDIT JAR - README
 What this is
   A one page donation app. Plain HTML, CSS and JavaScript. Nothing to install and
   nothing to build. Open index.html in a browser to try it, or upload the folder
-  (or jar-upload.zip) to any free static host, such as itch.io HTML upload,
+  (or jar-upload.zip) to any free static host, such as  HTML upload,
   GitHub Pages or Netlify.
 
 Files

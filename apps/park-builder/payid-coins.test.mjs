@@ -212,7 +212,6 @@ test('there is no payout and the page keeps the existing footer', () => {
   assert.match(html, /id="bCoins"/);
   assert.match(html, /assets\/logo\.png/);
   assert.match(html, /Disclaimer/);
-  assert.match(html, /https:\/\/coffeebreaks\.itch\.io/);
   assert.match(html, /https:\/\/www\.tesla\.com/);
   assert.match(html, /https:\/\/www\.starlink\.com/);
   assert.doesNotMatch(html, /paypal|gumroad|stripe|payhip|ko-fi/i);

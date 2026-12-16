@@ -3,7 +3,7 @@
 var KIND=window.CBSIM_KIND,PRE=KIND==='lite'?'cbl_':'cb_',$=function(s){return document.querySelector(s)};
 var g=function(k,d){try{var v=localStorage.getItem('cbsim_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},p=function(k,v){try{localStorage.setItem('cbsim_'+k,JSON.stringify(v))}catch(e){}};
 function me(){try{return JSON.parse(localStorage.getItem(PRE+'num'))}catch(e){return null}}
-function base(){var h=location.host;return /^http/.test(location.protocol)&&!/itch\.zone|hwcdn|itch\.io|localhost/.test(h)?location.origin+location.pathname:(KIND==='lite'?'https://songwriterkaz.github.io/coffeebreak-wifisim-lite-plus/':'https://songwriterkaz.github.io/coffeebreak-wifisim-plus/')}
+function base(){var h=location.host;return /^http/.test(location.protocol)&&!/hwcdn|localhost/.test(h)?location.origin+location.pathname:(KIND==='lite'?'https://songwriterkaz.github.io/coffeebreak-wifisim-lite-plus/':'https://songwriterkaz.github.io/coffeebreak-wifisim-plus/')}
 function link(){return base()+'?add='+me()}
 var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var css=document.createElement('style');css.textContent=

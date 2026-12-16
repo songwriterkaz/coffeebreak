@@ -391,7 +391,7 @@ toUI();preset();
 var MODE="paid",APP=(document.title||location.pathname).slice(0,60),KEY="cb2back:"+location.pathname;
 var $=function(i){return document.getElementById(i)};
 $("cb2b-sub").textContent=MODE==="paid"?"Bought the app? Get $2 back":"Support Coffeebreak & unlock extras — get $2 back";
-$("cb2b-how").textContent=MODE==="paid"?"Bought this app on itch.io? Enter your PayID below and $2 comes back to you.":"Everything in this app stays free. If you'd like to support Coffeebreak and unlock extras, buy the app on itch.io, then claim $2 back here.";
+$("cb2b-how").textContent=MODE==="paid"?"Bought this app? Enter your PayID below and $2 comes back to you.":"Everything in this app stays free. If you'd like to support Coffeebreak and unlock extras, buy the app, then claim $2 back here.";
 function show(c){$("cb2b-form").style.display="none";$("cb2b-done").style.display="block";$("cb2b-refout").textContent=c.ref;$("cb2b-donetxt").textContent="$2 back to "+c.payid+" — status: waiting for Karen to confirm your payment.";}
 var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
 if(saved&&saved.ref)show(saved);

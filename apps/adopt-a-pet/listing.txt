@@ -30,7 +30,7 @@ Part 2, Pre-order pet supplies. Products (12), prices in AUD:
 How to order: add items to your pre-order, enter your details, then pay by PayID (darkokaz@gmx.com) or Bitcoin using the reference shown on screen. Press the email button to send your order to songwriterkaz@gmail.com. Payments are not detected automatically. Your order is confirmed once the payment has been checked by hand.
 Honest notes: Coffeebreak is not a rescue, does not sell or rehome animals, is not connected to the listed organisations, and buying here sends nothing to them. No veterinary or medical advice. Pet accessories only, made to order.
 Coffeebreak songwriter and creator from Newcastle NSW.
-Itch: https://coffeebreaks.itch.io
+Itch: https://songwriterkaz.github.io/coffeebreak/
 Kind: HTML, playable in browser. Viewport 1000x800, mobile friendly. Price: free to view (no payments through itch).
 Tags: adopt, cat, dog, pet, rescue, pet supplies, pet bed, collar, pre-order, store, coffeebreak
 

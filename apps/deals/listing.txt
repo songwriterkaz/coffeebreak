@@ -12,5 +12,5 @@ Coffeebreak Deals is a free voucher maker from Coffeebreak, Newcastle NSW, run b
 - Deal finder: a coupon wallet, price-drop watch notes, current Coffeebreak codes and links to legit deal sites. It is a web app, not a browser extension, so it does not scrape or change other stores.
 Privacy: to stop vouchers being reused, IP addresses are checked in hashed form only and never stored as is (Australian Privacy Principles).
 Support Coffeebreak: Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com
-More apps: https://coffeebreaks.itch.io
+More apps: https://songwriterkaz.github.io/coffeebreak/
 Rights: Karen keeps all rights. You may not copy this app or make your own versions.

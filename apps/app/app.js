@@ -8,7 +8,7 @@ let me=get('num');if(!me){const a=new Uint32Array(2);crypto.getRandomValues(a);m
 $('#me').textContent=me;
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const FULL=location.href.split('#')[0].split('?')[0];
-const LINK=(/itch\.zone|hwcdn|itch\.io|localhost|^file/.test(location.host+location.protocol)?FULL:location.origin+location.pathname)+'?add='+me;
+const LINK=(/hwcdn|localhost|^file/.test(location.host+location.protocol)?FULL:location.origin+location.pathname)+'?add='+me;
 // sky art: stars and a rocket
 (()=>{const sky=$('#sky'),cols=['#ffeb3b','#fff','#80d8ff','#ccff90','#ff80ab'];for(let i=0;i<14;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');const z=10+Math.random()*16;s.style.cssText=`width:${z}px;left:${Math.random()*96}%;top:${Math.random()*96}%;animation-delay:${(Math.random()*3).toFixed(2)}s`;s.innerHTML=`<path fill="${cols[i%5]}" d="M12 1l3 7.5 8 .6-6.1 5.2 1.9 7.8L12 17.8 5.2 22.1l1.9-7.8L1 9.1l8-.6z"/>`;sky.appendChild(s)}
  const r=document.createElementNS('http://www.w3.org/2000/svg','svg');r.id='rocket';r.setAttribute('viewBox','0 0 40 80');r.innerHTML='<path d="M20 2C30 14 32 30 30 52H10C8 30 10 14 20 2z" fill="#eceff1"/><circle cx="20" cy="26" r="6" fill="#40c4ff" stroke="#546e7a" stroke-width="2"/><path d="M10 40L2 58l8-2zM30 40l8 18-8-2z" fill="#ff1744"/><path d="M13 54h14l-7 22z" fill="#ffab00"/>';sky.appendChild(r)})();
@@ -140,4 +140,4 @@ if(inFrame)showFull();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.__kids={pinKey,setPin,saveMum,me:()=>me,ready:()=>ready,sirenOn,sirenOff,siren:()=>sir,msgs:()=>msgs,toMum};
 
-;try{const g=document.querySelector('img[src="getapp-qr.png"]');if(g&&g.parentNode)CBQL.after(g.parentNode,'https://coffeebreaks.itch.io/coffeebreak-wifiphone-kids-apple',{label:'Get the app. QR not working? Tap this link instead',text:'Tap here to get the app'})}catch(e){}
+;try{const g=document.querySelector('img[src="getapp-qr.png"]');if(g&&g.parentNode)CBQL.after(g.parentNode,'https://songwriterkaz.github.io/coffeebreak/apps/wifiphone-kids-apple/',{label:'Get the app. QR not working? Tap this link instead',text:'Tap here to get the app'})}catch(e){}

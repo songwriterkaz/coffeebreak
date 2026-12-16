@@ -4,7 +4,7 @@ compatibility_date = "2026-10-01"
 rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
 
 [vars]
-ALLOWED_ORIGIN = "*"          # set to the itch.io page origin once known
+ALLOWED_ORIGIN = "*"          # set to the  page origin once known
 CONFIRM_ORDERS = "false"      # "false" = Printful draft (Karen confirms in Printful); "true" = fully confirmed
 DESIGN_BASE_URL = "https://REPLACE-with-public-folder-holding-designs"
 # PRINTFUL_STORE_ID = ""      # only needed for an account-level token

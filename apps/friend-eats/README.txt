@@ -54,11 +54,11 @@ BRANDING AND RIGHTS
 Coffeebreak logo (../../two-plates/logo.png). Coffeebreak keeps all rights to its products,
 designs, apps, name and logo. Fans may not copy this app or make their own
 versions of it. Uber Eats is a trademark of its owner and is not affiliated with
-Coffeebreak. More from Coffeebreak: https://coffeebreaks.itch.io
+Coffeebreak. More from Coffeebreak: https://songwriterkaz.github.io/coffeebreak/
 
 FILES
 index.html   the whole app (plain HTML, CSS and JS, works offline)
 ../../two-plates/logo.png     Coffeebreak logo
 
-For itch.io: upload the zip as an HTML project, played in the browser. Keep the
+For : upload the zip as an HTML project, played in the browser. Keep the
 itch description free of any address.
