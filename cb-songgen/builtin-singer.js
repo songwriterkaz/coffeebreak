@@ -81,7 +81,7 @@
 
   function feelOf(prompt) {
     const text = String(prompt || '').toLowerCase();
-    let bpm = 104;
+    let bpm = 73;
     const bpmMatch = text.match(/(\d{2,3})\s*bpm/);
     if (bpmMatch) bpm = Math.max(72, Math.min(160, +bpmMatch[1]));
     else if (/slow|sad|lullaby|ballad/.test(text)) bpm = 78;
@@ -136,7 +136,7 @@
       t = Math.round(t / step) * step;
       degree = Math.max(0, Math.min(11, degree + Math.floor(rng() * 5) - 2));
       let midi = scalePitch(feel.key, scale, degree, 60) + (lift || 0);
-      midi = Math.max(57, Math.min(76, midi));
+      midi = Math.max(52, Math.min(64, midi));
       notes.push({
         text: syl.text,
         vowel: syl.vowel,

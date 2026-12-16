@@ -9,8 +9,8 @@ const SECTIONS = ["verse", "chorus", "verse", "chorus", "bridge", "chorus"];
 
 export function bpmOf(style) {
   const match = String(style || "").match(/(\d{2,3})\s*bpm/i);
-  const bpm = match ? Number(match[1]) : 110;
-  return Math.max(60, Math.min(180, bpm || 110));
+  const bpm = match ? Number(match[1]) : 77;
+  return Math.max(60, Math.min(180, bpm || 77));
 }
 
 export function songSeconds(song) {
@@ -39,9 +39,6 @@ export function arrangeNotes(song, seconds) {
   const style = (song && song.style) || "";
   const beat = 60 / bpmOf(style);
   const step = beat / 2;
-  const minor = /sad|minor|blues|soul|ballad/i.test(style);
-  const low = /bass|male/i.test(style) ? 196 : 262;
-  const root = /lofi|slow|calm/i.test(style) ? low * 0.75 : low;
   const scale = [0, 2, 4, 5, 7, 9, 11];
   const sectionLen = seconds / SECTIONS.length;
   const notes = [];
@@ -53,9 +50,9 @@ export function arrangeNotes(song, seconds) {
     const word = words[wi % words.length];
     wi += 1;
     const degree = ((word.charCodeAt(0) + word.length + lift) % scale.length);
-    const freq = root * 2 * Math.pow(2, scale[degree] / 12);
-    const midi = Math.round(69 + 12 * Math.log(freq / 440) / Math.LN2);
-    notes.push({ w: word, p: Math.max(52, Math.min(76, midi)), t: +t.toFixed(3), d: +(step * 0.9).toFixed(3), section: section });
+    let midi = 55 + scale[degree];
+    if (section === "chorus") midi += 2;
+    notes.push({ w: word, p: Math.max(52, Math.min(64, midi)), t: +t.toFixed(3), d: +(step * 0.92).toFixed(3), section: section });
     t += step;
   }
   return notes;

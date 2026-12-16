@@ -111,7 +111,7 @@
       prompt: composePrompt(input),
       seconds: clampSeconds(input.seconds),
       seed: seed,
-      bpm: Math.max(72, Math.min(140, Math.round(+input.bpm || 110))),
+      bpm: Math.max(72, Math.min(140, Math.round(+input.bpm || 77))),
     };
   }
 
@@ -171,7 +171,7 @@
         return setNamed(schema, {
           caption: job.prompt,
           lyrics: formatLyrics(job.lyrics),
-          bpm: job.bpm || 110,
+          bpm: job.bpm || 77,
           duration: duration,
           seed: job.seed,
           steps: 8,
@@ -179,7 +179,7 @@
           lm_model_select: 'acestep-5Hz-lm-1.7B-Q8_0.gguf',
         });
       }
-      return [job.prompt, formatLyrics(job.lyrics), job.bpm || 110, duration, job.seed, 8, 'None (no LoRA)', 'acestep-5Hz-lm-1.7B-Q8_0.gguf'];
+      return [job.prompt, formatLyrics(job.lyrics), job.bpm || 77, duration, job.seed, 8, 'None (no LoRA)', 'acestep-5Hz-lm-1.7B-Q8_0.gguf'];
     }
     return setNamed(schema, {
       selected_model: 'acestep-v15-xl-turbo',

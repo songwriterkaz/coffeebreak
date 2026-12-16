@@ -413,7 +413,7 @@
       genre: 'Pop',
       key: 0,
       minor: false,
-      bpm: 110,
+      bpm: 77,
       voiceId: C.defaultVoiceId(lyrics),
     };
     if (!more) return base;
@@ -492,7 +492,7 @@
       </div>
       <details id="createMore"><summary>More choices</summary>
         <div class="row"><label class="mini">Title <input id="createTitle" type="text" maxlength="80"></label>
-          <label class="mini">BPM <input id="createBpm" type="number" min="72" max="140" value="110"></label></div>
+          <label class="mini">BPM <input id="createBpm" type="number" min="72" max="140" value="77"></label></div>
         <div class="row"><label class="mini">Mood <select id="createMood"></select></label>
           <label class="mini">Style <select id="createGenre"></select></label>
           <label class="mini">Key <select id="createKey"></select></label>

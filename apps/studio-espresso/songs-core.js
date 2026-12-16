@@ -73,7 +73,7 @@
     const genre = GENRES.includes(input.genre) ? input.genre : 'Pop';
     let key = Math.max(0, Math.min(11, input.key | 0));
     let minor = !!input.minor;
-    let bpm = Math.max(72, Math.min(140, Math.round(+input.bpm || 110)));
+    let bpm = Math.max(72, Math.min(140, Math.round(+input.bpm || 77)));
     const text = String(input.description || '').toLowerCase();
     const matched = [];
     const genreHits = ALIASES.concat(GENRES.map(g => [g.toLowerCase(), g])).sort((a, b) => b[0].length - a[0].length);
@@ -119,7 +119,7 @@
     const groups = lines.map(wordsOf).filter(g => g.length);
     const words = groups.flat();
     if (words.length < 2) throw new Error('Write at least two words to sing.');
-    const beat = 60 / Math.max(72, Math.min(140, bpm || 110));
+    const beat = 60 / Math.max(72, Math.min(140, bpm || 77));
     const seq = (notes || []).filter(n => n && n.l > 0.05);
     const span = seq.reduce((m, n) => Math.max(m, (n.s != null ? +n.s : 0) + (+n.l || 1)), 1);
     const out = [];
@@ -221,7 +221,7 @@
     if (wordsOf(text).length < 1 || (!line && wordsOf(text).length < 2)) throw new Error('Write at least two words to sing.');
     if (typeof opts.onStatus === 'function') opts.onStatus('Singing with the Coffeebreak voice.');
     const voice = voiceModule(opts);
-    const bpm = Math.max(72, Math.min(140, opts.bpm || 110));
+    const bpm = Math.max(72, Math.min(140, opts.bpm || 77));
     const notes = (opts.notes && opts.notes.length) ? opts.notes : defaultNotes(wordsOf(text).length, opts.seed, opts.key);
     const score = buildScore(text, notes, bpm);
     if (opts.seconds && score.seconds > 0.2) {

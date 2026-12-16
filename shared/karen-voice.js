@@ -39,7 +39,9 @@
     const api = grainsApi();
     if (!api) return [];
     cached = api.grains.map(function (g) {
-      return { id: g.id, hz: g.hz, pcm: decodeGrain(g.b64) };
+      const raw = decodeGrain(g.b64);
+      const warm = lowerFormants(raw, g.hz);
+      return { id: g.id, hz: warm.hz, pcm: warm.pcm };
     });
     return cached;
   }
@@ -49,10 +51,34 @@
     return m ? m[0] : 'a';
   }
 
-  function pickGrain(list, vowel) {
-    for (let i = 0; i < list.length; i++) if (list[i].id === vowel) return list[i];
-    return list[0];
+  const FORMANT = 0.88;
+
+  function lowerFormants(pcm, hz) {
+    const n = Math.max(8, Math.floor(pcm.length / FORMANT));
+    const out = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const x = i * FORMANT;
+      const a = x | 0;
+      const f = x - a;
+      const s0 = pcm[Math.min(pcm.length - 1, a)] || 0;
+      const s1 = pcm[Math.min(pcm.length - 1, a + 1)] || 0;
+      out[i] = s0 * (1 - f) + s1 * f;
+    }
+    return { pcm: out, hz: hz * FORMANT };
   }
+
+  function pickGrain(list, vowel, targetHz) {
+    let best = list[0];
+    let bestScore = 1e9;
+    for (let i = 0; i < list.length; i++) {
+      const g = list[i];
+      const cents = Math.abs(1200 * Math.log(g.hz / targetHz) / Math.LN2);
+      const score = cents + (g.id === vowel ? 0 : 200);
+      if (score < bestScore) { best = g; bestScore = score; }
+    }
+    return best;
+  }
+
 
   function midiHz(p) {
     return 440 * Math.pow(2, (p - 69) / 12);
@@ -62,7 +88,7 @@
     const out = new Float32Array(nOut);
     const period = Math.max(8, Math.round(SR / f0));
     const syn = Math.max(8, Math.round(SR / targetHz));
-    const half = Math.max(period, syn);
+    const half = period;
     const epochs = [];
     for (let c = period; c + period < grain.length; c += period) epochs.push(c);
     if (!epochs.length) return out;
@@ -188,8 +214,8 @@
     const n = Math.ceil(seconds * SR);
     const mono = new Float32Array(n);
     notes.forEach(function (note) {
-      const grain = pickGrain(list, vowelOf(note.w));
-      const target = midiHz(Math.max(48, Math.min(84, note.p || 67)));
+      const target = midiHz(Math.max(48, Math.min(76, note.p || 60)));
+      const grain = pickGrain(list, vowelOf(note.w), target);
       const start = Math.max(0, Math.floor(note.t * SR));
       const len = Math.max(8, Math.floor(note.d * SR));
       const tone = psola(grain.pcm, grain.hz, target, len);
