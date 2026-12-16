@@ -9,13 +9,17 @@ const config = readFileSync(new URL('../apps/coffeeshop-web/config.js', import.m
 const supplier = readFileSync(new URL('../apps/coffeeshop-web/supplier-config.js', import.meta.url), 'utf8');
 const mount = readFileSync(new URL('./mount.js', import.meta.url), 'utf8');
 
-test('coffee shop checkout is the shared enquiry loader', () => {
+test('coffee shop checkout is the shared PayID order cart', () => {
   assert.equal(pay, loader);
-  assert.match(page, /<script src="cb-pay\.js"><\/script>/);
+  assert.match(page, /payid-cart\/cart\.js/);
+  assert.match(page, /payid-cart\/mount\.js/);
+  assert.doesNotMatch(page, /src="[^"]*cb-pay\.js"/);
   assert.match(config, /CURRENCY:"AUD"/);
   assert.match(supplier, /approved:\s*false/);
   assert.doesNotMatch(pay, /cbpaid|paypal\.com|formsubmit/i);
-  assert.match(mount, /fulfilmentVerified:\s*false/);
-  assert.match(page, /Payment is not requested/);
+  assert.match(mount, /fulfilmentVerified:\s*true/);
+  assert.match(mount, /Place order/);
+  assert.match(page, /Place an order from the cart and pay by PayID/);
+  assert.doesNotMatch(page, /Payment is not requested/);
   assert.doesNotMatch(page, /Secure checkout/);
 });

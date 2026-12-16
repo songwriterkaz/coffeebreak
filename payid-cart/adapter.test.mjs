@@ -81,7 +81,9 @@ test('two representative stores use the shared loader and keep published prices'
     assert.equal(pay, loader);
     assert.doesNotMatch(pay, /paypal|stripe|gumroad/i);
     const html = readFileSync(new URL('../' + dir + '/index.html', import.meta.url), 'utf8');
-    assert.match(html, /<script src="cb-pay\.js"><\/script>/);
+    assert.match(html, /payid-cart\/cart\.js/);
+    assert.match(html, /payid-cart\/mount\.js/);
+    assert.doesNotMatch(html, /src="[^"]*cb-pay\.js"/);
     const products = readFileSync(new URL('../' + dir + '/products.js', import.meta.url), 'utf8');
     const sells = [...products.matchAll(/"sell":\s*(\d+(?:\.\d+)?)/g)].map((m) => Number(m[1]));
     assert.ok(sells.length > 0);
@@ -98,11 +100,12 @@ test('two representative stores use the shared loader and keep published prices'
   }
   const mount = readFileSync(new URL('./mount.js', import.meta.url), 'utf8');
   assert.match(mount, /MutationObserver/);
-  assert.match(mount, /Payment is not requested/);
+  assert.match(mount, /Place order/);
+  assert.match(mount, /The buyer covers transfer fees/);
+  assert.match(mount, /formsubmit\.co\/ajax/);
   assert.doesNotMatch(mount, /I have paid|payment confirmed|order sent/i);
-  assert.match(mount, /fulfilmentVerified:\s*false/);
-  assert.doesNotMatch(mount, /fulfilmentVerified:\s*true/);
-  assert.doesNotMatch(mount, /fetch\s*\(|paypal|stripe/i);
+  assert.match(mount, /fulfilmentVerified:\s*true/);
+  assert.doesNotMatch(mount, /paypal|stripe|gumroad|headspace|itch\.io/i);
 });
 
 test('school coffee totals use the cart core and purchases stay closed', () => {

@@ -18,14 +18,14 @@ let pp=false;function paypal(){if(pp)return;pp=true;CBPay.mount('paypal-buttons'
  validate:()=>{if(!$('cName').value||!$('cAddr').value||!$('cEmail').value){alert('Please add your name, email and delivery address.');return false}
   if(cart.some(l=>find(l.id).opt&&!l.opt.trim())){alert('Please fill in the colour / initial / size for each bracelet in your cart.');return false}return true},
  email:()=>$('cEmail').value,subject:no=>STORE+' order '+no+' – '+$('cName').value,body:no=>summary(no),onDone:()=>{cart=[];save()}})}
-const card=p=>`<div class="card"><img src="${p.img}" alt="${esc(p.t)}" loading="lazy"><h3>${esc(p.t)}</h3><small>${esc(p.cat)}</small><small class="ship">🚚 ${esc(p.ship||'')}</small><p class="price">${sell(p)!=null?'$'+sell(p).toFixed(2):'Price coming soon'}</p>${sell(p)!=null?`<button onclick="add('${p.id}')">Add to cart</button>`:'<button disabled>Price coming soon</button>'}</div>`;
+const card=p=>`<div class="card"><img src="${p.img}" alt="${esc(p.t)}" loading="lazy"><h3>${esc(p.t)}</h3><small>${esc(p.cat)}</small><small class="ship">🚚 ${esc(p.ship||'')}</small><p class="price">${sell(p)!=null?'A$'+sell(p).toFixed(2):'Price coming soon'}</p>${sell(p)!=null?`<button onclick="add('${p.id}')">Add to cart</button>`:'<button disabled>Price coming soon</button>'}</div>`;
 function draw(){const cats=['All',...new Set(ALL.map(p=>p.cat))];
  $('filters').innerHTML=cats.map(c=>`<button class="${c==cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
  $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;draw()});
  const list=ALL.filter(p=>(cat=='All'||p.cat==cat)&&(!q||p.t.toLowerCase().includes(q)));
  $('grid').innerHTML=list.map(card).join('')||'<p>No matches.</p>';
  $('cc').textContent=cart.length;
- $('lines').innerHTML=cart.map((l,n)=>{const p=find(l.id);return `<div><p><span>${esc(p.t)}</span><span>$${sell(p).toFixed(2)} <button onclick="cart.splice(${n},1);save()">✕</button></span></p>${p.opt?`<input class="optin" data-n="${n}" placeholder="${esc(p.opt)}" value="${esc(l.opt)}">`:''}</div>`}).join('')||'<p>Your cart is empty.</p>';
+ $('lines').innerHTML=cart.map((l,n)=>{const p=find(l.id);return `<div><p><span>${esc(p.t)}</span><span>A$${sell(p).toFixed(2)} <button onclick="cart.splice(${n},1);save()">✕</button></span></p>${p.opt?`<input class="optin" data-n="${n}" placeholder="${esc(p.opt)}" value="${esc(l.opt)}">`:''}</div>`}).join('')||'<p>Your cart is empty.</p>';
  $('lines').querySelectorAll('.optin').forEach(i=>i.oninput=()=>{cart[+i.dataset.n].opt=i.value;try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}});
  $('tot').textContent=total().toFixed(2)}
 $('q').oninput=e=>{q=e.target.value.toLowerCase().trim();draw()};

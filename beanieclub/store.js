@@ -228,7 +228,7 @@
 
   function mailtoHref(current) {
     var subject = 'Beanie Club order ' + (current.reference || 'draft');
-    return 'mailto:' + OWNER + ',' + ORDERS
+    return 'mailto:' + ORDERS
       + '?cc=' + encodeURIComponent(COPY)
       + '&subject=' + encodeURIComponent(subject)
       + '&body=' + encodeURIComponent(orderBody(current));
@@ -329,6 +329,35 @@
         document.getElementById('mail-link').href = mailtoHref(current);
       }
     });
+    function orderPayload(current) {
+      return {
+        name: buyer.name.trim(),
+        email: buyer.email.trim(),
+        phone: buyer.phone.trim(),
+        address: buyer.address.trim(),
+        notes: buyer.notes.trim(),
+        items: current.lines.map(function (line) {
+          return line.qty + ' x ' + line.name + ' @ ' + C.formatMinor(line.unitMinor) + ' AUD';
+        }).join('\n'),
+        total: current.totalLabel + ' AUD',
+        currency: 'AUD',
+        reference: current.reference || '',
+        payId: C.PAYID,
+        fees: 'The buyer covers transfer fees.',
+        note: 'This email is an order note. It is not proof of payment.',
+        _subject: 'Beanie Club order ' + (current.reference || 'draft'),
+        _captcha: 'false',
+        _cc: COPY,
+        _replyto: buyer.email.trim(),
+        _honey: ''
+      };
+    }
+    function showMailFallback(current) {
+      var href = mailtoHref(current);
+      document.getElementById('mail-link').href = href;
+      setStatus('The mailbox did not accept the order details yet. Payment is not verified. You can email the order from the draft link.');
+      try { window.location.href = href; } catch (err) {}
+    }
     function sendOrder() {
       captureBuyer();
       var current = view();
@@ -338,10 +367,24 @@
         document.getElementById('order-form').reportValidity();
         return false;
       }
-      var href = mailtoHref(current);
-      document.getElementById('mail-link').href = href;
-      setStatus('Your email draft is ready. Opening it does not send the message. Send it from your mail app. Payment is not marked as received on this page.');
-      window.location.href = href;
+      var submitBtn = document.getElementById('email-order');
+      if (submitBtn) submitBtn.disabled = true;
+      setStatus('Sending the order details. Payment is not verified.');
+      fetch('https://formsubmit.co/ajax/' + ORDERS, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(orderPayload(current))
+      }).then(function (res) {
+        return res.json().then(function (body) { return body; }).catch(function () { return null; });
+      }).then(function (body) {
+        var ok = body && (body.success === true || body.success === 'true');
+        if (ok) setStatus('Order details were handed to the mailbox. Payment is not verified.');
+        else showMailFallback(current);
+      }).catch(function () {
+        showMailFallback(current);
+      }).then(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
       return true;
     }
     document.getElementById('order-form').addEventListener('submit', function (event) {

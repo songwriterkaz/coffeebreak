@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const ALL=(window.SP_PRODUCTS||[]).map(p=>Object.assign({},p,(window.SP_SUPPLY||{})[p.id]||{}));
 const sell=p=>p&&(p.priced||p.supplierPrice!=null)&&p.sell?p.sell:null;
-const ps=p=>sell(p)!=null?'$'+sell(p).toFixed(2)+' AUD':'Price coming soon';
+const ps=p=>sell(p)!=null?'A$'+sell(p).toFixed(2)+' AUD':'Price coming soon';
 const find=i=>ALL.find(p=>p.id==i);
 let cart=JSON.parse((()=>{try{return localStorage.getItem('sp_cart')}catch(e){return null}})()||'[]').filter(i=>sell(find(i))!=null),cat='All';
 function save(){try{localStorage.setItem('sp_cart',JSON.stringify(cart))}catch(e){}draw()}

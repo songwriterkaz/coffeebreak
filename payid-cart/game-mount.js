@@ -128,7 +128,6 @@
       panel.hidden = false;
       toggle.textContent = 'Close cart';
       toggle.setAttribute('aria-expanded', 'true');
-      requestAudRate();
     }
 
     if (section && !document.getElementById('cb-game-open-cart')) {
@@ -164,21 +163,17 @@
     }
 
     function payStep(current) {
-      requestAudRate();
       var wrap = document.createElement('div');
       wrap.id = 'cb-game-pay';
       var total = document.createElement('p');
-      if (current.currency === 'AUD') {
-        total.textContent = 'Total: ' + current.totalLabel + ' AUD';
-      } else if (current.audTotalLabel) {
-        total.textContent = 'Total: US$' + current.totalLabel + '. Transfer A$' + current.audTotalLabel + (current.exchangeRate ? ' (guide rate 1 USD = ' + Number(current.exchangeRate).toFixed(4) + ' AUD' + (current.exchangeRateDate ? ' on ' + formatRateDate(current.exchangeRateDate) : '') + '). Your bank may use a slightly different rate.' : '.');
-      } else {
-        total.textContent = 'Total: ' + current.totalLabel + ' ' + current.currency + '. Transfer the Australian dollar equivalent of that amount to the PayID. Your bank will convert it.';
-      }
+      total.id = 'cb-game-order-total';
+      total.textContent = 'Total: A$' + current.totalLabel;
       var label = document.createElement('p');
       label.textContent = 'Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com';
       var ref = document.createElement('p');
-      ref.textContent = current.reference ? 'Reference: ' + current.reference : 'Add a priced item to mint a reference.';
+      ref.textContent = current.reference ? 'Order reference: ' + current.reference : 'Add a priced item to mint a reference.';
+      var fees = document.createElement('p');
+      fees.textContent = 'The buyer covers transfer fees.';
       var stepsHead = document.createElement('p');
       stepsHead.textContent = 'How to pay';
       var steps = document.createElement('ol');
@@ -189,17 +184,17 @@
       });
       var hint = document.createElement('p');
       hint.textContent = G.PAY_HINT;
-      wrap.append(total, label, ref, stepsHead, steps, hint);
+      wrap.append(total, label, ref, fees, stepsHead, steps, hint);
       (current.notices || []).forEach(function (text) {
-        if (/not delivered to the merchant|does not calculate an Australian dollar amount|This page does not move money/i.test(text)) return;
+        if (/not delivered to the merchant|does not calculate an Australian dollar amount|This page does not move money|original currency|guide Australian|convert the total|slightly different rate/i.test(text)) return;
         var note = document.createElement('p');
         note.textContent = text;
         wrap.appendChild(note);
       });
       var copies = C.copyFields(current);
-      var amountLabel = current.audTotalLabel && current.currency !== 'AUD' ? 'Copy AUD amount' : 'Copy amount';
+      var amountLabel = 'Copy amount';
       wrap.append(
-        copyButton(amountLabel, copies.amount),
+        copyButton(amountLabel, current.totalLabel || copies.amount),
         copyButton('Copy PayID', copies.payId),
         copyButton('Copy reference', copies.reference)
       );
@@ -235,7 +230,7 @@
       }
       form.append(
         labelledInput('Items', 'items', itemsText, { readOnly: true }),
-        labelledInput('Total', 'total', current.audTotalLabel && current.currency !== 'AUD' ? current.totalLabel + ' ' + current.currency + ' (transfer ' + current.audTotalLabel + ' AUD)' : current.totalLabel + ' ' + current.currency, { readOnly: true }),
+        labelledInput('Total', 'total', current.totalLabel + ' AUD', { readOnly: true }),
         labelledInput('Reference', 'reference', current.reference || '', { readOnly: true })
       );
       var submit = document.createElement('button');
@@ -279,8 +274,8 @@
           phone: phone,
           lines: session.lines,
           total: current.totalLabel,
-          currency: current.currency,
-          audTotal: current.audTotalLabel || '',
+          currency: 'AUD',
+          audTotal: current.totalLabel,
           reference: current.reference
         });
         session.customerClaimsPaid = false;
@@ -327,8 +322,8 @@
         phone: session.customerPhone || '',
         lines: session.lines,
         total: current.totalLabel,
-        currency: current.currency,
-        audTotal: current.audTotalLabel || '',
+        currency: 'AUD',
+        audTotal: current.totalLabel,
         reference: current.reference
       }).href;
       draftLink.textContent = 'Email this order';
@@ -351,7 +346,7 @@
         var name = document.createElement('strong');
         name.textContent = item.name;
         var price = document.createElement('div');
-        price.textContent = G.priceLabel(item);
+        price.textContent = item.amount == null || item.amount === '' ? 'Price coming soon' : ('A$' + item.amount);
         info.append(name, price);
         row.appendChild(info);
         if (item.amount != null && G.isSellableName(item.name)) {
@@ -385,7 +380,7 @@
           var name = document.createElement('strong');
           name.textContent = line.name;
           var meta = document.createElement('div');
-          meta.textContent = line.qty + ' x ' + C.formatMinor(line.unitMinor) + ' ' + (session.currency || '');
+          meta.textContent = line.qty + ' x A$' + C.formatMinor(line.unitMinor);
           info.append(name, meta);
           var qty = document.createElement('div');
           qty.append(
@@ -419,6 +414,7 @@
         gap.textContent = current.gap || G.GAP;
         panel.appendChild(gap);
       } else if (payable) {
+        session.showPay = true;
         var checkout = document.createElement('button');
         checkout.type = 'button';
         checkout.id = 'cb-game-checkout';
