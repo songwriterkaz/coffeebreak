@@ -1,5 +1,5 @@
 Coffeebreak Easy Services - concept demo
-by Karen Elizabeth O'Brien (Coffeebreak), Newcastle NSW - https://coffeebreaks.itch.io
+by Karen Elizabeth O'Brien (Coffeebreak), Newcastle NSW - https://songwriterkaz.github.io/coffeebreak/
 
 How to open: unzip, then open index.html in any web browser (phone, tablet or computer). Works offline.
 

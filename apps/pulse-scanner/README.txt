@@ -1,4 +1,4 @@
-Coffeebreak Pulse Scanner - entertainment / wellness novelty camera toy (HTML5, itch.io "played in the browser")
+Coffeebreak Pulse Scanner - entertainment / wellness novelty camera toy (HTML5 "played in the browser")
 NOT a medical device. Not for diagnosis or treatment. No medical accuracy is claimed.
 
 FILES
@@ -7,14 +7,14 @@ FILES
   Zip: /workspace/pulse-scanner-flat.zip (index.html at the zip root)
 
 HOW TO TEST ON A PHONE
-  1. Camera needs HTTPS or localhost. Easiest: upload the zip to itch.io as an HTML project
+  1. Camera needs HTTPS or localhost. Easiest: upload the zip to  as an HTML project
      (draft / restricted is fine), open it on the phone, tap "Allow camera and start".
   2. Rest a fingertip gently over the REAR lens (and light). Hold still ~15 seconds.
      The BPM number appears once the signal is steady. The waveform shows the filtered red signal.
   3. Light button: uses the camera torch where the browser supports it (Chrome on Android usually does;
      iOS Safari usually does not, so ambient light or a bright room is used instead).
   4. Denied test: choose Block when asked. A clear message and retry button appear.
-  itch.io note: the embed iframe must allow the camera. If blocked inside the embed, use fullscreen
+   note: the embed iframe must allow the camera. If blocked inside the embed, use fullscreen
   or open the game in its own tab. Check once after upload.
 
 APIs USED (browser built-ins only, no libraries, no network calls, no paid services)
@@ -34,4 +34,4 @@ DETECTION IN PLAIN WORDS
 
 COPY RULES
   No exclamation marks, no glucose/diabetes features, strong disclaimer in top banner, intro and footer,
-  rights disclaimer and https://coffeebreaks.itch.io in footer.
+  rights disclaimer and https://songwriterkaz.github.io/coffeebreak/ in footer.

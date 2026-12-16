@@ -1,5 +1,5 @@
 'use strict';
-/* Coffeebreak Free Wifi finder. Works inside sandboxed frames (itch.io): storage is guarded, no pop-ups,
+/* Coffeebreak Free Wifi finder. Works inside sandboxed frames (): storage is guarded, no pop-ups,
    every failure ends in a plain message, a Try again button, a typed-place search and a built-in list. */
 (function(){
 var $=function(s){return document.querySelector(s)};

@@ -1,6 +1,6 @@
 // Coffeebreak Tube API on Cloudflare Workers (free plan). Same API as the old Netlify function.
 import handler, { setToken } from './api.mjs';
-const LANDING = `<!doctype html><meta charset="utf-8"><title>Coffeebreak Tube API</title><p>Coffeebreak Tube shared video service. Open the app at <a href="https://coffeebreaks.itch.io/coffeebreak-tube">https://coffeebreaks.itch.io/coffeebreak-tube</a></p>`;
+const LANDING = `<!doctype html><meta charset="utf-8"><title>Coffeebreak Tube API</title><p>Coffeebreak Tube shared video service. Open the app at </p>`;
 export default {
   async fetch(req, env) {
     setToken(env.SANITY_TOKEN);

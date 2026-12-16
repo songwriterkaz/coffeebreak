@@ -11,7 +11,7 @@ function showA2(){if(!standalone())a2.classList.add('show')}
 if(!standalone()&&!sessionStorage.getItem('cbk_a2hs_seen'))showA2();
 q('#a2hsx').onclick=()=>{sessionStorage.setItem('cbk_a2hs_seen','1');a2.classList.remove('show')};
 const mq=matchMedia('(display-mode: standalone)');mq.addEventListener&&mq.addEventListener('change',()=>{root.classList.toggle('standalone',standalone());if(standalone())a2.classList.remove('show')});
-const gb=q('#getappbtn');if(gb){if(standalone())q('#getapp').style.display='none';gb.onclick=()=>{if(isIOS)showA2();else window.open('https://coffeebreaks.itch.io/coffeebreak-wifiphone-kids-apple','_blank')}}
+const gb=q('#getappbtn');if(gb){if(standalone())q('#getapp').style.display='none';gb.onclick=()=>{if(isIOS)showA2();else window.open('https://songwriterkaz.github.io/coffeebreak/apps/wifiphone-kids-apple/','_blank')}}
 // vibration: iOS has none, hide gracefully
 const canVib='vibrate' in navigator;if(!canVib)root.classList.add('novib');
 // siren audio element fallback (plays even when Web Audio is muted by the silent switch)

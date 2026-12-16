@@ -33,7 +33,7 @@ Researched 23 October 2026 (Australia/Sydney). Nothing was applied for, signed u
   - No incentives or rewards for clicking or buying, no buying through your own links, no shortened links that hide the destination, no framing of Amazon pages.
   - Prices must not be shown unless pulled from Amazon's own tools. The planner shows a typed-in Amazon price. v2 hides that price when an Amazon link is filled in.
   - Account closes if no 3 qualifying sales within 180 days of sign-up.
-- Not verified: whether a web app running inside an itch.io frame counts as an approved "Site". Ask Associates support before relying on it.
+- Not verified: whether a web app running inside an  frame counts as an approved "Site". Ask Associates support before relying on it.
 
 ### 2. Commission Factory (Australian network, owned by Awin Group)
 - Join: free. https://help.commissionfactory.com/affiliate-frequently-asked-questions . Reviewed in about 3 business days. No website needed per its FAQ. ABN optional.

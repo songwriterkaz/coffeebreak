@@ -9,7 +9,7 @@ const nameOf=n=>String(n).startsWith('G:')?((window.cbGroupName&&window.cbGroupN
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tfmt=t=>{const d=new Date(t);return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):d.toLocaleDateString([],{day:'numeric',month:'short'})+' '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
 $('#myn').textContent=me;$('#myn2').textContent=me;
-new QRCode($('#qr'),{text:((location.protocol.startsWith('http')&&!/itch\.zone|hwcdn|itch\.io|localhost/.test(location.host))?location.origin+location.pathname:'https://songwriterkaz.github.io/coffeebreak-wifisim-plus/')+'?add='+me,width:180,height:180,colorDark:'#3b2417'});
+new QRCode($('#qr'),{text:((location.protocol.startsWith('http')&&!/hwcdn|localhost/.test(location.host))?location.origin+location.pathname:'https://songwriterkaz.github.io/coffeebreak-wifisim-plus/')+'?add='+me,width:180,height:180,colorDark:'#3b2417'});
 // tabs
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('act',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('act',s.id==='t-'+b.dataset.t));render()});
 document.querySelectorAll('#t-phone .sub button[data-p]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#t-phone .sub button[data-p]').forEach(x=>x.classList.toggle('act',x===b));document.querySelectorAll('.pp').forEach(p=>p.style.display=p.id==='p-'+b.dataset.p?'':'none');render()});
@@ -182,7 +182,7 @@ $('#adcard').onclick=()=>{const v=`BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Coffeebreak 
  const f=new File([v],'coffeebreak-'+me+'.vcf',{type:'text/vcard'});airShare({title:'My Coffeebreak card',files:[f],text:famText()},famText(),null)};
 $('#adhs').onclick=async()=>{if(!window.__wifiQR){$('#hsqr').click();if(!window.__wifiQR)return}const f=await qrFile('#hsqrbox','hotspot-join.png');airShare({title:'Join my hotspot',files:f?[f]:undefined,text:'Scan to join my hotspot'},window.__wifiQR,'#hsqrbox')};
 // SIM card
-const APP_URL=(location.protocol.startsWith('http')&&!/itch\.zone|hwcdn|itch\.io|localhost/.test(location.host))?location.origin+location.pathname:'https://songwriterkaz.github.io/coffeebreak-wifisim-plus/';
+const APP_URL=(location.protocol.startsWith('http')&&!/hwcdn|localhost/.test(location.host))?location.origin+location.pathname:'https://songwriterkaz.github.io/coffeebreak-wifisim-plus/';
 let simMode='app';const logoImg=new Image();logoImg.src='../../wifiphone-jumbo/logo.png';
 function simText(){return simMode==='hs'&&window.__wifiQR?window.__wifiQR:APP_URL+'?add='+me}
 function qrCanvas(text,size){const t=document.createElement('div');new QRCode(t,{text,width:size,height:size,colorDark:'#3b2417',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});return t.querySelector('canvas')}

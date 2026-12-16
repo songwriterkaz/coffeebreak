@@ -36,7 +36,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const TASKS=[
  {k:'lyrics',e:'✍️',n:'Writing lyrics',v:['a new country chorus','a verse about Newcastle Beach','a bridge for a pink pop song','lyrics about Warners Bay sunsets','a coffee-shop love song'],mg:'rhyme',c:'#f472b6'},
  {k:'suno',e:'🎙️',n:'Recording a Suno song',v:['a new Suno demo','a country remix','a dance version of a Coffeebreak song','backing vocals','the final mix'],mg:'beat',c:'#ec4899'},
- {k:'itch',e:'🎮',n:'Building itch apps',v:['a new itch.io game','a kids singing app','a pink cover for an app','bug fixes for the Coffeebreak Hub','a demo build'],mg:'bugs',c:'#db2777'},
+ {k:'itch',e:'🎮',n:'Building apps',v:['a new  game','a kids singing app','a pink cover for an app','bug fixes for the Coffeebreak Hub','a demo build'],mg:'bugs',c:'#db2777'},
  {k:'noinside',e:'🧸',n:'Designing No Inside Out clothes',v:['a tag-free sensory-friendly tee','soft flat-seam leggings','a calm-colour hoodie','a no-scratch pyjama set'],mg:'outfit',c:'#a78bfa',pal:['#cdeffd','#d9f99d','#fde68a','#fbcfe8','#e9d5ff','#bae6fd','#f5f5f4']},
  {k:'satin',e:'👗',n:'Karen Elizabeth satin',v:['a satin robe','a satin slip dress','a satin pillowcase set','a satin scrunchie bundle'],mg:'outfit',c:'#f9a8d4',pal:['#fb7185','#f9a8d4','#fcd34d','#c4b5fd','#fff1f2','#1f2937','#be123c']},
  {k:'radio',e:'📻',n:'Running Coffeebreak Radio 24/7',v:['the overnight playlist','song order for the morning show','a station jingle','the radio queue'],mg:'beat',c:'#e11d48'},
@@ -118,7 +118,7 @@ function kaz(){// illustrated Kaz (cartoon, not a photo)
  x.fillStyle='#fde2cf';const arm=Math.sin(t*(k==='coffee'?2:8))*6;x.beginPath();x.arc(bx-62,by+60+arm,12,0,7);x.arc(bx+62,by+60-arm,12,0,7);x.fill();
  if(k==='lyrics')emo('📝',bx+70,by+40,28);if(k==='orders')emo('📦',bx-80,by+80,34);if(k==='coffee')emo('☕',bx+70,by+50,28);if(k==='noinside'||k==='satin')emo('🧵',bx-75,by+45,26);
  // speech
- const sp={lyrics:'What rhymes with beach?',suno:'One more take!',itch:'Uploading to itch...',noinside:'Soft seams, no tags!',satin:'Ooh, shiny satin!',radio:'Coffeebreak Radio, 24/7!',orders:'Off to the supplier!',coffee:'Coffee break time ☕'}[k]||'Hmm, what next?';
+ const sp={lyrics:'What rhymes with beach?',suno:'One more take!',itch:'Uploading the build...',noinside:'Soft seams, no tags!',satin:'Ooh, shiny satin!',radio:'Coffeebreak Radio, 24/7!',orders:'Off to the supplier!',coffee:'Coffee break time ☕'}[k]||'Hmm, what next?';
  x.fillStyle='#fff';rr(bx-95,by-140,190,38,14);x.fill();T(sp,bx,by-115,14,'#9d174d','center')}
 function drawDay(){bg();studio();kaz();
  // clock
@@ -164,7 +164,7 @@ window.update=update;window.draw=draw;
 // ---------- AI Kaz chat (offline canned replies) ----------
 const REP=[[/song|lyric|write|music/i,['Right now I\'m chasing a chorus. Want to help me find a rhyme? Click the ✍️ task!','Songs start in my notebook, usually with a coffee next to it.']],
  [/suno|record/i,['Recording day! The 🎙️ task lets you tap the beat for the take.']],
- [/itch|game|app/i,['I make games and apps on itch.io under Coffeebreak. Bugs beware 🐞']],
+ [/itch|game|app/i,['I make games and apps under Coffeebreak. Bugs beware 🐞']],
  [/cloth|no inside|sensory|satin|fashion|karen elizabeth/i,['No Inside Out is all soft seams and no scratchy tags. Karen Elizabeth is the satin side. Pick some colours with me!']],
  [/radio/i,['Coffeebreak Radio plays my songs around the clock. Help me line up the queue!']],
  [/order|ship|supplier/i,['Orders go straight to the supplier, who ships them to the customer. Sort them with me in the 📦 task.']],

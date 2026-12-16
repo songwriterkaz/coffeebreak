@@ -53,7 +53,7 @@ a{color:#e8c9a8}
 (function(){
 "use strict";
 var $=function(i){return document.getElementById(i)};
-var ITCH='https://coffeebreaks.itch.io/coffeebreak-qr-phone';
+var ITCH='https://songwriterkaz.github.io/coffeebreak/apps/qr-phone/';
 var PFX='cbqr-';
 function showErr(m){try{var e=$('err');e.textContent=m;e.style.display='block';clearTimeout(showErr.t);showErr.t=setTimeout(function(){e.style.display='none'},5000)}catch(x){}}
 window.addEventListener('error',function(){showErr('Something went wrong, but the phone is still working.')});
@@ -69,9 +69,9 @@ var ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.
 /* room from URL */
 function roomFrom(t){t=String(t||'').trim();if(!t)return null;var m=/[?&#]room=([A-Za-z0-9-]{4,40})/.exec(t);if(m)return m[1];if(/^[A-Za-z0-9-]{4,40}$/.test(t)&&!/^https?$/i.test(t))return t.toLowerCase();return null}
 function getRoom(){var r=null;try{var m=/[?&]room=([A-Za-z0-9-]{4,40})/.exec(location.search)||/[#&]room=([A-Za-z0-9-]{4,40})/.exec(location.hash);if(m)return m[1]}catch(x){}
-  try{if(document.referrer&&/(^|\.)itch\.io$/.test(new URL(document.referrer).hostname)){var q=/[?&#]room=([A-Za-z0-9-]{4,40})/.exec(document.referrer);if(q)return q[1]}}catch(x){}
+  
   return null}
-function baseUrl(){try{if(/^https?:$/.test(location.protocol)&&!/itch\.zone|hwcdn|itch\.io|localhost|127\.0\.0\.1/.test(location.host))return location.origin+location.pathname;if(/localhost|127\.0\.0\.1/.test(location.host))return location.origin+location.pathname}catch(x){}return ITCH}
+function baseUrl(){try{if(/^https?:$/.test(location.protocol)&&!/hwcdn|localhost|127\.0\.0\.1/.test(location.host))return location.origin+location.pathname;if(/localhost|127\.0\.0\.1/.test(location.host))return location.origin+location.pathname}catch(x){}return ITCH}
 function joinUrl(room){return baseUrl()+'?room='+room}
 /* QR drawing */
 var curUrl='';

@@ -20,7 +20,7 @@ Products (13), prices in AUD:
 How to order: add items to your pre-order, enter your details, then pay by PayID (darkokaz@gmx.com) or Bitcoin using the reference shown on screen. Press the email button to send your order to songwriterkaz@gmail.com. Payments are not detected automatically. Your order is confirmed once the payment has been checked by hand.
 Rag dolls and doll accessories only. Not recommended for children under 3, small parts. Safety standards compliance will be confirmed before manufacture. Original Coffeebreak designs, not connected to any other brand.
 Coffeebreak songwriter and creator from Newcastle NSW.
-Itch: https://coffeebreaks.itch.io
+Itch: https://songwriterkaz.github.io/coffeebreak/
 Kind: HTML, playable in browser. Viewport 1000x800, mobile friendly. Price: free to view (no payments through itch).
 Tags: rag doll, plush, doll, pin-up, handmade, gifts, pre-order, store, collectible, coffeebreak
 

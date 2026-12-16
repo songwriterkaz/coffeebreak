@@ -89,7 +89,7 @@ function panel(o){var css='position:fixed;z-index:9999;'+(o.pos||'top:8px;right:
  function showLink(u){$('cbLk').style.display='block';$('cbUrl').value=u;
   $('cbCp').onclick=function(){var i=$('cbUrl');i.select();var ok=false;try{navigator.clipboard.writeText(u).then(function(){P.status('Link copied. Send it to your friend.')},function(){ok=document.execCommand('copy');P.status(ok?'Link copied.':'Select the link above and copy it.')})}catch(e){try{ok=document.execCommand('copy')}catch(x){}P.status(ok?'Link copied.':'Select the link above and copy it.')}};
   $('cbSh').onclick=function(){if(navigator.share)navigator.share({title:o.title||'Play with me',text:'Tap to join my game',url:u}).catch(function(){$('cbCp').onclick()});else $('cbCp').onclick()}}
- $('cbInv').onclick=function(){if(location.protocol==='file:'){P.status('Online invites work in the browser version of this game on itch.io.');return}
+ $('cbInv').onclick=function(){if(location.protocol==='file:'){P.status('Online invites work in the browser version of this game.');return}
   if(P.hostRef){showLink(P.hostRef.link());return}$('cbInv').disabled=true;P.status('Opening your game room…');
   var H=P.hostRef=host(o.game,{max:o.max||1});
   H.on('ready',function(){P.status(o.max>1?'Waiting for friends to open the link…':'Waiting for your friend to open the link…');showLink(H.link());$('cbInv').textContent='🌐 Invite link';$('cbInv').disabled=false});

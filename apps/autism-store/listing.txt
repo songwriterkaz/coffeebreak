@@ -25,7 +25,7 @@ Everyday products only. Concept designs. Not medical devices.
 
 Notice: These are everyday products only. They are not medical devices, and nothing here is medical, therapy or diagnostic advice or makes any medical claim. Every person experiences the world differently, so please consult a health professional, such as an occupational therapist, for individual needs. If you plan to use NDIS funding: we are not an NDIS registered provider and we are not NDIS approved. This store is not endorsed by or connected with the NDIS, the NDIA or any autism organisation. Funding must be checked with your plan manager, support coordinator or the NDIS before you buy.
 Coffeebreak songwriter and creator from Newcastle NSW.
-Itch: https://coffeebreaks.itch.io
+Itch: https://songwriterkaz.github.io/coffeebreak/
 Kind: HTML, playable in browser. Viewport 1000x800, mobile friendly. Price: free to view (no payments through itch).
 Tags: autism friendly, sensory friendly, neurodiversity, tagless clothing, visual schedule, communication cards, pre-order, store, home, coffeebreak
 

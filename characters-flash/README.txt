@@ -1,5 +1,5 @@
 COFFEEBREAK CHARACTERS FLASH TATTOO
-by Karen Elizabeth O'Brien - Coffeebreak - https://coffeebreaks.itch.io
+by Karen Elizabeth O'Brien - Coffeebreak - https://songwriterkaz.github.io/coffeebreak/
 
 WHAT'S INSIDE
 - sheets/    7 colour flash sheets, A4 at 300 dpi PNG

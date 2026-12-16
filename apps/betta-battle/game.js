@@ -3,7 +3,7 @@ const W=960,H=600,cv=document.getElementById('c'),x=cv.getContext('2d');
 let sc=1;function fit(){sc=Math.min(innerWidth/W,innerHeight/H);cv.width=W*devicePixelRatio*sc;cv.height=H*devicePixelRatio*sc;cv.style.width=W*sc+'px';cv.style.height=H*sc+'px';cv.style.marginTop=Math.max(0,(innerHeight-H*sc)/2)+'px';}
 addEventListener('resize',fit);fit();
 const logo=new Image();logo.src='logo.jpg';
-const DEMO=!!window.CB_DEMO,MAXL=DEMO?3:15,STORE='https://coffeebreaks.itch.io/';
+const DEMO=!!window.CB_DEMO,MAXL=DEMO?3:15,STORE='https://songwriterkaz.github.io/coffeebreak/';
 const COLORS=[['Ruby','#e0284f',0],['Ocean','#2a6fe0',0],['Royal','#7b3fe0',0],['Mint','#2bc59a',40],['Sunset','#ff8a1f',40],['Pink Silk','#ff6fb5',60],['Midnight','#24304f',80],['Gold Crema','#e3b23c',120]];
 const FINS=[['Veiltail',0],['Halfmoon',0],['Crowntail',50],['Plakat',50],['Double Tail',90],['Rosetail',150]];
 const DECOR=[['Coffee Cup Cave',30],['Bean Plant',30],['Latte Castle',70],['Moon Rock',50],['Sugar Coral',60]];

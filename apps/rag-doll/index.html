@@ -39,4 +39,3 @@ const r='RD'+Date.now().toString(36).toUpperCase(),t=tot(),items=Object.keys(car
 const body=`Rag doll pre-order ${r}\n${items}\nTotal AU$${t}\n\nName: ${v('cName')}\nEmail: ${v('cEmail')}\nAddress: ${v('cAddr')}\n\nI will pay by PayID to ${PAYID}, reference ${r}, amount AU$${t}. Receipt attached.\nPre-order: full refund if the production run does not go ahead.`;
 document.getElementById('pay').innerHTML=`<p><b>PayID (bank transfer)</b><br>PayID: <b>${PAYID}</b><br>Amount: <b>AU$${t}</b><br>Reference: <b>${r}</b></p><p><a href="mailto:${EMAIL}?subject=${encodeURIComponent('Coffeebreak rag doll pre-order '+r+' - '+v('cName'))}&body=${encodeURIComponent(body)}">Email your order and receipt</a></p>`};
 </script></body></html>
-<script defer src="https://static.itch.io/htmlgame.js" type="text/javascript"></script>
