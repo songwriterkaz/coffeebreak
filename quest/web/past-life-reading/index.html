@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><script id="cbq-guard">/* Meta Quest edition: hide off-store payment prompts, tidy text */
+(function(){var BAD=/PayID|darkokaz|Teachers Mutual|PayPal|headspace|\$2 back|2 BACK|Membership|Buy for \$|Buy Karen a coffee|tip if you like|free demo|end of the (free )?demo|Get the song|Apple Music/i;
+var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1};
+function hide(n){var e=n.nodeType===3?n.parentElement:n;if(!e||e.id==='cbq-info'||(e.closest&&e.closest('#cbq-info')))return;var BL=/^(P|LI|DIV|SECTION|ASIDE|LABEL|FORM|DETAILS|FOOTER|TR)$/,a=e,best=e;
+while(a&&a!==document.body&&!BL.test(a.tagName))a=a.parentElement;if(a&&a!==document.body&&(a.textContent||'').length<400)best=a;
+if(best&&best!==document.body){best.style.setProperty('display','none','important');best.setAttribute('data-cbq-hidden','1')}}
+function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t,list=[];while(t=w.nextNode())list.push(t);
+list.forEach(function(t){var p=t.parentElement;if(!p||SKIP[p.tagName])return;var v=t.nodeValue;if(BAD.test(v)){hide(t);return}
+if(v.indexOf('!')>=0)t.nodeValue=v.replace(/!+/g,'.');});
+(root.querySelectorAll?root.querySelectorAll('a[href]'):[]).forEach(function(a){var h=a.getAttribute('href')||'';
+if(/coffeebreaks\.itch\.io/i.test(h))a.setAttribute('href','https://coffeebreakmusican.itch.io');if(/paypal|payid/i.test(h))hide(a)});
+(root.querySelectorAll?root.querySelectorAll('[placeholder],[title],[alt],[aria-label]'):[]).forEach(function(e){['placeholder','title','alt','aria-label'].forEach(function(k){var v=e.getAttribute(k);if(v&&v.indexOf('!')>=0)e.setAttribute(k,v.replace(/!+/g,'.'))})})}
+function run(){fix(document.body);if(document.title.indexOf('!')>=0)document.title=document.title.replace(/!+/g,'');
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)fix(n);else if(n.nodeType===3&&n.parentElement)fix(n.parentElement)});if(m.type==='characterData'&&m.target.parentElement){var v=m.target.nodeValue;if(BAD.test(v))hide(m.target);else if(v.indexOf('!')>=0)m.target.nodeValue=v.replace(/!+/g,'.')}})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+window.DEMO=false;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});})();</script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Coffeebreak Past Life Reading</title>
+<style>
+body{margin:0;font-family:Georgia,serif;color:#3a1f2a;background:#f9c9dc url(bg.png) repeat;background-size:260px;min-height:100vh}
+header{text-align:center;padding:22px 10px 6px}header img{width:96px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px #c2185b44}
+h1{margin:8px 0 2px;font-size:clamp(26px,5vw,40px);color:#a3134f;letter-spacing:1px}header p{margin:0;font-style:italic;color:#8a1d55}
+.box{max-width:640px;margin:16px auto;background:#fff8fbee;border:2px solid #ff8fc4;border-radius:22px;padding:22px;box-shadow:0 10px 30px #c2185b33}
+label{display:block;margin:10px 0 4px;font-weight:700}input{width:100%;box-sizing:border-box;padding:10px;border:2px solid #ffb3d6;border-radius:12px;font:inherit;background:#fff}
+.q{margin:16px 0}.q b{display:block;margin-bottom:6px}.opts{display:flex;flex-wrap:wrap;gap:6px}.opts button{background:#fff;color:#3a1f2a;border:2px solid #ffb3d6;border-radius:18px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}.opts button.on{background:#ff4fa3;color:#fff;border-color:#c2185b}
+.btn{background:#ff4fa3;color:#fff;border:2px solid #a3134f;border-radius:24px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;margin:6px 4px}.btn.g{background:#fff;color:#a3134f}
+#prog{height:8px;background:#ffd6ea;border-radius:8px;overflow:hidden;margin:8px 0}#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8fc4,#c2185b);transition:width .3s}
+#reveal{display:none;text-align:center;padding:40px 0}.orb{width:150px;height:150px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffb3d6 35%,#c2185b 80%);box-shadow:0 0 40px #ff4fa3,0 0 90px #ff8fc4;animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(.9) rotate(0);filter:hue-rotate(0)}to{transform:scale(1.08) rotate(20deg);filter:hue-rotate(25deg)}}
+.stars span{position:absolute;color:#fff;animation:tw 1.6s infinite alternate}@keyframes tw{from{opacity:.2}to{opacity:1}}
+#reading{display:none}#reading section{opacity:0;transform:translateY(14px);animation:up .8s forwards;margin:12px 0;padding:12px 14px;background:#fff;border-radius:14px;border-left:5px solid #ff4fa3}
+@keyframes up{to{opacity:1;transform:none}}#reading h2{text-align:center;color:#a3134f;margin:4px 0}#reading .sub{text-align:center;font-style:italic;color:#8a1d55}#reading h3{margin:0 0 4px;color:#c2185b;font-size:15px;text-transform:uppercase;letter-spacing:1px}
+.aff{font-size:20px;text-align:center;font-style:italic;color:#a3134f}#cardimg{max-width:100%;border-radius:14px;margin-top:10px;display:none}textarea{width:100%;box-sizing:border-box;height:90px;border:2px solid #ffb3d6;border-radius:12px;font:inherit;padding:8px}
+footer{text-align:center;font-size:13px;color:#8a1d55;padding:18px}
+</style>
+<link href="manifest.webmanifest" rel="manifest"/></head><body>
+<header><img alt="Coffeebreak logo" src="logo.jpg"/><h1>Coffeebreak Past Life Reading</h1><p>Pour a cup, take a breath, and meet who you once were.</p></header>
+<div class="box" id="form">
+<label>Your name<input id="nm" placeholder="First name or nickname"/></label>
+<label>Date of birth<input id="dob" type="date"/></label>
+<label>Birthplace<input id="bp" placeholder="Town or city"/></label>
+<p style="margin-top:18px">Answer with your first instinct.</p><div id="prog"><i></i></div><div id="qs"></div>
+<div style="text-align:center"><button class="btn" id="go">Reveal my past life</button><div id="err" style="color:#c2185b"></div></div></div>
+<div class="box" id="reveal"><div class="orb"></div><p id="rmsg" style="font-style:italic;margin-top:24px">Stirring the coffee of time...</p></div>
+<div class="box" id="reading"></div>
+<footer>For reflection and entertainment . Coffeebreak . coffeebreakmusican.itch.io</footer>
+<script src="data.js"></script><script src="app.js"></script><div aria-label="About this app" id="cbq-info-btn" onclick="var p=document.getElementById('cbq-info');p.hidden=!p.hidden" role="button" style="position:fixed;right:10px;bottom:10px;z-index:2147483646;width:34px;height:34px;border-radius:50%;background:#f4c6d4;color:#4a2a1a;font:700 18px/34px Georgia,serif;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)" tabindex="0">i</div>
+<div hidden="" id="cbq-info" style="position:fixed;right:10px;bottom:52px;z-index:2147483647;max-width:440px;max-height:80vh;overflow:auto;background:#fff8f2;color:#3a2418;border-radius:14px;padding:14px 16px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)">
+<img alt="Coffeebreak logo" src="cb-logo.jpg" style="width:72px;height:72px;float:left;margin:0 10px 6px 0;border-radius:50%"/>
+<b>Coffeebreak Past Life Reading</b><br/>Coffeebreak app by Karen O'Brien. US$10 on the Meta Horizon Store.<br style="clear:both"/>
+<p style="margin:8px 0">Karen O'Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical items they bought, but may not copy them or make their own versions. Coffeebreak claims no copyright or ownership of any third-party brands named; they belong to their owners and are named only for description.</p>
+<p style="margin:8px 0"><a href="https://songwriterkaz.github.io/coffeebreak/" rel="noopener" target="_blank">More Coffeebreak apps</a> · <a href="https://coffeebreakmusican.itch.io" rel="noopener" target="_blank">Coffeebreak on itch</a> · <a href="privacy.html">Privacy</a></p>
+<p style="margin:8px 0"><a href="https://www.gofundme.com/f/help-our-family-through-multiple-health-crises-advocacy-st" rel="noopener" target="_blank">Donate to Karen on GoFundMe</a></p>
+<p id="cbfooter" style="margin:8px 0">Supporting the future with <a href="https://www.tesla.com" rel="noopener" target="_blank">Tesla</a> and <a href="https://www.starlink.com" rel="noopener" target="_blank">Starlink</a></p></div></body></html>
