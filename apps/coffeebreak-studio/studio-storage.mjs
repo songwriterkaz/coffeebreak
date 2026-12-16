@@ -68,7 +68,7 @@ export function clampBatchCount(n) {
 
 export function stylesFor(text, index) {
   const lines = String(text || "").split(/\n+/).map((s) => s.trim()).filter(Boolean);
-  const list = lines.length ? lines : ["upbeat pop, female vocal, acoustic guitar, warm, 110 BPM"];
+  const list = lines.length ? lines : ["country, female vocal, acoustic guitar, warm, 77 BPM"];
   return list[index % list.length];
 }
 

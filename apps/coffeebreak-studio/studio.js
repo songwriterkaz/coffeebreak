@@ -7,7 +7,7 @@ import {
   requestPersistentStorage, todayKey, unpackAudio, visibleRows,
 } from "./studio-storage.mjs";
 import { commitSong, runBatch, seedBatch, shownToday } from "./studio-batch.mjs";
-import { renderSongAsync } from "./browser-engine.mjs?v=3min-vocal";
+import { renderSongAsync } from "./browser-engine.mjs?v=slow77-low";
 import { openStudioStore } from "./studio-idb.mjs";
 
 const $ = (id) => document.getElementById(id);
