@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 // Only items with a verified supplier price are listed; anything without shows 'Price coming soon'.
 const ALL=(window.KE_PRODUCTS||[]).map(p=>Object.assign({},p,(window.KE_SUPPLY||{})[p.id]||{}));
 const sell=p=>p&&(p.priced||p.supplierPrice!=null)&&p.sell?p.sell:null;
-const ps=p=>sell(p)!=null?'$'+sell(p).toFixed(2)+' AUD':'Price coming soon';
+const ps=p=>sell(p)!=null?'A$'+sell(p).toFixed(2)+' AUD':'Price coming soon';
 const find=i=>ALL.find(p=>p.id==i);
 let cart=JSON.parse((()=>{try{return localStorage.getItem('ked_cart2')}catch(e){return null}})()||'[]').filter(i=>sell(find(i))!=null);
 let cat='All';

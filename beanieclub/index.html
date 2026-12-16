@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffeebreak Beanie Club</title>
+<meta name="description" content="Coffeebreak Beanie Club shop. Beanies in Australian dollars, paid by PayID. The buyer covers transfer fees.">
+<link rel="icon" href="../apps/cb-logo.png">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#shop">
+      <img src="../apps/cb-logo.png" alt="Coffeebreak logo" width="72" height="72">
+      <span>
+        <p class="eyebrow">Coffeebreak</p>
+        <h1>Beanie Club</h1>
+      </span>
+    </a>
+    <a class="cart-link" href="#cart">Cart <span id="cart-count">0</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" id="shop">
+    <p>Soft beanies to collect and gift. Prices are in Australian dollars. Choose a beanie, set the quantity, then email the order and pay by PayID from your own bank.</p>
+    <p class="pay-banner" id="pay-banner">Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com. The buyer covers transfer fees. The amount received needs to match the order total.</p>
+  </section>
+  <div class="tools">
+    <input class="search" id="search" type="search" placeholder="Search beanies" aria-label="Search beanies">
+    <div class="chips" id="filters" role="group" aria-label="Categories"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p id="empty-catalog" hidden>No beanies match that search.</p>
+
+  <section class="cart" id="cart" aria-labelledby="cart-title">
+    <h2 id="cart-title">Cart</h2>
+    <div id="lines"></div>
+    <p class="total" id="cart-total"></p>
+    <div id="checkout" hidden>
+      <p id="pay-label"></p>
+      <p id="order-ref"></p>
+      <p id="fee-note">The buyer covers transfer fees. Send enough that the amount received equals the order total.</p>
+      <p>How to pay</p>
+      <ol>
+        <li>Open your banking app.</li>
+        <li>Send the order total in Australian dollars to PayID darkokaz@gmx.com (Teachers Mutual Bank).</li>
+        <li>Put the order reference in the payment description.</li>
+        <li>Email the order so delivery details reach the owner. A copy goes to coffeebreakhq@mail.grokbot.com.</li>
+      </ol>
+      <p class="hint">This page does not move money and does not mark a payment as received. The owner checks the bank receipt before treating a transfer as received. A saved cart stays in this browser.</p>
+      <form id="order-form">
+        <div class="buyer">
+          <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
+          <label>Delivery address<textarea name="address" required maxlength="300" rows="3"></textarea></label>
+          <label>Notes<textarea name="notes" maxlength="500" rows="3"></textarea></label>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit" id="email-order">Place order</button>
+          <button class="btn quiet" type="button" id="copy-amount">Copy amount</button>
+          <button class="btn quiet" type="button" id="copy-payid">Copy PayID</button>
+          <button class="btn quiet" type="button" id="copy-ref">Copy reference</button>
+        </div>
+      </form>
+      <p id="status" role="status"></p>
+      <p><a id="mail-link" href="#cart">Open the email draft</a></p>
+    </div>
+  </section>
+
+  <footer class="legal">
+    <img src="../apps/cb-logo.png" alt="Coffeebreak logo" width="64" height="64">
+    <h2>About this shop</h2>
+    <p>Karen (Coffeebreak) keeps all rights to her products, designs, apps, the Coffeebreak name and logo. Buyers may resell physical items they bought from Coffeebreak, but may not copy, reproduce or make their own versions of Coffeebreak products, designs or apps. Third-party trademarks and brand names belong to their respective owners. Coffeebreak is not affiliated with or endorsed by them.</p>
+    <p><b>AI disclosure.</b> Yes. AI tools helped build this store page. Product photos are the existing catalogue images.</p>
+    <p class="links">
+      <a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla</a>
+      <a href="https://www.starlink.com" target="_blank" rel="noopener">Starlink</a>
+      <a href="../">Coffeebreak hub</a>
+      <a href="mailto:songwriterkaz@gmail.com?cc=coffeebreakhq@mail.grokbot.com&amp;subject=Beanie%20Club%20question">Ask a question</a>
+    </p>
+  </footer>
+</main>
+<div class="bar" id="bar" hidden>
+  <strong id="bar-total">A$0.00</strong>
+  <a class="cart-link" href="#cart">View cart <span id="bar-count">0</span></a>
+</div>
+<noscript><p>This shop needs JavaScript to show the cart. No payment is requested until the cart loads.</p></noscript>
+<script src="../payid-cart/cart.js"></script>
+<script src="products.js"></script>
+<script src="store.js"></script>
+</body>
+</html>

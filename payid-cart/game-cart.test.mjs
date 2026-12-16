@@ -467,7 +467,8 @@ test('seller pages keep catalogue prices and physical goods do not unlock', () =
   assert.equal(game.isPhysicalItem(camera.items[0], 'apps/clips'), false);
   const mounted = game.mountSellerPage(sellerPage('shoes/index.html'), 'shoes/index.html');
   assert.match(mounted, /cb-game-cart-start/);
-  assert.match(mounted, /<script src="cb-pay\.js"><\/script>/);
+  assert.match(mounted, /payid-cart\/mount\.js/);
+  assert.doesNotMatch(mounted, /src="[^"]*cb-pay\.js"/);
   assert.match(mounted, /payid-cart\/game-mount\.js/);
   const block = mounted.match(/<!--cb-game-cart-start-->([\s\S]*?)<!--cb-game-cart-end-->/)[1];
   assert.equal(block.includes('!'), false);

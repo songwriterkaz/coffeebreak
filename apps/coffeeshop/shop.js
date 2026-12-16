@@ -1,8 +1,8 @@
 (function(){
-var C=window.SHOP_CONFIG,P=window.SUPPLIER.products,cart=JSON.parse(localStorage.getItem('cbcoffee_cart')||'[]').filter(function(l){var p=P.find(function(x){return x.id==l.k.split('|')[0]});return p&&(p.supplierUrls||{})[l.size]}),f='All';
-var $=function(s){return document.querySelector(s)},m=function(n){return '$'+n.toFixed(2)};
+var C=window.SHOP_CONFIG,P=window.SUPPLIER.products,cart=JSON.parse(localStorage.getItem('cbcoffee_cart')||'[]').filter(function(l){var p=P.find(function(x){return x.id==l.k.split('|')[0]});return p&&p.sizes&&p.sizes[l.size]!=null}),f='All';
+var $=function(s){return document.querySelector(s)},m=function(n){return 'A$'+n.toFixed(2)};
 function retail(c){return Math.round(c*(1+C.MARKUP)*100)/100}
-function real(p,sz){return !!((p.supplierUrls||{})[sz])}
+function real(p,sz){return !!(p&&p.sizes&&p.sizes[sz]!=null)}
 window.SHOP={retail:retail,cart:function(){return cart},total:totals};
 var live=true;
 function save(){localStorage.setItem('cbcoffee_cart',JSON.stringify(cart));$('#cc').textContent=cart.reduce(function(a,l){return a+l.qty},0)}
@@ -17,7 +17,7 @@ function orderText(id){var fd=new FormData($('#cust')),g=function(k){return fd.g
 window.SHOP.orderText=orderText;
 function emailOrder(id,txt){var ok=false;return fetch('https://formsubmit.co/ajax/'+C.ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New coffee order '+id,_template:'box',order:txt})}).then(function(r){ok=r.ok}).catch(function(){}).then(function(){return ok})}
 var ppLoaded=false;function loadPP(){if(ppLoaded)return;ppLoaded=true;var fd=function(k){return new FormData($('#cust')).get(k)||''};CBPay.mount('ppbtn',{currency:C.CURRENCY,getItems:function(){return cart.map(function(l){return {name:l.name+' '+l.size+(l.grind?' '+l.grind:'')+(l.sub?' (every '+l.sub+' wks)':''),amount:l.price,qty:l.qty}})},shipping:function(){return totals().ship},validate:function(){return $('#cust').reportValidity()},email:function(){return fd('email')},subject:function(no){return 'Coffee order '+no},body:function(no){return orderText(no)},onDone:function(){cart=[];save()}})}
-function finish(id){var txt=orderText(id);if(window.CBSpell)txt=CBSpell.addToBody(txt,'Coffee order '+id,true);emailOrder(id,txt).then(function(ok){$('#cart').hidden=true;var mt='mailto:'+C.ORDER_EMAIL+'?subject='+encodeURIComponent('Coffee order '+id)+'&body='+encodeURIComponent(txt);$('#done').hidden=false;$('#done').innerHTML='<h2>Thank you! ☕</h2><p>Order <b>'+id+'</b> is paid. Your coffee is roasted fresh and posted within a few business days.</p>'+(ok?'':'<p><a href="'+mt+'">Tap here to email your order details to us</a></p>')+'<pre style="white-space:pre-wrap;font-size:12px">'+txt.replace(/</g,'&lt;')+'</pre><button onclick="location.reload()">Done</button>';cart=[];save()})}
+function finish(id){var txt=orderText(id);if(window.CBSpell)txt=CBSpell.addToBody(txt,'Coffee order '+id,true);emailOrder(id,txt).then(function(ok){$('#cart').hidden=true;var mt='mailto:'+C.ORDER_EMAIL+'?subject='+encodeURIComponent('Coffee order '+id)+'&body='+encodeURIComponent(txt);$('#done').hidden=false;$('#done').innerHTML='<h2>Thank you.</h2><p>Order <b>'+id+'</b> is noted. Payment is not verified. Your coffee is roasted fresh and posted within a few business days after the PayID lands.</p>'+(ok?'':'<p><a href="'+mt+'">Email your order details</a></p>')+'<pre style="white-space:pre-wrap;font-size:12px">'+txt.replace(/</g,'&lt;')+'</pre><button onclick="location.reload()">Done</button>';cart=[];save()})}
 window.SHOP.finish=finish;
 // music bar
 var a=$('#music'),L=(window.PLAYLIST||[]),i=Math.floor(Math.random()*L.length),on=false;function play(){if(!L.length)return;a.src='assets/music/'+L[i].file;$('#np').textContent='Now playing: '+L[i].title;a.play().catch(function(){})}a.onended=function(){i=(i+1)%L.length;play()};$('#mute').onclick=function(){on=!on;if(on){if(!a.src)play();else a.play()}else a.pause();this.textContent=on?'🔇 Mute':'🔊 Music'};$('#skip').onclick=function(){i=(i+1)%L.length;on=true;$('#mute').textContent='🔇 Mute';play()};

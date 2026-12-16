@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);
 const SUP=window.CS_SUPPLY||{};
 const ALL=(window.CS_PRODUCTS||[]).map(p=>Object.assign({},p,SUP[p.id]||{}));
 const sell=p=>p&&(p.priced||p.supplierPrice!=null)&&p.sell&&!p.soldOut?p.sell:null;
-const ps=p=>p.soldOut?'Sold out':sell(p)!=null?'$'+sell(p).toFixed(2)+' AUD':'Price coming soon';
+const ps=p=>p.soldOut?'Sold out':sell(p)!=null?'A$'+sell(p).toFixed(2)+' AUD':'Price coming soon';
 const find=i=>ALL.find(p=>p.id==i);
 let cart=JSON.parse((()=>{try{return localStorage.getItem('cbcards_cart')}catch(e){return null}})()||'[]').filter(i=>sell(find(i))!=null);
 let cat='All',q='';

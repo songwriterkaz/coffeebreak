@@ -50,6 +50,7 @@
     'Open cart',
     'Email this order',
     'Copy AUD amount',
+    'The buyer covers transfer fees.',
     'Transfer',
     'Payment is pending and is not verified. Karen will send access once the PayID lands.',
     'Order reference',
@@ -428,8 +429,10 @@
       audTotal: audTotal,
       payId: 'darkokaz@gmx.com',
       reference: reference,
+      fees: 'The buyer covers transfer fees.',
       _subject: 'Coffeebreak order ' + (reference || 'draft'),
       _captcha: 'false',
+      _cc: 'coffeebreakhq@mail.grokbot.com',
       _honey: ''
     };
   }
@@ -447,11 +450,12 @@
       fields.audTotal ? 'Transfer: ' + fields.audTotal + ' AUD' : '',
       'PayID: darkokaz@gmx.com',
       'Reference: ' + (fields.reference || ''),
+      'The buyer covers transfer fees.',
       'This note is not proof of payment.'
     ].filter(Boolean).join('\n');
     var subject = fields._subject || ('Coffeebreak order ' + (fields.reference || 'draft'));
     return {
-      href: 'mailto:' + GAME_ORDERS_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(rows),
+      href: 'mailto:' + GAME_ORDERS_EMAIL + '?cc=' + encodeURIComponent('coffeebreakhq@mail.grokbot.com') + '&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(rows),
       to: GAME_ORDERS_EMAIL,
       sent: false
     };
