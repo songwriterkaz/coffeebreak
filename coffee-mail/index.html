@@ -29,6 +29,13 @@ input,textarea,select{width:95%;padding:6px;margin:4px 0;border:1px solid #f8a;b
 <p>Coffeebreak does not give free internet. Data used on the hotspot counts on the host's plan. Local mail only works while that phone or laptop is sharing the connection.</p>
 <p><a href="../coffeebreak-wifi/coffeebreak-mail-local-hotspot.zip" download>Download the local mail server</a> for hotspot mode. Setup for the hotspot is on the <a href="../coffeebreak-wifi/">Coffeebreak WiFi hotspot</a> page.</p>
 </div>
+<section class="card" id="vrLounge">
+<h2>VR Lounge</h2>
+<p id="vrNote">Drag to look around. Use the wheel to move closer.</p>
+<div id="vrbox" style="width:100%;height:420px;background:#3a0a2c;border-radius:12px;overflow:hidden"></div>
+<button id="vrEnter" type="button">Enter VR</button>
+<button id="vrSpin" type="button">Auto spin on</button>
+</section>
 <footer><p><b>Disclaimer:</b> Karen O&#39;Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell what they bought but not copy it. Subject to Australian Consumer Law. No ownership is claimed of any third-party brands named.</p><p><a href="https://www.tesla.com">Tesla</a> | <a href="https://www.starlink.com">Starlink</a> | </p></footer>
 <script>
 const K='cbcm',S=JSON.parse(localStorage.getItem(K)||'null')||{inbox:[],sent:[],cart:[],orders:[],deviceNotes:[]};
@@ -102,4 +109,43 @@ orderMsg.textContent='Order '+id+' is saved on this device. This page did not em
 show('shop')}
 show('inbox');
 window.addEventListener('load',function(){if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('sw.js').catch(function(){})});
-</script></body></html>
+</script>
+<script>
+(function(){
+var spin=true, note=document.getElementById('vrNote'), box=document.getElementById('vrbox'), enter=document.getElementById('vrEnter');
+document.getElementById('vrSpin').onclick=function(){spin=!spin;this.textContent='Auto spin '+(spin?'on':'off');};
+function boot(){
+ if(!window.THREE){box.textContent='3D is loading.';var s=document.createElement('script');s.src='../apps/silicone-skin-wig/three.min.js';s.onload=boot;s.onerror=function(){box.textContent='The 3D lounge could not load on this device.';};document.head.appendChild(s);return;}
+ var T=window.THREE, R;
+ try{R=new T.WebGLRenderer({antialias:true})}catch(e){box.textContent='This device does not support 3D graphics, so the lounge cannot open here.';return;}
+ box.textContent='';R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.xr.enabled=true;box.appendChild(R.domElement);
+ var sc=new T.Scene();sc.background=new T.Color(0x3a0a2c);sc.fog=new T.Fog(0x3a0a2c,8,26);
+ var cam=new T.PerspectiveCamera(70,1,0.1,100);
+ sc.add(new T.HemisphereLight(0xffd0ea,0x401030,1.1));
+ var pl=new T.PointLight(0xff4fb0,1.4,30);pl.position.set(0,5,0);sc.add(pl);
+ var floor=new T.Mesh(new T.CircleGeometry(12,64),new T.MeshStandardMaterial({color:0xff7ac0,roughness:.7}));floor.rotation.x=-Math.PI/2;sc.add(floor);
+ var ring=new T.Mesh(new T.TorusGeometry(12,.15,8,96),new T.MeshStandardMaterial({color:0xffffff,emissive:0xff2e93}));ring.rotation.x=Math.PI/2;ring.position.y=.05;sc.add(ring);
+ var wall=new T.Mesh(new T.CylinderGeometry(12,12,8,64,1,true),new T.MeshStandardMaterial({color:0x8a1e64,side:T.BackSide}));wall.position.y=4;sc.add(wall);
+ var paint=document.createElement('canvas');paint.width=512;paint.height=256;var g=paint.getContext('2d');g.fillStyle='#ff4fa3';g.fillRect(0,0,512,256);g.fillStyle='#fff';g.font='bold 42px Georgia';g.textAlign='center';g.fillText('Coffeebreak',256,120);g.font='24px Georgia';g.fillText('Coffee Mail lounge',256,160);
+ var screen=new T.Mesh(new T.PlaneGeometry(4.2,2.2),new T.MeshBasicMaterial({map:new T.CanvasTexture(paint)}));screen.position.set(0,2.4,-6);sc.add(screen);
+ var sofa=new T.Mesh(new T.BoxGeometry(3,.5,1),new T.MeshStandardMaterial({color:0xff2e93}));sofa.position.set(0,.25,1.5);sc.add(sofa);
+ var back=new T.Mesh(new T.BoxGeometry(3,.8,.25),new T.MeshStandardMaterial({color:0xe0007a}));back.position.set(0,.8,2);sc.add(back);
+ var cups=[];for(var i=0;i<10;i++){var cup=new T.Mesh(new T.CylinderGeometry(.18,.13,.3,20),new T.MeshStandardMaterial({color:i%2?0xffffff:0xffb3d6}));var a=i/10*Math.PI*2;cup.position.set(Math.cos(a)*6,1.4,Math.sin(a)*6);cup.userData={a:a,y:1.4};sc.add(cup);cups.push(cup);}
+ var yaw=0,pitch=0,dist=4,drag=null,el=R.domElement;
+ el.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY};});
+ el.addEventListener('pointermove',function(e){if(!drag)return;yaw-=(e.clientX-drag.x)*.005;pitch=Math.max(-.6,Math.min(.6,pitch-(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY};});
+ el.addEventListener('pointerup',function(){drag=null;});
+ el.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(1,Math.min(9,dist+e.deltaY*.005));},{passive:false});
+ function size(){var w=box.clientWidth||800,h=box.clientHeight||420;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+ size();addEventListener('resize',size);
+ R.setAnimationLoop(function(t){if(!R.xr.isPresenting){if(spin&&!drag)yaw+=.0015;cam.position.set(Math.sin(yaw)*dist,1.6+Math.sin(pitch)*2,Math.cos(yaw)*dist);cam.lookAt(0,1.6,-2);}
+  cups.forEach(function(c){c.userData.a+=.004;c.position.x=Math.cos(c.userData.a)*6;c.position.z=Math.sin(c.userData.a)*6;c.position.y=c.userData.y+Math.sin(t/900+c.userData.a)*0.25;});
+  R.render(sc,cam);});
+ if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported('immersive-vr').then(function(ok){enter.disabled=!ok;note.textContent=ok?'A VR headset is ready. Press Enter VR, or drag to look around.':'No VR headset found, so you are in the 3D view. Drag to look around and use the wheel to move closer.';}).catch(function(){enter.disabled=true;note.textContent='No VR headset found, so you are in the 3D view. Drag to look around and use the wheel to move closer.';});}
+ else {enter.disabled=true;note.textContent='No VR headset found, so you are in the 3D view. Drag to look around and use the wheel to move closer.';}
+ enter.onclick=function(){if(enter.disabled)return;navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']}).then(function(s){R.xr.setSession(s);}).catch(function(){note.textContent='VR could not start on this device. You can still drag to look around.';});};
+}
+boot();
+})();
+</script>
+</body></html>
