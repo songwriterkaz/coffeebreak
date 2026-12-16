@@ -1,0 +1,25 @@
+Title: Bret and Kaz Opoly VR
+Price: Free
+Category: VR experience (immersive WebXR)
+Package: io.coffeebreak.bretkazopolyvr
+Short description: A 3D birthday board. Roll, take hearts, and reach Birthday Palace.
+
+Long description:
+Bret and Kaz Opoly VR
+
+Kaz, Bret, Nell and Jo move around the birthday track. Roll a die, take the gift on each square, and reach Birthday Palace with 5 hearts.
+
+Play on a phone or computer, or step in with Meta Quest Browser. Point and pull the trigger to roll and take.
+
+Karen O'Brien (Coffeebreak) keeps all rights to her products, designs, apps, name and logo. Buyers may resell physical items they bought, but may not copy them or make their own versions. Coffeebreak claims no copyright or ownership of any third-party brands named; they belong to their owners and are named only for description.
+
+Supporting the future with Tesla and Starlink
+Tesla: https://www.tesla.com
+Starlink: https://www.starlink.com
+
+Pay by PayID (Teachers Mutual Bank): darkokaz@gmx.com
+
+Website: https://songwriterkaz.github.io/coffeebreak/apps/bret-kaz-opoly/vr/
+Support: songwriterkaz@gmail.com
+
+Rights: All original art and content (c) Karen Elizabeth O'Brien (Coffeebreak). All rights reserved. Coffeebreak claims no ownership of any third-party brands, trademarks or names mentioned; they belong to their respective owners.
